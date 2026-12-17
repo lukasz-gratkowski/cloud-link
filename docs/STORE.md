@@ -320,7 +320,6 @@ account and an Entra application with the Manager role, and it cannot make the f
 | Updates | download the new exe | the Store, by itself |
 | Settings, sign-ins, log | `%LOCALAPPDATA%\CloudLink`, kept until deleted | `%LOCALAPPDATA%\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink`, removed on uninstall |
 | Version line in the window | `Version 1.5.0 (commit)` | `Version 1.5.0, Microsoft Store`; Help and Settings add the commit |
-| Guide button | the guide on GitHub | the guide on amgcloud.io |
 | Saving under `AppData` | allowed | refused: Windows would keep the files where File Explorer does not show them |
 | `--demo` | sample window for documentation pictures | ignored |
 

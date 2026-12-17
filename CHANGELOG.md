@@ -21,6 +21,8 @@ and versions follow [Semantic Versioning](https://semver.org).
   1,69 GB in Polish).
 - The pictures in the user guide show version 1.5.0 (they still showed 1.2.0).
 - The privacy statement lists the language choice among the settings CloudLink keeps.
+- The guide and privacy links in the window open the pages on amgcloud.io in every version and language
+  (the GitHub exe used to open the guide on GitHub).
 
 ## [1.4.0] - 2026-11-10
 

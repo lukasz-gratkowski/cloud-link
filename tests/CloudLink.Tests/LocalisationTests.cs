@@ -151,6 +151,17 @@ public sealed class LocalisationTests
         Assert.Equal(form, L.PluralIndex(n));
     }
 
+    [Theory]
+    [InlineData("en")]
+    [InlineData("pl")]
+    public void The_guide_and_privacy_statement_open_on_amgcloud_io(string language)
+    {
+        L.UseInThisTest(language);
+        Assert.Equal("https://amgcloud.io/apps/cloudlink/guide/#google-drive", Links.Guide("google-drive"));
+        Assert.Equal("https://amgcloud.io/apps/cloudlink/guide/", Links.Guide());
+        Assert.Equal("https://amgcloud.io/apps/cloudlink/privacy/", Links.Privacy);
+    }
+
     [Fact]
     public void A_Polish_text_is_found_when_CloudLink_speaks_Polish()
     {
