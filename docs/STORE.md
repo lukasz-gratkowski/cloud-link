@@ -107,7 +107,7 @@ app. Then check:
 | Check | Expected |
 |---|---|
 | Start menu entry and taskbar icon, dark and light theme | "AMG CloudLink", the cloud mark at full size, without a coloured plate behind it |
-| The version line | "Version 1.5.0, Microsoft Store" |
+| The version line | "Version 1.5.1, Microsoft Store" |
 | Microsoft sign-in, with the default browser closed beforehand | The browser opens, the page says *Signed in*, the account button shows the address |
 | A download, and **Stop** then **Continue** | Files arrive, are marked Done and carry on after Stop |
 | `Get-ChildItem "$env:LOCALAPPDATA\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink"` | `settings.json` and, after a sign-in, `microsoft.token` (the log appears with the first error or with **Open log**) |
@@ -203,13 +203,13 @@ same as the English ones:
 
 | Field | File | Length |
 |---|---|---|
-| Short description | `pl/short-description.txt` | 267 characters |
+| Short description | `pl/short-description.txt` | 268 characters |
 | Description | `pl/description.txt` | about 5,200 characters |
-| Product features | `pl/features.txt` | 15 lines, the longest 142 characters |
+| Product features | `pl/features.txt` | 15 lines, the longest 150 characters |
 | Keywords | `pl/keywords.txt` | 7 terms, 19 words, the longest 34 characters |
 | Copyright and trademark info | `pl/copyright.txt` | 166 characters |
 | Additional system requirements, minimum | `pl/system-requirements.txt` | 5 lines |
-| What's new in this version | `pl/whats-new.txt` | 270 characters |
+| What's new in this version | `pl/whats-new.txt` | 258 characters |
 | Screenshot captions | `pl/screenshot-captions.txt` | one line per picture |
 
 Website, support and privacy addresses, the licence terms and the notes for certification are not per
@@ -319,7 +319,7 @@ account and an Entra application with the Manager role, and it cannot make the f
 | Signed by | a self-signed certificate (Windows says *Unknown publisher*) | the Store |
 | Updates | download the new exe | the Store, by itself |
 | Settings, sign-ins, log | `%LOCALAPPDATA%\CloudLink`, kept until deleted | `%LOCALAPPDATA%\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink`, removed on uninstall |
-| Version line in the window | `Version 1.5.0 (commit)` | `Version 1.5.0, Microsoft Store`; Help and Settings add the commit |
+| Version line in the window | `Version 1.5.1 (commit)` | `Version 1.5.1, Microsoft Store`; Help and Settings add the commit |
 | Saving under `AppData` | allowed | refused: Windows would keep the files where File Explorer does not show them |
 | `--demo` | sample window for documentation pictures | ignored |
 

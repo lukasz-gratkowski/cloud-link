@@ -23,7 +23,7 @@
     <value>OneDrive podał nieoczekiwany adres następnej strony listy plików.</value>
   </data>
   <data name="Prov_SharePoint_NoDownloadAddress" xml:space="preserve">
-    <value>SharePoint nie podał adresu pobierania tego pliku. Link może nie zezwalać na pobieranie.</value>
+    <value>SharePoint nie podał adresu pobierania tego pliku. Możliwe, że link nie pozwala na pobieranie.</value>
   </data>
   <data name="Prov_Account_SignedIn" xml:space="preserve">
     <value>zalogowano</value>
@@ -32,7 +32,7 @@
     <value>OneDrive zwrócił element bez identyfikatora.</value>
   </data>
   <data name="Prov_OneDrive_NoFileContent" xml:space="preserve">
-    <value>Element tego rodzaju nie ma zawartości w postaci pliku</value>
+    <value>Ten rodzaj elementu nie zawiera pliku do pobrania</value>
   </data>
   <data name="Prov_SharePoint_NoLongerOpens" xml:space="preserve">
     <value>Link nie otwiera się już bez konta. Mógł zostać wyłączony albo ograniczony do określonych osób.</value>

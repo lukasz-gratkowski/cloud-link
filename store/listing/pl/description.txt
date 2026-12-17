@@ -1,18 +1,18 @@
-Wymaga połączenia z internetem i przeglądarki internetowej. Większość linków OneDrive wymaga konta Microsoft; nie wymagają go linki z usług OneDrive lub SharePoint organizacji, udostępnione każdemu, kto ma link. Linki Google Drive™ wymagają danych dostępowych, które tworzysz jednorazowo w konsoli Google Cloud. Szczegóły znajdziesz poniżej, w sekcji „Konta i dostęp”.
+Wymaga połączenia z internetem i przeglądarki internetowej. Większość linków OneDrive wymaga konta Microsoft, ale linki z usług OneDrive lub SharePoint organizacji udostępnione każdemu, kto ma link, otwierają się bez konta. Do linków Google Drive™ potrzebne są dane dostępowe, które tworzysz jednorazowo w konsoli Google Cloud. Szczegóły znajdziesz poniżej, w sekcji „Konta i dostęp”.
 
-AMG CloudLink pobiera udostępnione foldery i pliki z usług OneDrive, SharePoint i Google Drive na Twój komputer z systemem Windows, w całości i ze sprawdzeniem każdego pliku.
+AMG CloudLink pobiera udostępnione foldery i pliki z usług OneDrive, SharePoint i Google Drive na Twój komputer z systemem Windows. Każdy plik trafia na dysk kompletny i sprawdzony.
 
-Przeglądarka pobiera duży udostępniony folder jako jedno archiwum ZIP, co może się nie udać lub zakończyć przekroczeniem limitu czasu, a zerwane połączenie oznacza zaczynanie od nowa. CloudLink pobiera każdy plik osobno, wznawia wszystko, co zostało przerwane, i sprawdza każdy plik, zanim uzna go za gotowy.
+Przeglądarka pobiera duży udostępniony folder jako jedno archiwum ZIP. Takie pobieranie może się nie udać albo przekroczyć limit czasu, a po zerwaniu połączenia trzeba zacząć od nowa. CloudLink pobiera każdy plik osobno, wznawia wszystko, co zostało przerwane, i sprawdza każdy plik, zanim uzna go za gotowy.
 
 NAJWAŻNIEJSZE FUNKCJE
-• Całe foldery. Udostępniony folder jest odtwarzany na dysku ze wszystkimi podfolderami. Obsługiwane są także linki do pojedynczych plików.
-• Wznawianie pobierania. Po utracie połączenia, zatrzymaniu lub ponownym uruchomieniu komputera CloudLink kontynuuje od miejsca, w którym przerwał. Ukończone pliki nigdy nie są pobierane dwa razy.
-• Sprawdzone pliki. Każdy plik jest porównywany z rozmiarem i sumą kontrolną podanymi przez usługę, a w razie niezgodności pobierany ponownie. Plik otrzymuje docelową nazwę dopiero wtedy, gdy jest kompletny i sprawdzony.
-• Automatyczne ponawianie. Po błędach sieci, zastojach, ograniczeniu przepustowości i błędach serwera CloudLink ponawia próbę w coraz dłuższych odstępach. Gdy zniknie połączenie z siecią, czeka na jego powrót.
+• Całe foldery. CloudLink odtwarza na dysku udostępniony folder ze wszystkimi podfolderami. Obsługuje też linki do pojedynczych plików.
+• Wznawianie pobierania. Po utracie połączenia, zatrzymaniu lub ponownym uruchomieniu komputera CloudLink wznawia pracę tam, gdzie przerwał. Ukończonych plików nigdy nie pobiera drugi raz.
+• Sprawdzone pliki. CloudLink porównuje rozmiar i sumę kontrolną każdego pliku z wartościami podanymi przez usługę, a jeśli coś się nie zgadza, pobiera plik ponownie. Plik dostaje docelową nazwę dopiero wtedy, gdy jest kompletny i sprawdzony.
+• Automatyczne ponawianie. Gdy wystąpi błąd sieci lub serwera, pobieranie utknie albo usługa poprosi o zwolnienie tempa, CloudLink ponawia próbę w coraz dłuższych odstępach. Jeśli zniknie sieć, czeka, aż wróci.
 • Czytelny postęp. Łączny postęp z prędkością i pozostałym czasem, stan każdego pliku oraz filtr pokazujący pozycje wymagające uwagi.
-• Równoległe pobieranie. Domyślnie cztery pliki naraz, z możliwością zmiany w Ustawieniach.
+• Równoległe pobieranie. Domyślnie cztery pliki naraz. Tę liczbę możesz zmienić w Ustawieniach.
 • Wiele linków naraz. Wklej po jednym linku w wierszu albo upuść link na okno.
-• Dokumenty Google. Dokumenty, Arkusze i Prezentacje Google są eksportowane jako pliki .docx, .xlsx i .pptx.
+• Dokumenty, Arkusze i Prezentacje Google. CloudLink eksportuje je do plików .docx, .xlsx i .pptx.
 • Polski i angielski. CloudLink używa języka wyświetlania systemu Windows; język można też wybrać w Ustawieniach.
 
 KONTA I DOSTĘP
@@ -20,18 +20,18 @@ OneDrive i SharePoint. Link z usługi OneDrive lub SharePoint organizacji, udost
 
 Konta służbowe i szkolne. Link organizacji, który nie jest udostępniony każdemu, otwiera się tylko dla kont dopuszczonych przez tę organizację, zwykle jej własnych kont służbowych lub szkolnych. Wiele organizacji wymaga, aby administrator jednorazowo zatwierdził aplikację taką jak CloudLink, zanim użytkownicy będą mogli się zalogować; strona logowania Microsoft informuje wtedy, że potrzebna jest zgoda administratora.
 
-Google Drive. CloudLink nie ma własnej rejestracji w Google, dlatego dostęp konfigurujesz jednorazowo we własnej konsoli Google Cloud: klucz API dla linków, które każdy może otworzyć, albo klienta OAuth dla linków prywatnych. Konfiguracja zajmuje od dziesięciu do piętnastu minut i obecnie jest bezpłatna. Obie możliwości opisuje krok po kroku instrukcja obsługi, którą otwiera przycisk „Instrukcja krok po kroku” w Ustawieniach.
+Google Drive. CloudLink nie ma własnej rejestracji w Google, dlatego dostęp konfigurujesz jednorazowo we własnej konsoli Google Cloud: tworzysz klucz API dla linków, które każdy może otworzyć, albo klienta OAuth dla linków prywatnych. Konfiguracja zajmuje od dziesięciu do piętnastu minut i obecnie jest bezpłatna. Obie możliwości opisuje krok po kroku instrukcja obsługi, którą otwiera przycisk „Instrukcja krok po kroku” w Ustawieniach.
 
 WYMAGANIA I OGRANICZENIA
 • Windows 10 lub 11, wersja 64-bitowa.
 • Formularze Google, Witryny Google i Moje mapy nie zawierają plików do pobrania i są pomijane.
 • Dokument Google większy niż 10 MB można wyeksportować tylko po zalogowaniu, a nie za pomocą klucza API.
-• CloudLink pobiera tylko to, do czego link daje Ci dostęp. Odpowiadasz za to, aby mieć prawo do pobrania i zachowania tych treści.
+• CloudLink pobiera tylko to, do czego link daje Ci dostęp. Za to, czy masz prawo pobrać i zachować te treści, odpowiadasz Ty.
 
 PRYWATNOŚĆ
-CloudLink działa na Twoim komputerze i komunikuje się wyłącznie z usługami firm Microsoft i Google w związku z podanymi przez Ciebie linkami. Nie zawiera telemetrii ani reklam i niczego nie wysyła do AMG Cloud Engineering. Logowanie odbywa się na stronach Microsoft lub Google w Twojej przeglądarce, więc CloudLink nigdy nie widzi Twojego hasła. Sesje logowania są przechowywane na Twoim komputerze, zaszyfrowane dla Twojego konta Windows. Otwarcie linku po zalogowaniu jest odnotowywane na Twoim koncie, tak samo jak przy otwarciu linku w przeglądarce.
+CloudLink działa na Twoim komputerze i łączy się wyłącznie z usługami firm Microsoft i Google, aby otworzyć podane przez Ciebie linki. Nie zawiera telemetrii ani reklam i niczego nie wysyła do AMG Cloud Engineering. Logowanie odbywa się na stronach Microsoft lub Google w Twojej przeglądarce, więc CloudLink nigdy nie widzi Twojego hasła. Sesje logowania są przechowywane na Twoim komputerze, zaszyfrowane dla Twojego konta Windows. Otwarcie linku po zalogowaniu jest odnotowywane na Twoim koncie, tak samo jak przy otwarciu linku w przeglądarce.
 
-BEZPŁATNY I OTWARTOŹRÓDŁOWY
+BEZPŁATNY, Z OTWARTYM KODEM ŹRÓDŁOWYM
 CloudLink jest bezpłatny i udostępniony na licencji MIT. Kod źródłowy jest publicznie dostępny w serwisie GitHub.
 
 AMG CloudLink nie jest powiązany z firmami Microsoft ani Google i nie jest przez nie popierany ani sponsorowany. Microsoft, OneDrive i SharePoint są znakami towarowymi grupy firm Microsoft. Google Drive jest znakiem towarowym Google LLC.

@@ -152,14 +152,14 @@ public sealed class LocalisationTests
     }
 
     [Theory]
-    [InlineData("en")]
-    [InlineData("pl")]
-    public void The_guide_and_privacy_statement_open_on_amgcloud_io(string language)
+    [InlineData("en", "https://amgcloud.io/apps/cloudlink/")]
+    [InlineData("pl", "https://amgcloud.io/pl/apps/cloudlink/")]
+    public void The_guide_and_privacy_statement_open_on_amgcloud_io_in_the_window_language(string language, string site)
     {
         L.UseInThisTest(language);
-        Assert.Equal("https://amgcloud.io/apps/cloudlink/guide/#google-drive", Links.Guide("google-drive"));
-        Assert.Equal("https://amgcloud.io/apps/cloudlink/guide/", Links.Guide());
-        Assert.Equal("https://amgcloud.io/apps/cloudlink/privacy/", Links.Privacy);
+        Assert.Equal(site + "guide/#google-drive", Links.Guide("google-drive"));
+        Assert.Equal(site + "guide/", Links.Guide());
+        Assert.Equal(site + "privacy/", Links.Privacy);
     }
 
     [Fact]

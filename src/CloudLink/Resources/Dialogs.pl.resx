@@ -65,10 +65,10 @@
     <value>Identyfikator aplikacji Microsoft</value>
   </data>
   <data name="Dlg_Settings_MicrosoftIntroBuiltIn" xml:space="preserve">
-    <value>Z osobistym kontem Microsoft działa od razu. Konto służbowe lub szkolne zwykle wymaga jednorazowej zgody administratora na CloudLink. Identyfikator aplikacji (klienta) wpisz tutaj tylko wtedy, gdy CloudLink ma się logować przez Twoją własną rejestrację aplikacji w Microsoft Entra.</value>
+    <value>CloudLink działa od razu z osobistym kontem Microsoft. Przy koncie służbowym lub szkolnym administrator zwykle musi raz zatwierdzić CloudLink. Identyfikator aplikacji (klienta) wpisz tutaj tylko wtedy, gdy CloudLink ma logować się przez Twoją własną rejestrację aplikacji w Microsoft Entra.</value>
   </data>
   <data name="Dlg_Settings_MicrosoftIntroNone" xml:space="preserve">
-    <value>Ta wersja nie ma wbudowanego identyfikatora aplikacji Microsoft. Wklej identyfikator aplikacji (klienta) z rejestracji aplikacji w Microsoft Entra, która dopuszcza konta osobiste i służbowe oraz ma adres przekierowania http://localhost. Rejestracja jest bezpłatna; mając tylko osobiste konto Microsoft, najpierw załóż bezpłatne konto Azure. Kroki opisuje instrukcja.</value>
+    <value>Ta wersja nie ma wbudowanego identyfikatora aplikacji Microsoft. Wklej identyfikator aplikacji (klienta) z rejestracji aplikacji w Microsoft Entra, która dopuszcza konta osobiste i służbowe oraz ma adres przekierowania http://localhost. Rejestracja jest bezpłatna. Jeśli masz tylko osobiste konto Microsoft, najpierw załóż bezpłatne konto Azure. Kroki opisano w instrukcji.</value>
   </data>
   <data name="Dlg_Settings_NotAnApplicationId" xml:space="preserve">
     <value>To nie jest identyfikator aplikacji. Ma postać 00000000-0000-0000-0000-000000000000 i widnieje jako „Application (client) ID” na stronie „Overview” rejestracji (w polskiej wersji portalu: „Identyfikator aplikacji (klienta)” na stronie „Przegląd”).</value>
@@ -83,13 +83,13 @@
     <value>Język</value>
   </data>
   <data name="Dlg_Settings_LanguageNote" xml:space="preserve">
-    <value>CloudLink działa po angielsku i po polsku. Zmiana zacznie obowiązywać po ponownym uruchomieniu CloudLink.</value>
+    <value>CloudLink jest dostępny po angielsku i po polsku. Język zmieni się przy następnym uruchomieniu CloudLink.</value>
   </data>
   <data name="Dlg_Settings_LanguageWindows" xml:space="preserve">
     <value>Jak w systemie Windows</value>
   </data>
   <data name="Dlg_Settings_LanguageRestart" xml:space="preserve">
-    <value>Nowy język będzie używany po ponownym uruchomieniu CloudLink. Aby przełączyć go od razu, zamknij CloudLink i uruchom go ponownie.</value>
+    <value>CloudLink przełączy się na nowy język przy następnym uruchomieniu. Aby zmienić język od razu, zamknij CloudLink i uruchom go ponownie.</value>
   </data>
   <data name="Dlg_Help_Title" xml:space="preserve">
     <value>Pomoc CloudLink</value>
@@ -98,7 +98,7 @@
     <value>Jak działa CloudLink</value>
   </data>
   <data name="Dlg_Help_Subheading" xml:space="preserve">
-    <value>Najważniejsze informacje, opisane prostymi słowami</value>
+    <value>Najważniejsze informacje w prostych słowach</value>
   </data>
   <data name="Dlg_Help_GotIt" xml:space="preserve">
     <value>Rozumiem</value>
@@ -107,7 +107,7 @@
     <value>Otwórz dziennik</value>
   </data>
   <data name="Dlg_Help_OpenLogTip" xml:space="preserve">
-    <value>Zapis tego, co się działo, przydatny przy prośbie o pomoc</value>
+    <value>Zapis tego, co się działo. Przyda się, gdy poprosisz kogoś o pomoc.</value>
   </data>
   <data name="Dlg_Help_Privacy" xml:space="preserve">
     <value>Prywatność</value>
@@ -122,36 +122,36 @@
     <value>Linki udostępniania</value>
   </data>
   <data name="Dlg_Help_ShareLinks_Text" xml:space="preserve">
-    <value>Link udostępniania to adres, który ktoś Ci wysyła, aby udostępnić folder lub plik w usłudze OneDrive lub Google Drive. Wklej go do pola u góry, po jednym linku w wierszu. Cały folder jest pobierany ze wszystkimi podfolderami do folderu o tej samej nazwie w miejscu wybranym w polu „Zapisz w”.</value>
+    <value>Link udostępniania to adres, który ktoś Ci wysyła, aby udostępnić folder lub plik w usłudze OneDrive lub Google Drive. Wklej go do pola u góry, po jednym linku w wierszu. CloudLink pobiera cały folder ze wszystkimi podfolderami i zapisuje go pod tą samą nazwą w miejscu wybranym w polu „Zapisz w”.</value>
   </data>
   <data name="Dlg_Help_SigningIn_Title" xml:space="preserve">
     <value>Logowanie</value>
   </data>
   <data name="Dlg_Help_SigningIn_Text" xml:space="preserve">
-    <value>Usługi zwykle udostępniają pliki tylko zalogowanym kontom, dlatego pierwsze pobieranie otwiera przeglądarkę, w której możesz się zalogować. CloudLink nigdy nie widzi Twojego hasła i potem pozostaje zalogowany. Przyciski w prawym górnym rogu pokazują, które konta są połączone; kliknij przycisk konta, aby się z niego wylogować. Google Drive wymaga najpierw jednorazowej konfiguracji, opisanej w oknie Ustawienia. Link z usługi OneDrive lub SharePoint organizacji, udostępniony każdemu, kto ma link, nie wymaga logowania: CloudLink otwiera go jako gość, tak jak okno przeglądania prywatnego (InPrivate).</value>
+    <value>Usługi zwykle udostępniają pliki tylko zalogowanym użytkownikom, dlatego przy pierwszym pobieraniu otworzy się przeglądarka, w której się zalogujesz. CloudLink nigdy nie widzi Twojego hasła i zapamiętuje logowanie. Przyciski w prawym górnym rogu pokazują, które konta są połączone. Aby wylogować się z konta, kliknij jego przycisk. Google Drive wymaga najpierw jednorazowej konfiguracji, którą opisano w oknie Ustawienia. Link z usługi OneDrive lub SharePoint organizacji, udostępniony każdemu, kto ma link, nie wymaga logowania: CloudLink otwiera go jako gość, tak jak okno przeglądania prywatnego (InPrivate).</value>
   </data>
   <data name="Dlg_Help_Stopping_Title" xml:space="preserve">
     <value>Zatrzymywanie i wznawianie</value>
   </data>
   <data name="Dlg_Help_Stopping_Text" xml:space="preserve">
-    <value>W dowolnej chwili możesz kliknąć przycisk Zatrzymaj, zamknąć program lub ponownie uruchomić komputer; nie szkodzi też zerwanie połączenia. Niedokończone pliki są zachowywane z rozszerzeniem .part. Ponownie kliknij przycisk Pobierz, używając tego samego linku i folderu, a CloudLink wznowi pracę od miejsca, w którym się zatrzymał, i pominie wszystko, co jest już kompletne.</value>
+    <value>W dowolnej chwili możesz kliknąć przycisk Zatrzymaj, zamknąć program albo ponownie uruchomić komputer. Zerwane połączenie też niczego nie psuje. Niedokończone pliki zostają na dysku z rozszerzeniem .part. Gdy ponownie klikniesz przycisk Pobierz przy tym samym linku i folderze, CloudLink wznowi pracę tam, gdzie przerwał, i pominie wszystko, co jest już kompletne.</value>
   </data>
   <data name="Dlg_Help_Checking_Title" xml:space="preserve">
     <value>Skąd wiadomo, że pliki są poprawne</value>
   </data>
   <data name="Dlg_Help_Checking_Text" xml:space="preserve">
-    <value>Każdy plik jest porównywany z rozmiarem i sumą kontrolną (cyfrowym odciskiem palca zawartości) podanymi przez usługę. Plik, który się nie zgadza, jest pobierany ponownie. Właściwą nazwę dostaje tylko kompletny, sprawdzony plik, więc każdemu plikowi bez rozszerzenia .part można ufać.</value>
+    <value>CloudLink porównuje rozmiar i sumę kontrolną (cyfrowy odcisk zawartości) każdego pliku z wartościami podanymi przez usługę. Jeśli coś się nie zgadza, pobiera plik ponownie. Właściwą nazwę dostaje dopiero kompletny i sprawdzony plik, więc każdemu plikowi bez rozszerzenia .part można ufać.</value>
   </data>
   <data name="Dlg_Help_Problems_Title" xml:space="preserve">
     <value>Gdy coś pójdzie nie tak</value>
   </data>
   <data name="Dlg_Help_Problems_Text" xml:space="preserve">
-    <value>Po zerwaniu połączenia, przy zajętych serwerach lub gdy pobieranie utknie, CloudLink automatycznie ponawia próbę, za każdym razem po dłuższej przerwie, a gdy sieć jest niedostępna, czeka, aż wróci. Plik ze stanem „Błąd” pokazuje przyczynę; kliknij przycisk Spróbuj ponownie, a CloudLink pobierze tylko te pliki, których nie udało się pobrać. Stan „Pominięto” oznacza, że element nie ma zawartości w postaci pliku; tak jest na przykład w przypadku formularza Google.</value>
+    <value>Gdy zerwie się połączenie, serwer jest zajęty albo pobieranie utknie, CloudLink automatycznie ponawia próbę, za każdym razem po dłuższej przerwie. Jeśli zniknie sieć, czeka, aż wróci. Przy pliku ze stanem „Błąd” widać przyczynę. Kliknij przycisk Spróbuj ponownie, a CloudLink pobierze tylko te pliki, których nie udało się pobrać. Stan „Pominięto” oznacza, że element, na przykład formularz Google, nie zawiera pliku do pobrania.</value>
   </data>
   <data name="Dlg_Help_Safety_Title" xml:space="preserve">
     <value>Bezpieczeństwo i prywatność</value>
   </data>
   <data name="Dlg_Help_Safety_Text" xml:space="preserve">
-    <value>CloudLink tylko pobiera: nigdy niczego nie przekazuje do chmury, nie zmienia ani nie usuwa w niej plików i nigdy nie uruchamia tego, co pobierze. Otwarcie linku OneDrive zostaje odnotowane jako otwarcie przez Twoje konto, tak samo jak przy otwarciu go w przeglądarce. Pliki są oznaczane jako pochodzące z internetu, więc Windows i Office stosują przy ich otwieraniu zwykłe środki ostrożności. Twoje sesje logowania są przechowywane w postaci zaszyfrowanej dla Twojego konta Windows w folderze {0} i nigdzie indziej.</value>
+    <value>CloudLink tylko pobiera: nigdy niczego nie przekazuje do chmury, nie zmienia ani nie usuwa w niej plików i nigdy nie uruchamia tego, co pobierze. Otwarcie linku OneDrive zostaje odnotowane na Twoim koncie, tak samo jak otwarcie go w przeglądarce. Pliki są oznaczane jako pochodzące z internetu, więc Windows i Office stosują przy ich otwieraniu zwykłe środki ostrożności. Sesje logowania są przechowywane wyłącznie w folderze {0}, zaszyfrowane dla Twojego konta Windows.</value>
   </data>
 </root>

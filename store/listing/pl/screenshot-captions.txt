@@ -1,5 +1,5 @@
 downloading-dark: Udostępniony folder w trakcie pobierania: łączny postęp, prędkość, pozostały czas i stan każdego pliku.
-done-dark: Gotowe. Każdy plik sprawdzono pod kątem rozmiaru i sumy kontrolnej podanych przez usługę.
+done-dark: Gotowe. Rozmiar i sumę kontrolną każdego pliku porównano z wartościami podanymi przez usługę.
 empty-light: Wklej link udostępniania, wybierz miejsce zapisu i kliknij Pobierz.
-downloading-light: Po zerwaniu połączenia próba jest ponawiana bez Twojego udziału. Kliknij Zatrzymaj w dowolnej chwili i wznów później.
-google-key-4-done: Także foldery Google Drive, po jednorazowej konfiguracji z danymi dostępowymi, które tworzysz samodzielnie.
+downloading-light: CloudLink sam ponawia próbę po zerwaniu połączenia. W dowolnej chwili możesz kliknąć Zatrzymaj i wznowić pobieranie później.
+google-key-4-done: Także foldery Google Drive, gdy jednorazowo skonfigurujesz własne dane dostępowe.

@@ -4,79 +4,81 @@ English: [Security](../../SECURITY.md)
 
 ## Co CloudLink robi, a czego nie robi
 
-- CloudLink tylko pobiera pliki z usług OneDrive i Google Drive. Nigdy niczego tam nie przekazuje, nie
-  zmienia ani nie usuwa. Otwarcie linku OneDrive zostaje odnotowane jako otwarcie przez zalogowane konto, tak
-  jak przy otwarciu go w przeglądarce.
-- Nigdy nie uruchamia, nie otwiera ani nie rozpakowuje tego, co pobiera.
-- Komunikuje się wyłącznie z hostami logowania i hostami API firm Microsoft i Google, z hostem SharePoint
-  linku służbowego lub szkolnego oraz z adresami magazynu danych, które te hosty przekazują lub do których
-  przekierowują. Nie ma telemetrii ani sprawdzania aktualizacji. (Wersję ze sklepu Microsoft Store,
+- CloudLink tylko pobiera pliki z OneDrive i Google Drive. Nigdy nie przekazuje tam plików, nie zmienia ich
+  ani nie usuwa. Otwarcie linku OneDrive zostaje odnotowane jako otwarcie przez zalogowane konto, tak samo
+  jak w przeglądarce.
+- Nigdy nie uruchamia, nie otwiera ani nie rozpakowuje pobranych plików.
+- Łączy się wyłącznie z hostami logowania i hostami API firm Microsoft i Google, z hostem SharePoint, na
+  który wskazuje link służbowy lub szkolny, oraz z adresami magazynu danych, które te hosty podają albo na
+  które przekierowują. Nie zawiera telemetrii i nie sprawdza aktualizacji. (Wersję ze sklepu Microsoft Store,
   AMG CloudLink, aktualizuje Microsoft Store.)
 
 ## Logowanie i przechowywane dane
 
-- Logowanie odbywa się w Twojej przeglądarce przy użyciu przepływu kodu autoryzacji OAuth 2.0 z PKCE.
-  CloudLink nigdy nie widzi hasła. Przekierowanie jest odbierane na losowym porcie pętli zwrotnej (tylko
-  `127.0.0.1` lub `::1`) i jest akceptowane wyłącznie z pasującą wartością `state`.
+- Logowanie odbywa się w Twojej przeglądarce, w przepływie kodu autoryzacji OAuth 2.0 z PKCE. CloudLink nigdy
+  nie widzi hasła. Przekierowanie odbiera na losowym porcie pętli zwrotnej (tylko `127.0.0.1` lub `::1`)
+  i przyjmuje je wyłącznie wtedy, gdy zgadza się wartość `state`.
 - Tokeny odświeżania, klucz API Google i klucz tajny klienta Google są przechowywane w folderze danych
-  CloudLink, zaszyfrowane za pomocą interfejsu DPAPI systemu Windows dla bieżącego użytkownika. Tokeny dostępu
-  są przechowywane tylko w pamięci. Ten folder to `%LOCALAPPDATA%\CloudLink`; w przypadku wersji ze sklepu
-  Microsoft Store jest to folder o tej nazwie w folderze danych samego pakietu
+  CloudLink, zaszyfrowane za pomocą DPAPI systemu Windows dla bieżącego użytkownika. Tokeny dostępu
+  pozostają wyłącznie w pamięci. Folder danych to `%LOCALAPPDATA%\CloudLink`, a w wersji ze sklepu
+  Microsoft Store folder o tej samej nazwie we własnym folderze danych pakietu
   (`%LOCALAPPDATA%\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink`), który
-  Windows usuwa po odinstalowaniu aplikacji. Okno **Pomoc** pokazuje ten adres i pozwala otworzyć folder.
-- Plik `settings.json` w tym samym folderze zawiera ponadto, w postaci niezaszyfrowanej, adres każdego
-  zalogowanego konta, ostatni folder, do którego zapisywano pliki, oraz identyfikatory aplikacji i klienta.
-- Tokeny dostępu są wysyłane wyłącznie do hosta API. Nie są przekazywane dalej przy przekierowaniach do hostów
-  magazynu danych, a strony listy plików lub linki eksportu wskazujące inny host są odrzucane.
-- Dziennik (`cloudlink.log`) zapisuje nazwy plików i komunikaty o błędach. Nie zapisuje tokenów ani kluczy.
+  Windows usuwa przy odinstalowywaniu aplikacji. Okno **Pomoc** pokazuje ten adres i pozwala otworzyć folder.
+- W tym samym folderze plik `settings.json` przechowuje też, bez szyfrowania, adres każdego zalogowanego
+  konta, folder, w którym ostatnio zapisano pliki, oraz identyfikatory aplikacji i klienta.
+- Tokeny dostępu trafiają wyłącznie do hosta API. CloudLink nie przekazuje ich dalej przy przekierowaniach do
+  hostów magazynu danych i odrzuca strony listy plików oraz linki eksportu, które wskazują inny host.
+- Dziennik (`cloudlink.log`) zapisuje nazwy plików i komunikaty o błędach, ale nie zapisuje tokenów ani
+  kluczy.
 
 ## Linki służbowe lub szkolne otwierane bez konta
 
-- Link służbowy lub szkolny (`...sharepoint.com`) jest najpierw odwiedzany bez logowania, tak jak odwiedza go
-  okno przeglądania prywatnego (InPrivate), bez względu na to, czy jakieś konto jest zalogowane. Dla
-  SharePoint jest to anonimowe użycie linku z Twojego adresu internetowego (IP).
-- Podczas tej wizyty CloudLink sam obsługuje każde przekierowanie i łączy się wyłącznie z hostami SharePoint,
-  przez HTTPS. Jeśli link prowadzi gdziekolwiek indziej, na przykład na stronę logowania Microsoft, CloudLink
-  nie podąża tam za nim; zamiast tego otwiera go przy użyciu logowania.
-- Plik cookie gościa ustawiany przez SharePoint jest przechowywany w pamięci, w magazynie plików cookie
-  używanym tylko dla tego jednego linku, i nigdy nie jest zapisywany na dysku. Nie jest wysyłany podczas
-  pobierania: pliki pochodzą z adresów pobierania przekazywanych przez SharePoint, które zawierają własny,
-  krótkotrwały klucz, i do nich również nie jest wysyłany żaden token dostępu.
-- Strona listy plików wskazująca inny host jest odrzucana.
-- Te żądania zawierają nagłówek User-Agent, który zaczyna się tak jak w przeglądarce w systemie Windows, a
-  następnie podaje nazwę CloudLink i jego wersję. Bez tego SharePoint nie obsługuje gościa.
-- Dziennik zapisuje hosty i wynik wizyty, ale nie link, plik cookie ani adres pobierania.
+- CloudLink najpierw odwiedza link służbowy lub szkolny (`...sharepoint.com`) bez logowania, tak jak okno
+  przeglądania prywatnego (InPrivate), niezależnie od tego, czy jakieś konto jest zalogowane. Dla SharePoint
+  jest to anonimowe użycie linku z Twojego adresu IP.
+- Podczas tej wizyty CloudLink sam obsługuje każde przekierowanie i łączy się przez HTTPS wyłącznie
+  z hostami SharePoint. Jeśli link prowadzi gdzie indziej, na przykład na stronę logowania Microsoft,
+  CloudLink tam nie przechodzi, tylko otwiera link po zalogowaniu.
+- Plik cookie gościa, który ustawia SharePoint, jest przechowywany w pamięci, w magazynie plików cookie
+  używanym tylko dla tego linku, i nigdy nie trafia na dysk. Nie jest wysyłany przy pobieraniu plików: pliki
+  pochodzą z adresów pobierania podanych przez SharePoint, które zawierają własny krótkotrwały klucz, i na te
+  adresy nie trafia też żaden token dostępu.
+- CloudLink odrzuca stronę listy plików, która wskazuje inny host.
+- Te żądania mają nagłówek User-Agent, który zaczyna się tak jak w przeglądarce działającej w systemie
+  Windows, a dalej podaje nazwę CloudLink i jego wersję. Bez takiego nagłówka SharePoint nie obsługuje gościa.
+- Dziennik zapisuje hosty i wynik wizyty, ale nie zapisuje linku, pliku cookie ani adresu pobierania.
 
 ## Pobrane pliki
 
-- Nazwy pochodzące z usługi są przed użyciem oczyszczane: separatory ścieżek i inne znaki niedozwolone
-  w systemie Windows są zastępowane, zastrzeżone nazwy urządzeń otrzymują prefiks, a nazwy `.` i `..` nie
-  mogą powstać, więc złośliwie przygotowana nazwa nie może umieścić pliku poza folderem docelowym.
-- Ukończone pliki są oznaczane jako pochodzące ze strefy internetu (`Zone.Identifier`), tak jak robią to
-  przeglądarki, więc przy otwieraniu pobranego pliku nadal działają funkcja SmartScreen i Widok chroniony
-  pakietu Office.
-- Zawartość jest weryfikowana na podstawie sumy kontrolnej podanej przez usługę.
+- Zanim CloudLink użyje nazwy podanej przez usługę, oczyszcza ją: zastępuje separatory ścieżek i inne znaki,
+  których Windows nie dopuszcza, dodaje przedrostek do zastrzeżonych nazw urządzeń i nie pozwala, by powstała
+  nazwa `.` lub `..`. Dzięki temu złośliwie spreparowana nazwa nie może umieścić pliku poza folderem
+  docelowym.
+- Ukończone pliki CloudLink oznacza jako pochodzące ze strefy internetu (`Zone.Identifier`), tak jak robią to
+  przeglądarki, więc przy otwieraniu pobranego pliku nadal działają SmartScreen i Widok chroniony pakietu
+  Office.
+- CloudLink sprawdza zawartość za pomocą sumy kontrolnej, którą podaje usługa.
 
 ## Żądane uprawnienia
 
-| Usługa | Zakres | Dlaczego |
+| Usługa | Zakres | Po co |
 |---|---|---|
 | Microsoft | `Files.ReadWrite.All`, `User.Read`, `offline_access` | Graph otwiera linki udostępniania tylko aplikacjom z uprawnieniem do odczytu i zapisu plików. `User.Read` pozwala pokazać, które konto jest zalogowane. |
-| Google | `drive.readonly` | Odczyt plików i folderów udostępnionych zalogowanemu kontu lub dla niego widocznych. |
+| Google | `drive.readonly` | Odczyt plików i folderów, które udostępniono zalogowanemu kontu lub które to konto widzi. |
 
-Wbudowany w CloudLink identyfikator aplikacji (klienta) Microsoft identyfikuje rejestrację aplikacji
-CloudLink. Nie jest on tajny: aplikacje klasyczne logują się bez klucza tajnego. Zamiast tego możesz logować
-się przez własną rejestrację, wpisując jej identyfikator w oknie **Ustawienia**; zobacz
+Identyfikator aplikacji (klienta) Microsoft wbudowany w CloudLink wskazuje rejestrację aplikacji CloudLink.
+Nie jest tajny: aplikacje klasyczne logują się bez klucza tajnego. Zamiast rejestracji CloudLink możesz
+używać do logowania własnej: wystarczy wpisać jej identyfikator w oknie **Ustawienia**. Zobacz
 [docs/APP-REGISTRATION.md](../APP-REGISTRATION.md) (po angielsku).
 
 ## Integralność wydań
 
-Wydania w serwisie GitHub mają podpis Authenticode i plik `SHA256SUMS.txt`. Zobacz
-[docs/SIGNING.md](../SIGNING.md) (po angielsku). Wersja ze sklepu Microsoft Store jest pakietem, który
+Wydania w serwisie GitHub mają podpis Authenticode i plik `SHA256SUMS.txt`; zobacz
+[docs/SIGNING.md](../SIGNING.md) (po angielsku). Wersja ze sklepu Microsoft Store to pakiet, który
 Microsoft Store sprawdza i podpisuje.
 
 ## Zgłaszanie luki w zabezpieczeniach
 
-Prosimy o otwarcie w repozytorium prywatnego zgłoszenia typu security advisory (**Security → Report a
-vulnerability**) zamiast publicznego zgłoszenia (issue). Podaj wersję widoczną w nagłówku okna oraz kroki,
+Zamiast publicznego zgłoszenia (issue) otwórz w repozytorium prywatne zgłoszenie dotyczące bezpieczeństwa
+(security advisory): **Security → Report a vulnerability**. Podaj wersję widoczną w nagłówku okna i kroki,
 które pozwalają odtworzyć problem.

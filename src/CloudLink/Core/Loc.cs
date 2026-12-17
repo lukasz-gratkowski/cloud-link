@@ -122,17 +122,13 @@ public static class L
     internal static void UseInThisTest(string language) => ForTest.Value = Pick(language);
 }
 
-/// <summary>The addresses CloudLink opens for its guide and privacy statement.</summary>
+/// <summary>The addresses CloudLink opens for its guide and privacy statement: amgcloud.io, in the window's language.</summary>
 public static class Links
 {
-    const string Site = "https://amgcloud.io/apps/cloudlink/";
+    static string Site => L.IsPolish ? "https://amgcloud.io/pl/apps/cloudlink/" : "https://amgcloud.io/apps/cloudlink/";
 
-    /// <summary>
-    /// The user guide on amgcloud.io, optionally at an anchor such as "google-drive", from every version
-    /// and in either language (the site's guide is in English).
-    /// </summary>
+    /// <summary>The user guide, optionally at an anchor such as "google-drive" (the Polish guide has it too).</summary>
     public static string Guide(string? anchor = null) => anchor is null ? Site + "guide/" : Site + "guide/#" + anchor;
 
-    /// <summary>The privacy statement on amgcloud.io, in English, whatever language the window speaks.</summary>
     public static string Privacy => Site + "privacy/";
 }

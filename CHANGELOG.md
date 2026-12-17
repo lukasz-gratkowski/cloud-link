@@ -3,6 +3,15 @@
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com),
 and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.5.1] - 2026-12-17
+
+### Changed
+- When CloudLink speaks Polish, the **Instrukcja krok po kroku** button in Settings and the **Prywatność**
+  button in Help open the Polish pages on amgcloud.io (`/pl/apps/cloudlink/`); in English they open the
+  English pages there, as in 1.5.0.
+- The Polish texts of the program, its documents and its Microsoft Store listing were reworded to read as
+  natural Polish rather than as a translation. The English texts are unchanged.
+
 ## [1.5.0] - 2026-12-17
 
 ### Added

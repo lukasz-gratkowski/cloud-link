@@ -7,40 +7,40 @@ English: [CloudLink privacy statement](../PRIVACY.md)
 *Ostatnia aktualizacja: 17 grudnia 2026 r.*
 
 CloudLink to program, który działa na Twoim własnym komputerze. Jego wydawca, AMG Cloud Engineering, nie
-prowadzi dla niego żadnej usługi, a **CloudLink nie wysyła wydawcy niczego**: ani danych konta, ani nazw
+utrzymuje dla niego żadnej usługi, a **CloudLink niczego wydawcy nie wysyła**: ani danych konta, ani nazw
 plików, ani statystyk użycia.
 
-CloudLink jest również publikowany w Microsoft Store jako AMG CloudLink. Jeśli zainstalujesz go z tego sklepu,
-Microsoft Store instaluje i aktualizuje program zgodnie z własnym oświadczeniem firmy Microsoft o ochronie
-prywatności, a Microsoft pokazuje wydawcy zbiorcze dane liczbowe o instalacjach, używaniu i awariach wersji
-ze sklepu, w tym raporty o awariach zbierane przez funkcję raportowania błędów systemu Windows. O tym, czy
-takie raporty są wysyłane, decyduje ustawienie danych diagnostycznych w systemie Windows. Wydawca
-wykorzystuje je wyłącznie do wykrywania błędów. Sam CloudLink nadal niczego nie wysyła.
+CloudLink jest publikowany także w sklepie Microsoft Store pod nazwą AMG CloudLink. Wersję ze sklepu instaluje
+i aktualizuje Microsoft Store na zasadach opisanych w oświadczeniu o ochronie prywatności firmy Microsoft.
+Microsoft udostępnia też wydawcy zbiorcze dane liczbowe o instalacjach, użyciu i awariach tej wersji, w tym
+raporty o awariach zbierane przez mechanizm raportowania błędów systemu Windows. O tym, czy takie raporty są
+wysyłane, decyduje ustawienie danych diagnostycznych w systemie Windows. Wydawca wykorzystuje je wyłącznie do
+wykrywania błędów. Sam CloudLink nadal niczego nie wysyła.
 
 ## Z czym komunikuje się CloudLink
 
-Tylko z usługami, z których zlecasz mu pobieranie, i tylko z Twojego komputera:
+Tylko z usługami, z których na Twoje polecenie pobiera pliki, i tylko z Twojego komputera:
 
-| Usługa | Jakie dane są wymieniane |
+| Usługa | Co jest przesyłane |
 |---|---|
-| Microsoft (logowanie, Microsoft Graph, magazyn danych OneDrive i SharePoint) | Twoje logowanie, wykonywane w przeglądarce na stronach samej firmy Microsoft; wklejane przez Ciebie linki udostępniania; żądania odczytania listy plików, do których prowadzą te linki, i pobrania tych plików. Link służbowy lub szkolny (`...sharepoint.com`) jest najpierw otwierany bez logowania, bez względu na to, czy masz zalogowane konto: jest to wizyta gościa w witrynie SharePoint organizacji, taka sama jak w oknie przeglądania prywatnego (InPrivate), którą SharePoint widzi jako anonimowe użycie linku z Twojego adresu internetowego (IP). Jeśli link otworzy się w ten sposób, lista jego plików jest odczytywana, a pliki są pobierane bez użycia Twojego konta. Plik cookie gościa przekazany przez SharePoint jest przechowywany tylko w pamięci i zapominany po zamknięciu CloudLink. |
-| Google (logowanie, Google Drive API) | To samo w przypadku linków Google Drive; jeśli zamiast logowania używasz klucza API, również ten klucz. |
+| Microsoft (logowanie, Microsoft Graph, magazyn danych OneDrive i SharePoint) | Twoje logowanie, które odbywa się w Twojej przeglądarce na stronach samej firmy Microsoft; wklejone przez Ciebie linki udostępniania; żądania pobrania listy plików, do których prowadzą te linki, i samych tych plików. CloudLink najpierw otwiera link służbowy lub szkolny (`...sharepoint.com`) bez logowania, niezależnie od tego, czy masz zalogowane konto. Jest to wizyta gościa w witrynie SharePoint organizacji, taka jak w oknie przeglądania prywatnego (InPrivate); SharePoint widzi ją jako anonimowe użycie linku z Twojego adresu IP. Jeśli link otworzy się w ten sposób, CloudLink odczyta listę plików i pobierze je bez użycia Twojego konta. Plik cookie gościa otrzymany od SharePoint jest przechowywany tylko w pamięci i przepada po zamknięciu CloudLink. |
+| Google (logowanie, Google Drive API) | To samo w przypadku linków Google Drive, a jeśli zamiast logowania używasz klucza API, także ten klucz. |
 
-Ta wymiana danych podlega własnym oświadczeniom o ochronie prywatności firm Microsoft i Google. CloudLink nie
-zawiera telemetrii, analityki, reklam ani sprawdzania aktualizacji i nie łączy się z nikim innym. Przyciski
-instrukcji i prywatności otwierają w Twojej przeglądarce strony w witrynach amgcloud.io i github.com oraz
-strony firm Microsoft i Google.
+Wymiana tych danych podlega oświadczeniom o ochronie prywatności firm Microsoft i Google. CloudLink nie
+zawiera telemetrii, narzędzi analitycznych, reklam ani funkcji sprawdzania aktualizacji i nie łączy się
+z żadnym innym podmiotem. Przyciski prowadzące do instrukcji i do informacji o prywatności otwierają
+w Twojej przeglądarce strony w witrynach amgcloud.io i github.com oraz w witrynach firm Microsoft i Google.
 
-Gdy okno CloudLink znajdzie się na pierwszym planie, a pole linku jest puste, CloudLink sprawdza, czy tekst
-w schowku jest linkiem udostępniania, a jeśli tak, wstawia go do tego pola. Inny tekst jest ignorowany i nie
-jest zachowywany. Nic ze schowka nie jest zapisywane na dysku ani nigdzie wysyłane.
+Gdy okno CloudLink znajdzie się na pierwszym planie, a pole na link jest puste, CloudLink sprawdza, czy tekst
+w schowku jest linkiem udostępniania, i jeśli tak, wstawia go do tego pola. Inny tekst pomija i go nie zachowuje.
+Niczego ze schowka nie zapisuje na dysku ani nigdzie nie wysyła.
 
 ## Co CloudLink może robić z Twoim kontem
 
 | Usługa | Uprawnienie | Jak CloudLink z niego korzysta |
 |---|---|---|
-| Microsoft | Odczyt i zapis plików, do których masz dostęp (`Files.ReadWrite.All`), Twój podstawowy profil (`User.Read`) oraz utrzymywanie sesji logowania (`offline_access`) | Otwiera linki udostępniania i pobiera znajdujące się w nich pliki; pokazuje, które konto jest zalogowane. Microsoft wymaga uprawnienia do odczytu i zapisu, aby można było otwierać linki udostępniania, ale CloudLink nigdy nie przekazuje plików do chmury, nie zmienia ich ani nie usuwa. Otwarcie linku zostaje odnotowane jako otwarcie przez Twoje konto, dokładnie tak samo jak przy otwarciu go w przeglądarce. |
-| Google | Dostęp tylko do odczytu do Google Drive (`drive.readonly`) | Odczytuje listę plików, do których prowadzą wklejane przez Ciebie linki, i pobiera te pliki. |
+| Microsoft | Odczyt i zapis plików, do których masz dostęp (`Files.ReadWrite.All`), dostęp do Twojego podstawowego profilu (`User.Read`) oraz utrzymywanie sesji logowania (`offline_access`) | Otwiera linki udostępniania i pobiera pliki, do których prowadzą; pokazuje, które konto jest zalogowane. Do otwierania linków udostępniania Microsoft wymaga uprawnienia do odczytu i zapisu, ale CloudLink nigdy nie przekazuje plików do chmury, nie zmienia ich ani nie usuwa. Zostaje przy tym odnotowane, że link otworzyło Twoje konto, dokładnie tak jak przy otwarciu go w przeglądarce. |
+| Google | Dostęp do Google Drive tylko do odczytu (`drive.readonly`) | Odczytuje listę plików, do których prowadzą wklejone przez Ciebie linki, i pobiera te pliki. |
 
 CloudLink nigdy nie widzi Twojego hasła.
 
@@ -49,33 +49,33 @@ CloudLink nigdy nie widzi Twojego hasła.
 W jednym folderze, którego adres pokazuje okno **Pomoc**:
 
 - `CloudLink.exe` z serwisu GitHub: `%LOCALAPPDATA%\CloudLink`;
-- wersja zainstalowana ze sklepu Microsoft Store: folder o nazwie `CloudLink` w folderze danych samej
+- wersja zainstalowana ze sklepu Microsoft Store: folder o nazwie `CloudLink` we własnym folderze danych
   aplikacji, `%LOCALAPPDATA%\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink`.
 
 Znajdują się w nim:
 
-- Twoje ustawienia (niezaszyfrowane), w tym adres każdego zalogowanego konta, ostatni folder, do którego
-  zapisywano pliki, oraz wybór języka (`en`, `pl` lub wartość pusta dla opcji **Jak w systemie Windows**);
-- Twoje sesje logowania (tokeny odświeżania) oraz, jeśli zostały wprowadzone, Twój klucz API Google i klucz
-  tajny klienta, wszystko zaszyfrowane za pomocą ochrony danych systemu Windows dla Twojego konta Windows;
-- dziennik zawierający nazwy plików i komunikaty o błędach, pomocny, gdy coś pójdzie nie tak. Nie zawiera
-  haseł, tokenów ani kluczy i nigdy nie jest nigdzie wysyłany.
+- Twoje ustawienia (niezaszyfrowane), w tym adres każdego zalogowanego konta, folder, w którym ostatnio
+  zapisano pliki, oraz wybrany język (`en`, `pl` albo wartość pusta dla opcji **Jak w systemie Windows**);
+- Twoje sesje logowania (tokeny odświeżania) oraz, jeśli je wpisano, Twój klucz API Google i klucz tajny
+  klienta; całość jest zaszyfrowana mechanizmem ochrony danych systemu Windows dla Twojego konta Windows;
+- dziennik z nazwami plików i komunikatami o błędach, przydatny, gdy coś pójdzie nie tak. Nie ma w nim haseł,
+  tokenów ani kluczy i nigdy nie jest nigdzie wysyłany.
 
-Pobierane pliki są zapisywane w wybranym przez Ciebie miejscu.
+Pobrane pliki CloudLink zapisuje w miejscu, które wybierzesz.
 
 ## Usuwanie danych
 
-- **Wyloguj się** za pomocą przycisków kont w CloudLink; spowoduje to usunięcie zapisanej sesji logowania.
-  Zmiana identyfikatora aplikacji w oknie Ustawienia usuwa również sesję logowania nawiązaną za pośrednictwem
+- **Wyloguj się**, klikając przycisk konta w CloudLink; program usunie wtedy zapisaną sesję logowania.
+  Zmiana identyfikatora aplikacji w oknie Ustawienia usuwa też sesję logowania nawiązaną przy użyciu
   poprzedniego identyfikatora.
-- Usuń wymieniony wyżej folder, aby usunąć wszystko, co zapisał CloudLink. Odinstalowanie wersji ze sklepu
-  Microsoft Store również usuwa jej folder; `CloudLink.exe` pozostawia swój folder, dopóki go nie usuniesz.
-- Cofnij uprawnienie w samej usłudze: dla osobistych kont Microsoft na stronie
+- Aby pozbyć się wszystkiego, co zapisał CloudLink, usuń wymieniony wyżej folder. Odinstalowanie wersji ze
+  sklepu Microsoft Store usuwa także jej folder; folder wersji `CloudLink.exe` pozostaje, dopóki go nie usuniesz.
+- Cofnij uprawnienie po stronie usługi: dla osobistych kont Microsoft na stronie
   <https://account.live.com/consent/Manage>, dla kont służbowych lub szkolnych na stronie
   <https://myapps.microsoft.com>, dla Google na stronie <https://myaccount.google.com/permissions>.
 
 ## Pytania
 
 Utwórz zgłoszenie (issue) na stronie <https://github.com/lukasz-gratkowski/cloud-link/issues> albo skorzystaj
-z danych kontaktowych na stronie <https://amgcloud.io/support/>. W sprawie problemu z bezpieczeństwem zobacz
-[informacje o bezpieczeństwie](SECURITY.md).
+z danych kontaktowych na stronie <https://amgcloud.io/support/>. Jeśli problem dotyczy bezpieczeństwa,
+zajrzyj do dokumentu [Bezpieczeństwo](SECURITY.md).

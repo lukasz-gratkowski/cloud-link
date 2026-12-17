@@ -23,7 +23,7 @@
     <value>Microsoft: skonfiguruj</value>
   </data>
   <data name="Main_Account_MicrosoftSignedInTip" xml:space="preserve">
-    <value>Zalogowano na potrzeby linków OneDrive. Kliknij, aby się wylogować.</value>
+    <value>Zalogowano. To konto otwiera linki OneDrive. Kliknij, aby się wylogować.</value>
   </data>
   <data name="Main_Account_MicrosoftSignInTip" xml:space="preserve">
     <value>Zaloguj się przy użyciu konta Microsoft, które ma otwierać linki OneDrive</value>
@@ -32,10 +32,10 @@
     <value>OneDrive wymaga najpierw identyfikatora aplikacji. Kliknij, aby go ustawić.</value>
   </data>
   <data name="Main_Account_MicrosoftSignedInName" xml:space="preserve">
-    <value>Konto Microsoft: {0}, zalogowano</value>
+    <value>Konto Microsoft: {0}, zalogowane</value>
   </data>
   <data name="Main_Account_MicrosoftNotSignedInName" xml:space="preserve">
-    <value>Konto Microsoft: nie zalogowano</value>
+    <value>Konto Microsoft: niezalogowane</value>
   </data>
   <data name="Main_Account_GoogleSignedIn" xml:space="preserve">
     <value>Google: zalogowano</value>
@@ -47,16 +47,16 @@
     <value>Google: skonfiguruj</value>
   </data>
   <data name="Main_Account_GoogleSignedInTip" xml:space="preserve">
-    <value>Zalogowano na potrzeby linków Google Drive. Kliknij, aby się wylogować.</value>
+    <value>Zalogowano. To konto otwiera linki Google Drive. Kliknij, aby się wylogować.</value>
   </data>
   <data name="Main_Account_GooglePublicOnlyTip" xml:space="preserve">
-    <value>Ustawiono klucz API, który otwiera linki publiczne. Kliknij, aby zalogować się na potrzeby linków prywatnych.</value>
+    <value>Ustawiono klucz API, który otwiera linki publiczne. Aby otwierać też linki prywatne, kliknij i zaloguj się.</value>
   </data>
   <data name="Main_Account_GoogleSetUpTip" xml:space="preserve">
     <value>Google Drive wymaga jednorazowej konfiguracji. Kliknij, aby ją rozpocząć.</value>
   </data>
   <data name="Main_Account_GoogleSignedInName" xml:space="preserve">
-    <value>Konto Google: {0}, zalogowano</value>
+    <value>Konto Google: {0}, zalogowane</value>
   </data>
   <data name="Main_Account_GoogleName" xml:space="preserve">
     <value>Konto Google: {0}</value>
@@ -74,13 +74,13 @@
     <value>CloudLink nadal pracuje. Zatrzymać i zamknąć?</value>
   </data>
   <data name="Main_Settings_MicrosoftSetupReason" xml:space="preserve">
-    <value>Ta wersja CloudLink nie ma wbudowanego identyfikatora aplikacji Microsoft, dlatego na potrzeby OneDrive trzeba go wpisać poniżej.</value>
+    <value>Ta wersja CloudLink nie ma wbudowanego identyfikatora aplikacji Microsoft. Aby korzystać z OneDrive, wpisz go poniżej.</value>
   </data>
   <data name="Main_Settings_GoogleSignInReason" xml:space="preserve">
-    <value>Logowanie do konta Google wymaga najpierw identyfikatora klienta i klucza tajnego klienta. Kroki opisano poniżej.</value>
+    <value>Aby zalogować się do konta Google, potrzebujesz najpierw identyfikatora i klucza tajnego klienta. Kroki opisano poniżej.</value>
   </data>
   <data name="Main_Settings_GoogleSetupReason" xml:space="preserve">
-    <value>Google Drive wymaga jednorazowej konfiguracji: klucza API (linki publiczne) albo identyfikatora klienta i klucza tajnego klienta (logowanie).</value>
+    <value>Google Drive wymaga jednorazowej konfiguracji: klucza API (linki publiczne) albo identyfikatora i klucza tajnego klienta (logowanie).</value>
   </data>
   <data name="Main_Help" xml:space="preserve">
     <value>Pomoc</value>
@@ -192,7 +192,7 @@
   </data>
   <data name="Main_Empty_Detail" xml:space="preserve">
     <value>Wklej powyżej link udostępniania albo upuść go w dowolnym miejscu tego okna.
-Znajdujące się w nim pliki pojawią się tutaj.</value>
+Tutaj pojawią się pliki, do których prowadzi link.</value>
   </data>
   <data name="Main_Stat_Done" xml:space="preserve">
     <value>{0:N0} gotowy|{0:N0} gotowe|{0:N0} gotowych</value>
@@ -303,7 +303,7 @@ Znajdujące się w nim pliki pojawią się tutaj.</value>
     <value>Za mało wolnego miejsca</value>
   </data>
   <data name="Main_Status_NoRoomDetail" xml:space="preserve">
-    <value>Trzeba pobrać {0}, a wolne miejsce na dysku {2} to tylko {1}. Wybierz inny folder albo zwolnij trochę miejsca.</value>
+    <value>Trzeba pobrać {0}, a wolne miejsce na dysku {2} wynosi tylko {1}. Wybierz inny folder albo zwolnij trochę miejsca.</value>
   </data>
   <data name="Main_Status_DownloadProblem" xml:space="preserve">
     <value>Podczas pobierania wystąpił problem</value>
@@ -330,13 +330,13 @@ Znajdujące się w nim pliki pojawią się tutaj.</value>
     <value>Zatrzymano</value>
   </data>
   <data name="Main_Status_StoppedDetail" xml:space="preserve">
-    <value>Nic nie zostało utracone. Kliknij przycisk Wznów, aby kontynuować od miejsca zatrzymania.</value>
+    <value>Nic nie przepadło. Kliknij przycisk Wznów, aby kontynuować tam, gdzie pobieranie się zatrzymało.</value>
   </data>
   <data name="Main_Error_AccountMayHelp" xml:space="preserve">
     <value>{0}. Jeśli masz konto, które może otworzyć ten link, kliknij przycisk Microsoft, zaloguj się i ponownie kliknij przycisk Pobierz.</value>
   </data>
   <data name="Main_Error_PrivateForKey" xml:space="preserve">
-    <value>{0}. Klucz API otwiera tylko linki, które może otworzyć każdy, kto ma link. W przypadku linku prywatnego najpierw kliknij przycisk Google i zaloguj się.</value>
+    <value>{0}. Klucz API otwiera tylko linki, które może otworzyć każdy, kto ma link. Aby otworzyć link prywatny, najpierw kliknij przycisk Google i zaloguj się.</value>
   </data>
   <data name="Main_Error_CheckLinkInBrowser" xml:space="preserve">
     <value>{0}. Sprawdź, czy link jest kompletny i czy nadal otwiera się w przeglądarce.</value>
@@ -345,10 +345,10 @@ Znajdujące się w nim pliki pojawią się tutaj.</value>
     <value>{0}. Sprawdź, czy link jest kompletny i czy zalogowane konto ma prawo go otworzyć.</value>
   </data>
   <data name="Main_Outcome_Done" xml:space="preserve">
-    <value>Gotowe. Pobrano Twój plik|Gotowe. Pobrano wszystkie {0:N0} pliki|Gotowe. Pobrano wszystkie {0:N0} plików</value>
+    <value>Gotowe. Pobrano plik|Gotowe. Pobrano wszystkie {0:N0} pliki|Gotowe. Pobrano wszystkie {0:N0} plików</value>
   </data>
   <data name="Main_Outcome_DoneDetail" xml:space="preserve">
-    <value>Zapisano {0}. Każdy plik sprawdzono pod kątem rozmiaru i sumy kontrolnej podawanych przez usługę.</value>
+    <value>Zapisano {0}. Rozmiar i sumę kontrolną każdego pliku porównano z wartościami podanymi przez usługę.</value>
   </data>
   <data name="Main_Outcome_Problems" xml:space="preserve">
     <value>Zakończono z problemami</value>
@@ -369,7 +369,7 @@ Znajdujące się w nim pliki pojawią się tutaj.</value>
     <value>{0}. Kliknij przycisk Spróbuj ponownie, aby ponowić pobieranie plików z błędem; ukończone pliki nie są pobierane drugi raz.</value>
   </data>
   <data name="Main_Outcome_SkippedDetail" xml:space="preserve">
-    <value>{0}. Pominięte elementy nie mają zawartości w postaci pliku; powód podano na liście poniżej.</value>
+    <value>{0}. Pominięte elementy nie zawierają plików do pobrania. Przyczyny podaje lista poniżej.</value>
   </data>
   <data name="Main_Demo_MicrosoftAccount" xml:space="preserve">
     <value>Konto Microsoft</value>
@@ -432,6 +432,6 @@ Znajdujące się w nim pliki pojawią się tutaj.</value>
     <value>Notatki ze spotkania.docx</value>
   </data>
   <data name="Main_Demo_DoneDetail" xml:space="preserve">
-    <value>Zapisano {0}, każdy plik sprawdzono pod kątem rozmiaru i sumy kontrolnej podawanych przez usługę.</value>
+    <value>Zapisano {0}, a rozmiar i sumę kontrolną każdego pliku porównano z wartościami podanymi przez usługę.</value>
   </data>
 </root>

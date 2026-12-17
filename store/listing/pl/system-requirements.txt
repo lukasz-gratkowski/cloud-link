@@ -1,5 +1,5 @@
 Połączenie z internetem
-Przeglądarka internetowa, do logowania
-Konto Microsoft, dla większości linków OneDrive
-Własny klucz API lub klient OAuth Google Cloud, dla linków Google Drive
+Przeglądarka internetowa (do logowania)
+Konto Microsoft (do otwierania większości linków OneDrive)
+Własny klucz API lub klient OAuth w Google Cloud (do otwierania linków Google Drive)
 Wolne miejsce na dysku na pobierane pliki
