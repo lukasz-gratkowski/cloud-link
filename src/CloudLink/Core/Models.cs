@@ -128,14 +128,14 @@ public sealed class FileItem : INotifyPropertyChanged
 
     public string StatusText => _state switch
     {
-        FileState.Waiting => "Waiting",
-        FileState.Downloading => Size is > 0 ? $"{Percent:0}%" : "Downloading",
-        FileState.Verifying => "Checking",
+        FileState.Waiting => L.T("Core_FileState_Waiting"),
+        FileState.Downloading => Size is > 0 ? $"{Percent:0}%" : L.T("Core_FileState_Downloading"),
+        FileState.Verifying => L.T("Core_FileState_Checking"),
         FileState.Retrying => _message,
-        FileState.Done => _message.Length > 0 ? _message : "Done",
-        FileState.Skipped => "Skipped: " + _message,
-        FileState.Failed => "Failed: " + _message,
-        FileState.Canceled => "Stopped",
+        FileState.Done => _message.Length > 0 ? _message : L.T("Core_FileState_Done"),
+        FileState.Skipped => L.F("Core_FileState_Skipped", _message),
+        FileState.Failed => L.F("Core_FileState_Failed", _message),
+        FileState.Canceled => L.T("Core_FileState_Stopped"),
         _ => "",
     };
 
@@ -150,13 +150,14 @@ public static class Format
         double v = n;
         int u = 0;
         while (v >= 1024 && u < units.Length - 1) { v /= 1024; u++; }
-        return u == 0 ? $"{n} B" : $"{v:0.##} {units[u]}";
+        // In the language of the window: 1.69 GB or 1,69 GB.
+        return u == 0 ? $"{n} B" : v.ToString("0.##", L.Culture) + " " + units[u];
     }
 
     public static string Duration(TimeSpan t)
     {
-        if (t.TotalHours >= 1) return $"{(int)t.TotalHours} h {t.Minutes} min";
-        if (t.TotalMinutes >= 1) return $"{(int)t.TotalMinutes} min {t.Seconds} s";
-        return $"{Math.Max(1, (int)t.TotalSeconds)} s";
+        if (t.TotalHours >= 1) return L.F("Core_Duration_HoursMinutes", (int)t.TotalHours, t.Minutes);
+        if (t.TotalMinutes >= 1) return L.F("Core_Duration_MinutesSeconds", (int)t.TotalMinutes, t.Seconds);
+        return L.F("Core_Duration_Seconds", Math.Max(1, (int)t.TotalSeconds));
     }
 }

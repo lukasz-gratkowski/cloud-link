@@ -19,7 +19,7 @@ public class CloudException(string message, bool transient, TimeSpan? retryAfter
 }
 
 public sealed class SignInRequiredException(string service)
-    : Exception($"Sign in to {service} to continue.")
+    : Exception(L.F("Core_SignIn_Required", service))
 {
     public string Service { get; } = service;
 }
@@ -29,7 +29,7 @@ public static class Errors
     public static CloudException FromResponse(HttpResponseMessage resp, string body)
     {
         int code = (int)resp.StatusCode;
-        string detail = ExtractMessage(body) ?? resp.ReasonPhrase ?? "request failed";
+        string detail = ExtractMessage(body) ?? resp.ReasonPhrase ?? L.T("Core_Http_RequestFailed");
         bool throttled = body.Contains("rateLimitExceeded", StringComparison.OrdinalIgnoreCase)
             || body.Contains("activityLimitReached", StringComparison.OrdinalIgnoreCase)
             || body.Contains("throttled", StringComparison.OrdinalIgnoreCase);
@@ -41,16 +41,17 @@ public static class Errors
         if (retryAfter is { } r && (r < TimeSpan.Zero || r > TimeSpan.FromMinutes(10)))
             retryAfter = r < TimeSpan.Zero ? TimeSpan.Zero : TimeSpan.FromMinutes(10);
 
-        string lead = code switch
+        // One sentence per kind of answer, so that a language can put the detail and the code where it reads best.
+        string message = code switch
         {
-            401 => "The service did not accept the sign-in",
-            403 => "Access denied",
-            404 => "Not found, or the link no longer works",
-            429 => "The service asked to slow down",
-            >= 300 and < 400 => "The service sent the request elsewhere instead of answering",
-            _ => "The service reported an error",
+            401 => L.F("Core_Http_SignInRefused", detail, code),
+            403 => L.F("Core_Http_AccessDenied", detail, code),
+            404 => L.F("Core_Http_NotFound", detail, code),
+            429 => L.F("Core_Http_SlowDown", detail, code),
+            >= 300 and < 400 => L.F("Core_Http_Redirected", detail, code),
+            _ => L.F("Core_Http_Error", detail, code),
         };
-        return new CloudException($"{lead}: {detail} (HTTP {code})", transient, retryAfter) { StatusCode = code };
+        return new CloudException(message, transient, retryAfter) { StatusCode = code };
     }
 
     /// <summary>
@@ -125,11 +126,11 @@ public static class Errors
     public static string Describe(Exception ex) => ex switch
     {
         CloudException or SignInRequiredException => ex.Message,
-        OperationCanceledException or TimeoutException => "The connection stalled",
-        HttpRequestException h => "Network problem: " + (h.InnerException?.Message ?? h.Message),
-        IOException io when IsDiskFull(io) => "The disk is full",
-        IOException io => "Connection or file problem: " + io.Message,
-        UnauthorizedAccessException => "Windows denied access to the destination file",
+        OperationCanceledException or TimeoutException => L.T("Core_Error_ConnectionStalled"),
+        HttpRequestException h => L.F("Core_Error_NetworkProblem", h.InnerException?.Message ?? h.Message),
+        IOException io when IsDiskFull(io) => L.T("Core_Error_DiskFull"),
+        IOException io => L.F("Core_Error_ConnectionOrFileProblem", io.Message),
+        UnauthorizedAccessException => L.T("Core_Error_DestinationAccessDenied"),
         _ => ex.Message,
     };
 

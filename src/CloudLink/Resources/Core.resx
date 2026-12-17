@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- English texts of download engine, sign-in and error texts. Keys start with the prefix L.T maps to this file; see Core/Loc.cs. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Core_SignIn_Required" xml:space="preserve">
+    <value>Sign in to {0} to continue.</value>
+    <comment>SignInRequiredException message (Errors.cs). {0} = service name: Microsoft, Google or Google Drive.</comment>
+  </data>
+  <data name="Core_Http_RequestFailed" xml:space="preserve">
+    <value>request failed</value>
+    <comment>Fallback detail inside the Core_Http_* sentences when the service's answer carries no message and no HTTP reason phrase. Lower case on purpose: it follows a colon.</comment>
+  </data>
+  <data name="Core_Http_SignInRefused" xml:space="preserve">
+    <value>The service did not accept the sign-in: {0} (HTTP {1})</value>
+    <comment>Error for an HTTP 401 answer. {0} = detail from the service's own answer (in the service's language) or Core_Http_RequestFailed; {1} = HTTP status code.</comment>
+  </data>
+  <data name="Core_Http_AccessDenied" xml:space="preserve">
+    <value>Access denied: {0} (HTTP {1})</value>
+    <comment>Error for an HTTP 403 answer. {0} = detail from the service's answer; {1} = HTTP status code. The English is quoted in the user guide and compared by tests.</comment>
+  </data>
+  <data name="Core_Http_NotFound" xml:space="preserve">
+    <value>Not found, or the link no longer works: {0} (HTTP {1})</value>
+    <comment>Error for an HTTP 404 answer. {0} = detail from the service's answer; {1} = HTTP status code.</comment>
+  </data>
+  <data name="Core_Http_SlowDown" xml:space="preserve">
+    <value>The service asked to slow down: {0} (HTTP {1})</value>
+    <comment>Error for an HTTP 429 answer (throttling); usually followed by "Trying again in n s". {0} = detail from the service's answer; {1} = HTTP status code.</comment>
+  </data>
+  <data name="Core_Http_Redirected" xml:space="preserve">
+    <value>The service sent the request elsewhere instead of answering: {0} (HTTP {1})</value>
+    <comment>Error for an HTTP 3xx answer that was not followed. {0} = detail from the service's answer; {1} = HTTP status code.</comment>
+  </data>
+  <data name="Core_Http_Error" xml:space="preserve">
+    <value>The service reported an error: {0} (HTTP {1})</value>
+    <comment>Error for any other HTTP failure (400, 5xx...). {0} = detail from the service's answer; {1} = HTTP status code.</comment>
+  </data>
+  <data name="Core_Error_ConnectionStalled" xml:space="preserve">
+    <value>The connection stalled</value>
+    <comment>Errors.Describe: a request timed out or no data arrived for a while. Often followed by ". Trying again in n s".</comment>
+  </data>
+  <data name="Core_Error_NetworkProblem" xml:space="preserve">
+    <value>Network problem: {0}</value>
+    <comment>Errors.Describe for a network failure. {0} = the system's own message (from .NET/Windows, usually English).</comment>
+  </data>
+  <data name="Core_Error_DiskFull" xml:space="preserve">
+    <value>The disk is full</value>
+    <comment>Errors.Describe: writing the file failed because the destination disk is full.</comment>
+  </data>
+  <data name="Core_Error_ConnectionOrFileProblem" xml:space="preserve">
+    <value>Connection or file problem: {0}</value>
+    <comment>Errors.Describe for any other input/output error. {0} = the system's own message.</comment>
+  </data>
+  <data name="Core_Error_DestinationAccessDenied" xml:space="preserve">
+    <value>Windows denied access to the destination file</value>
+    <comment>Errors.Describe: Windows refused to let CloudLink write the file in the chosen folder.</comment>
+  </data>
+  <data name="Core_Download_WaitingForNetwork" xml:space="preserve">
+    <value>Waiting for the network to come back</value>
+    <comment>File status in the list while the PC is offline.</comment>
+  </data>
+  <data name="Core_Download_AlreadyDownloaded" xml:space="preserve">
+    <value>Already downloaded</value>
+    <comment>File status in the list: the file was already in the destination from an earlier run. Quoted in the user guide.</comment>
+  </data>
+  <data name="Core_Download_OnlyPartArrived" xml:space="preserve">
+    <value>Only {0} of {1} arrived</value>
+    <comment>Error when the transfer ended early. {0} = size received, {1} = size expected, both formatted like "3.5 MB".</comment>
+  </data>
+  <data name="Core_Download_DoneStaleChecksum" xml:space="preserve">
+    <value>Done (checksum in the listing is out of date)</value>
+    <comment>File status in the list: two complete downloads agree with each other but not with the checksum the service lists (SharePoint does this for Office files).</comment>
+  </data>
+  <data name="Core_Download_NoConnection" xml:space="preserve">
+    <value>No connection to the service</value>
+    <comment>Reason shown for a file when the service cannot be reached at all; followed by ". Trying again in n s" or shown after "Failed: ".</comment>
+  </data>
+  <data name="Core_Download_TryingAgainIn" xml:space="preserve">
+    <value>{0}. Trying again in {1} s</value>
+    <comment>File status while retrying. {0} = the reason (an error sentence without a final full stop), {1} = whole seconds until the next try. Quoted in the user guide.</comment>
+  </data>
+  <data name="Core_Download_ChecksumMismatch" xml:space="preserve">
+    <value>The downloaded data did not match the checksum</value>
+    <comment>Reason shown for a file whose content failed the checksum check; the file is downloaded again.</comment>
+  </data>
+  <data name="Core_Download_PartialNoLongerMatches" xml:space="preserve">
+    <value>The partial download no longer matches the file; starting over</value>
+    <comment>Reason shown when a half-downloaded .part file cannot be continued; usually followed by ". Trying again in n s".</comment>
+  </data>
+  <data name="Core_Download_ResumedAtWrongPosition" xml:space="preserve">
+    <value>The server resumed at the wrong position; starting over</value>
+    <comment>Reason shown when the server continued a file from a different byte than asked; usually followed by ". Trying again in n s".</comment>
+  </data>
+  <data name="Core_FileState_Waiting" xml:space="preserve">
+    <value>Waiting</value>
+    <comment>File status in the list: not started yet.</comment>
+  </data>
+  <data name="Core_FileState_Downloading" xml:space="preserve">
+    <value>Downloading</value>
+    <comment>File status in the list while downloading and the size is unknown (otherwise a percentage is shown).</comment>
+  </data>
+  <data name="Core_FileState_Checking" xml:space="preserve">
+    <value>Checking</value>
+    <comment>File status in the list while the checksum is being verified.</comment>
+  </data>
+  <data name="Core_FileState_Done" xml:space="preserve">
+    <value>Done</value>
+    <comment>File status in the list: downloaded and verified.</comment>
+  </data>
+  <data name="Core_FileState_Skipped" xml:space="preserve">
+    <value>Skipped: {0}</value>
+    <comment>File status in the list. {0} = why it was skipped (for example a Google Form, which has no file content). Quoted in the user guide.</comment>
+  </data>
+  <data name="Core_FileState_Failed" xml:space="preserve">
+    <value>Failed: {0}</value>
+    <comment>File status in the list after CloudLink gave up. {0} = the reason (an error sentence). Quoted in the user guide.</comment>
+  </data>
+  <data name="Core_FileState_Stopped" xml:space="preserve">
+    <value>Stopped</value>
+    <comment>File status in the list after the user pressed Stop (the Canceled state).</comment>
+  </data>
+  <data name="Core_Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+    <comment>Time left, an hour or more. {0} = hours, {1} = minutes.</comment>
+  </data>
+  <data name="Core_Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} min {1} s</value>
+    <comment>Time left, a minute or more. {0} = minutes, {1} = seconds.</comment>
+  </data>
+  <data name="Core_Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+    <comment>Time left, under a minute. {0} = seconds (at least 1).</comment>
+  </data>
+  <data name="Core_SignIn_NotSetUp" xml:space="preserve">
+    <value>{0} sign-in is not set up yet. Open Settings to enter the application ID.</value>
+    <comment>Shown when signing in without an application (client) ID. {0} = Microsoft or Google. "Settings" is the window name.</comment>
+  </data>
+  <data name="Core_SignIn_TimedOut" xml:space="preserve">
+    <value>The {0} sign-in was not finished in time.</value>
+    <comment>Shown when the browser sign-in was not completed within 10 minutes. {0} = Microsoft or Google. Quoted in the user guide.</comment>
+  </data>
+  <data name="Core_SignIn_NoOfflineAccess" xml:space="preserve">
+    <value>{0} did not grant offline access; sign in again.</value>
+    <comment>Shown when the sign-in gave no refresh token. {0} = Microsoft or Google.</comment>
+  </data>
+  <data name="Core_SignIn_NeedsAdmin" xml:space="preserve">
+    <value>Your organisation requires an administrator to approve CloudLink before this account can use it. Ask your IT administrator to approve it. A link from a personal OneDrive that is open to anyone can also be opened with a personal Microsoft account.</value>
+    <comment>Shown when a work or school account needs admin consent (Microsoft AADSTS90094 and similar). Quoted in the user guide and APP-REGISTRATION.md.</comment>
+  </data>
+  <data name="Core_SignIn_Cancelled" xml:space="preserve">
+    <value>The {0} sign-in was cancelled, or the permission was not granted.</value>
+    <comment>Shown when the sign-in page returned access_denied. {0} = Microsoft or Google. Quoted in the user guide.</comment>
+  </data>
+  <data name="Core_SignIn_Failed" xml:space="preserve">
+    <value>{0} sign-in failed: {1}</value>
+    <comment>Any other sign-in error. {0} = Microsoft or Google; {1} = the error text Microsoft or Google sent back (in their language) or its error code.</comment>
+  </data>
+  <data name="Core_SignInPage_SignedIn" xml:space="preserve">
+    <value>Signed in</value>
+    <comment>Heading of the page the browser shows after a successful sign-in (HTML-encoded by the code). Quoted in the user guide and STORE.md.</comment>
+  </data>
+  <data name="Core_SignInPage_SignedInText" xml:space="preserve">
+    <value>You can close this tab and go back to CloudLink.</value>
+    <comment>Sentence under "Signed in" on the browser page after sign-in.</comment>
+  </data>
+  <data name="Core_SignInPage_NotCompleted" xml:space="preserve">
+    <value>Sign-in did not complete</value>
+    <comment>Heading of the browser page when the sign-in came back with an error.</comment>
+  </data>
+  <data name="Core_SignInPage_NotCompletedText" xml:space="preserve">
+    <value>Go back to CloudLink for details.</value>
+    <comment>Sentence under the failed-sign-in heading on the browser page.</comment>
+  </data>
+  <data name="Core_AppInfo_StoreVersion" xml:space="preserve">
+    <value>{0}, Microsoft Store</value>
+    <comment>Version line of the Store build, in the main window, Help and Settings. {0} = version, possibly with a commit, e.g. "1.4.0 (abc1234)". "Microsoft Store" is a name and stays.</comment>
+  </data>
+</root>

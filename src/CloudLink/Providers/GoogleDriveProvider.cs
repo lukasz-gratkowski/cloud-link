@@ -65,7 +65,7 @@ public sealed class GoogleDriveProvider(HttpClient api, ITokenSource auth, Func<
     public async Task<RemoteEntry> ResolveAsync(Uri link, CancellationToken ct)
     {
         var parsed = ParseLink(link)
-            ?? throw new CloudException("This does not look like a Google Drive file or folder link.", false);
+            ?? throw new CloudException(L.T("Prov_Google_NotADriveLink"), false);
         return await GetItemAsync(parsed.Id, parsed.ResourceKey, ct);
     }
 
@@ -111,8 +111,8 @@ public sealed class GoogleDriveProvider(HttpClient api, ITokenSource auth, Func<
     {
         using var doc = await GetAsync($"{driveBase}/about?fields=user(emailAddress,displayName)", null, null, ct);
         return doc.RootElement.TryGetProperty("user", out var u)
-            ? Str(u, "emailAddress") ?? Str(u, "displayName") ?? "signed in"
-            : "signed in";
+            ? Str(u, "emailAddress") ?? Str(u, "displayName") ?? L.T("Prov_Account_SignedIn")
+            : L.T("Prov_Account_SignedIn");
     }
 
     Task<JsonDocument> GetAsync(string url, string? id, string? resourceKey, CancellationToken ct) =>
@@ -139,7 +139,7 @@ public sealed class GoogleDriveProvider(HttpClient api, ITokenSource auth, Func<
 
     async Task<RemoteEntry> ParseAsync(JsonElement f, string? knownResourceKey, CancellationToken ct)
     {
-        string id = Str(f, "id") ?? throw new CloudException("Google Drive returned an item without an id.", false);
+        string id = Str(f, "id") ?? throw new CloudException(L.T("Prov_Google_ItemWithoutId"), false);
         string name = Str(f, "name") ?? id;
         string mime = Str(f, "mimeType") ?? "";
         string? resourceKey = Str(f, "resourceKey") ?? knownResourceKey;
@@ -147,7 +147,7 @@ public sealed class GoogleDriveProvider(HttpClient api, ITokenSource auth, Func<
         if (mime == ShortcutMime)
         {
             string? target = f.TryGetProperty("shortcutDetails", out var sd) ? Str(sd, "targetId") : null;
-            if (target is null) return Unavailable(id, name, "The shortcut has no target");
+            if (target is null) return Unavailable(id, name, L.T("Prov_Google_ShortcutNoTarget"));
             try
             {
                 string? targetKey = Str(sd, "targetResourceKey");
@@ -155,7 +155,7 @@ public sealed class GoogleDriveProvider(HttpClient api, ITokenSource auth, Func<
             }
             catch (CloudException ex) when (!ex.Transient)
             {
-                return Unavailable(id, name, "The shortcut's target cannot be opened");
+                return Unavailable(id, name, L.T("Prov_Google_ShortcutTargetUnavailable"));
             }
         }
 
@@ -168,7 +168,17 @@ public sealed class GoogleDriveProvider(HttpClient api, ITokenSource auth, Func<
         if (mime.StartsWith("application/vnd.google-apps.", StringComparison.Ordinal))
         {
             if (!Exports.TryGetValue(mime, out var export))
-                return Unavailable(id, name, "Google " + mime[(mime.LastIndexOf('.') + 1)..] + " items cannot be downloaded as files");
+            {
+                // The kinds people meet most often get a sentence of their own, which a language can word by name.
+                string kind = mime[(mime.LastIndexOf('.') + 1)..];
+                return Unavailable(id, name, kind switch
+                {
+                    "form" => L.T("Prov_Google_FormNotDownloadable"),
+                    "site" => L.T("Prov_Google_SiteNotDownloadable"),
+                    "map" => L.T("Prov_Google_MapNotDownloadable"),
+                    _ => L.F("Prov_Google_KindNotDownloadable", kind),
+                });
+            }
             string? exportUrl = f.TryGetProperty("exportLinks", out var links) ? Str(links, export.Mime) : null;
             return new RemoteEntry
             {

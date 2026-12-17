@@ -114,7 +114,7 @@ public sealed class DownloadEngine(HttpClient http)
                 ct.ThrowIfCancellationRequested();
                 while (!NetworkAvailable())
                 {
-                    item.Set(FileState.Retrying, "Waiting for the network to come back");
+                    item.Set(FileState.Retrying, L.T("Core_Download_WaitingForNetwork"));
                     await Task.Delay(NetworkPoll, ct);
                 }
                 attempts++;
@@ -124,7 +124,7 @@ public sealed class DownloadEngine(HttpClient http)
                     long have = new FileInfo(item.LocalPath).Length;
                     item.Size = have;
                     item.Received = have;
-                    item.Set(FileState.Done, "Already downloaded");
+                    item.Set(FileState.Done, L.T("Core_Download_AlreadyDownloaded"));
                     return;
                 }
 
@@ -147,7 +147,7 @@ public sealed class DownloadEngine(HttpClient http)
 
                 long length = new FileInfo(part).Length;
                 if (total is long expected && length != expected)
-                    throw new CloudException($"Only {Format.Bytes(length)} of {Format.Bytes(expected)} arrived", true);
+                    throw new CloudException(L.F("Core_Download_OnlyPartArrived", Format.Bytes(length), Format.Bytes(expected)), true);
 
                 string note = "";
                 if (entry.Hash is not null)
@@ -161,7 +161,7 @@ public sealed class DownloadEngine(HttpClient http)
                             // Two complete, independent downloads agree with each other but not with the
                             // listing. The service lists stale checksums for some files (SharePoint rewrites
                             // Office documents on the way out), so the content is what the server holds.
-                            note = "Done (checksum in the listing is out of date)";
+                            note = L.T("Core_Download_DoneStaleChecksum");
                             Log.Write($"Checksum differs from listing twice with identical content: {item.DisplayPath}");
                         }
                         else
@@ -208,7 +208,7 @@ public sealed class DownloadEngine(HttpClient http)
                     failures++;
                 }
                 bool giveUp = !Errors.IsTransient(ex) || failures > MaxFailures || checksumFailures > 3;
-                string why = offline ? "No connection to the service" : Errors.Describe(ex);
+                string why = offline ? L.T("Core_Download_NoConnection") : Errors.Describe(ex);
                 Log.Write($"{item.DisplayPath}: attempt {attempts}: {ex.GetType().Name}: {why}");
                 if (giveUp)
                 {
@@ -218,7 +218,7 @@ public sealed class DownloadEngine(HttpClient http)
                 }
 
                 var wait = Backoff(offline ? unreachable : failures, (ex as CloudException)?.RetryAfter);
-                item.Set(FileState.Retrying, $"{why}. Trying again in {Math.Max(1, (int)wait.TotalSeconds)} s");
+                item.Set(FileState.Retrying, L.F("Core_Download_TryingAgainIn", why, Math.Max(1, (int)wait.TotalSeconds)));
                 try
                 {
                     await Task.Delay(wait, ct);
@@ -239,7 +239,7 @@ public sealed class DownloadEngine(HttpClient http)
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException) { }
     }
 
-    sealed class ChecksumException() : CloudException("The downloaded data did not match the checksum", true);
+    sealed class ChecksumException() : CloudException(L.T("Core_Download_ChecksumMismatch"), true);
 
     /// <summary>
     /// Whether the destination already holds this file. A file CloudLink finished earlier carries the
@@ -288,7 +288,7 @@ public sealed class DownloadEngine(HttpClient http)
             if (response.Content.Headers.ContentRange?.Length == offset) return offset;
             File.Delete(part);
             item.Received = 0;
-            throw new CloudException("The partial download no longer matches the file; starting over", true);
+            throw new CloudException(L.T("Core_Download_PartialNoLongerMatches"), true);
         }
         if (!response.IsSuccessStatusCode)
         {
@@ -305,7 +305,7 @@ public sealed class DownloadEngine(HttpClient http)
             {
                 File.Delete(part);
                 item.Received = 0;
-                throw new CloudException("The server resumed at the wrong position; starting over", true);
+                throw new CloudException(L.T("Core_Download_ResumedAtWrongPosition"), true);
             }
             total = range.Length ?? offset + response.Content.Headers.ContentLength;
         }

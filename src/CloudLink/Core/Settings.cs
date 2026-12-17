@@ -67,6 +67,8 @@ public sealed class Settings
     public string LastFolder { get; set; } = "";
     public string MicrosoftAccount { get; set; } = "";
     public string GoogleAccount { get; set; } = "";
+    /// <summary>"en" or "pl"; empty to follow the Windows display language. Read once, at start.</summary>
+    public string Language { get; set; } = "";
 
     [JsonIgnore]
     public string EffectiveMicrosoftClientId =>
@@ -144,11 +146,12 @@ public static class AppInfo
     public static string Commit => Informational.Contains('+') ? new string(Informational.Split('+')[1].Take(7).ToArray()) : "";
     public static bool ShowCommit { get; set; } = true;
     // The Store version says so: it and a plain CloudLink.exe on the same PC bring each other's window forward.
-    public static string Display => (ShowCommit && Commit.Length > 0 ? $"{Version} ({Commit})" : Version)
-        + (AppPackage.IsPackaged ? ", Microsoft Store" : "");
+    public static string Display => Store(ShowCommit && Commit.Length > 0 ? $"{Version} ({Commit})" : Version);
 
     /// <summary>For the short line under the name in the main window, where there is little room.</summary>
-    public static string Brief => AppPackage.IsPackaged ? Version + ", Microsoft Store" : Display;
+    public static string Brief => AppPackage.IsPackaged ? Store(Version) : Display;
+
+    static string Store(string version) => AppPackage.IsPackaged ? L.F("Core_AppInfo_StoreVersion", version) : version;
 }
 
 public static class Log

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Polish texts of download engine, sign-in and error texts: the same keys as Core.resx. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Core_SignIn_Required" xml:space="preserve">
+    <value>Aby kontynuować, zaloguj się do usługi {0}.</value>
+  </data>
+  <data name="Core_Http_RequestFailed" xml:space="preserve">
+    <value>żądanie nie powiodło się</value>
+  </data>
+  <data name="Core_Http_SignInRefused" xml:space="preserve">
+    <value>Usługa nie zaakceptowała logowania: {0} (HTTP {1})</value>
+  </data>
+  <data name="Core_Http_AccessDenied" xml:space="preserve">
+    <value>Odmowa dostępu: {0} (HTTP {1})</value>
+  </data>
+  <data name="Core_Http_NotFound" xml:space="preserve">
+    <value>Nie znaleziono albo link już nie działa: {0} (HTTP {1})</value>
+  </data>
+  <data name="Core_Http_SlowDown" xml:space="preserve">
+    <value>Usługa poprosiła o zwolnienie tempa: {0} (HTTP {1})</value>
+  </data>
+  <data name="Core_Http_Redirected" xml:space="preserve">
+    <value>Usługa przekierowała żądanie w inne miejsce, zamiast na nie odpowiedzieć: {0} (HTTP {1})</value>
+  </data>
+  <data name="Core_Http_Error" xml:space="preserve">
+    <value>Usługa zgłosiła błąd: {0} (HTTP {1})</value>
+  </data>
+  <data name="Core_Error_ConnectionStalled" xml:space="preserve">
+    <value>Połączenie przestało odpowiadać</value>
+  </data>
+  <data name="Core_Error_NetworkProblem" xml:space="preserve">
+    <value>Błąd sieci: {0}</value>
+  </data>
+  <data name="Core_Error_DiskFull" xml:space="preserve">
+    <value>Dysk jest pełny</value>
+  </data>
+  <data name="Core_Error_ConnectionOrFileProblem" xml:space="preserve">
+    <value>Problem z połączeniem lub plikiem: {0}</value>
+  </data>
+  <data name="Core_Error_DestinationAccessDenied" xml:space="preserve">
+    <value>System Windows odmówił dostępu do pliku docelowego</value>
+  </data>
+  <data name="Core_Download_WaitingForNetwork" xml:space="preserve">
+    <value>Oczekiwanie na przywrócenie połączenia z siecią</value>
+  </data>
+  <data name="Core_Download_AlreadyDownloaded" xml:space="preserve">
+    <value>Pobrano wcześniej</value>
+  </data>
+  <data name="Core_Download_OnlyPartArrived" xml:space="preserve">
+    <value>Odebrano tylko {0} z {1}</value>
+  </data>
+  <data name="Core_Download_DoneStaleChecksum" xml:space="preserve">
+    <value>Gotowe (suma kontrolna na liście plików usługi jest nieaktualna)</value>
+  </data>
+  <data name="Core_Download_NoConnection" xml:space="preserve">
+    <value>Brak połączenia z usługą</value>
+  </data>
+  <data name="Core_Download_TryingAgainIn" xml:space="preserve">
+    <value>{0}. Ponowna próba za {1} s</value>
+  </data>
+  <data name="Core_Download_ChecksumMismatch" xml:space="preserve">
+    <value>Pobrane dane nie zgadzają się z sumą kontrolną</value>
+  </data>
+  <data name="Core_Download_PartialNoLongerMatches" xml:space="preserve">
+    <value>Częściowo pobrane dane nie pasują już do pliku, pobieranie od nowa</value>
+  </data>
+  <data name="Core_Download_ResumedAtWrongPosition" xml:space="preserve">
+    <value>Serwer wznowił przesyłanie w niewłaściwym miejscu, pobieranie od nowa</value>
+  </data>
+  <data name="Core_FileState_Waiting" xml:space="preserve">
+    <value>Oczekuje</value>
+  </data>
+  <data name="Core_FileState_Downloading" xml:space="preserve">
+    <value>Pobieranie</value>
+  </data>
+  <data name="Core_FileState_Checking" xml:space="preserve">
+    <value>Sprawdzanie</value>
+  </data>
+  <data name="Core_FileState_Done" xml:space="preserve">
+    <value>Gotowe</value>
+  </data>
+  <data name="Core_FileState_Skipped" xml:space="preserve">
+    <value>Pominięto: {0}</value>
+  </data>
+  <data name="Core_FileState_Failed" xml:space="preserve">
+    <value>Błąd: {0}</value>
+  </data>
+  <data name="Core_FileState_Stopped" xml:space="preserve">
+    <value>Zatrzymano</value>
+  </data>
+  <data name="Core_Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} godz. {1} min</value>
+  </data>
+  <data name="Core_Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="Core_Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Core_SignIn_NotSetUp" xml:space="preserve">
+    <value>Logowanie do konta {0} nie jest jeszcze skonfigurowane. Otwórz Ustawienia, aby wprowadzić identyfikator aplikacji.</value>
+  </data>
+  <data name="Core_SignIn_TimedOut" xml:space="preserve">
+    <value>Logowanie do konta {0} nie zostało ukończone w wyznaczonym czasie.</value>
+  </data>
+  <data name="Core_SignIn_NoOfflineAccess" xml:space="preserve">
+    <value>{0} nie przyznał dostępu offline. Zaloguj się ponownie.</value>
+  </data>
+  <data name="Core_SignIn_NeedsAdmin" xml:space="preserve">
+    <value>Twoja organizacja wymaga, aby administrator zatwierdził aplikację CloudLink, zanim to konto będzie mogło z niej korzystać. Poproś administratora IT o jej zatwierdzenie. Link z osobistego konta OneDrive, dostępny dla każdego, można też otworzyć przy użyciu osobistego konta Microsoft.</value>
+  </data>
+  <data name="Core_SignIn_Cancelled" xml:space="preserve">
+    <value>Logowanie do konta {0} zostało anulowane albo nie udzielono uprawnienia.</value>
+  </data>
+  <data name="Core_SignIn_Failed" xml:space="preserve">
+    <value>Nie udało się zalogować do konta {0}: {1}</value>
+  </data>
+  <data name="Core_SignInPage_SignedIn" xml:space="preserve">
+    <value>Zalogowano</value>
+  </data>
+  <data name="Core_SignInPage_SignedInText" xml:space="preserve">
+    <value>Możesz zamknąć tę kartę i wrócić do aplikacji CloudLink.</value>
+  </data>
+  <data name="Core_SignInPage_NotCompleted" xml:space="preserve">
+    <value>Logowanie nie zostało ukończone</value>
+  </data>
+  <data name="Core_SignInPage_NotCompletedText" xml:space="preserve">
+    <value>Wróć do aplikacji CloudLink, aby zobaczyć szczegóły.</value>
+  </data>
+  <data name="Core_AppInfo_StoreVersion" xml:space="preserve">
+    <value>{0}, Microsoft Store</value>
+  </data>
+</root>

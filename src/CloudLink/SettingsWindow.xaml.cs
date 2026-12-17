@@ -26,20 +26,25 @@ public partial class SettingsWindow : Window
         MicrosoftClientIdBox.Text = settings.MicrosoftClientId;
         if (Settings.BuiltInMicrosoftClientId.Length > 0)
         {
-            MicrosoftIntro.Text = "Works out of the box with a personal Microsoft account. A work or school account usually needs its " +
-                "administrator to approve CloudLink once. Enter an application (client) ID here only if you want CloudLink to sign in " +
-                "through your own Microsoft Entra app registration instead.";
+            MicrosoftIntro.Text = L.T("Dlg_Settings_MicrosoftIntroBuiltIn");
         }
         else
         {
-            MicrosoftIntro.Text = "This build has no Microsoft application ID built in. Paste the Application (client) ID of a Microsoft Entra " +
-                "app registration that allows personal and work accounts and has the redirect address http://localhost. " +
-                "Registering one is free; with only a personal Microsoft account you first need a free Azure account. The guide has the steps.";
+            MicrosoftIntro.Text = L.T("Dlg_Settings_MicrosoftIntroNone");
             MicrosoftSetupButtons.Visibility = Visibility.Visible;
-            MicrosoftCaption.Text = "APPLICATION (CLIENT) ID";
+            MicrosoftCaption.Text = L.T("Dlg_Settings_MicrosoftIdCaption");
         }
         ParallelBox.ItemsSource = Enumerable.Range(1, 8).ToList();
         ParallelBox.SelectedItem = Math.Clamp(settings.ParallelDownloads, 1, 8);
+        // Language names in their own language, as Windows lists them.
+        var languages = new List<LanguageChoice> { new("", L.T("Dlg_Settings_LanguageWindows")), new("en", "English"), new("pl", "Polski") };
+        LanguageBox.ItemsSource = languages;
+        LanguageBox.SelectedItem = languages.FirstOrDefault(x => x.Code == settings.Language) ?? languages[0];
+    }
+
+    sealed record LanguageChoice(string Code, string Name)
+    {
+        public override string ToString() => Name;
     }
 
     void Save_Click(object sender, RoutedEventArgs e)
@@ -47,8 +52,7 @@ public partial class SettingsWindow : Window
         string microsoftId = MicrosoftClientIdBox.Text.Trim();
         if (microsoftId.Length > 0 && !Guid.TryParse(microsoftId, out _))
         {
-            MicrosoftError.Text = "That is not an application ID. It looks like 00000000-0000-0000-0000-000000000000 " +
-                "and is shown as \"Application (client) ID\" on the registration's Overview page.";
+            MicrosoftError.Text = L.T("Dlg_Settings_NotAnApplicationId");
             MicrosoftError.Visibility = Visibility.Visible;
             MicrosoftClientIdBox.Focus();
             return;
@@ -58,15 +62,20 @@ public partial class SettingsWindow : Window
         _settings.GoogleClientSecret = GoogleClientSecretBox.Password.Trim();
         _settings.MicrosoftClientId = Settings.CanonicalId(microsoftId);
         _settings.ParallelDownloads = ParallelBox.SelectedItem is int n ? n : 4;
+        string language = (LanguageBox.SelectedItem as LanguageChoice)?.Code ?? "";
+        // Only a choice that changes the language CloudLink speaks needs a new start; "Same as Windows" and
+        // the Windows language itself are the same thing.
+        bool languageChanged = L.Pick(language).Name != L.Culture.Name;
+        _settings.Language = language;
         _settings.Save();
+        // The texts are read once, when CloudLink starts.
+        if (languageChanged)
+            MessageBox.Show(this, L.T("Dlg_Settings_LanguageRestart"), "CloudLink", MessageBoxButton.OK, MessageBoxImage.Information);
         DialogResult = true;
     }
 
-    // The same guide in both places; the Store version opens the copy on the product website.
     void OpenGuide_Click(object sender, RoutedEventArgs e) =>
-        Process.Start(new ProcessStartInfo(AppPackage.IsPackaged
-            ? "https://amgcloud.io/apps/cloudlink/guide/#google-drive"
-            : "https://github.com/lukasz-gratkowski/cloud-link/blob/main/docs/USER-GUIDE.md#google-drive") { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(Links.Guide("google-drive")) { UseShellExecute = true });
 
     void OpenEntra_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo("https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade") { UseShellExecute = true });

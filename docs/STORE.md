@@ -107,7 +107,7 @@ app. Then check:
 | Check | Expected |
 |---|---|
 | Start menu entry and taskbar icon, dark and light theme | "AMG CloudLink", the cloud mark at full size, without a coloured plate behind it |
-| The version line | "Version 1.4.0, Microsoft Store" |
+| The version line | "Version 1.5.0, Microsoft Store" |
 | Microsoft sign-in, with the default browser closed beforehand | The browser opens, the page says *Signed in*, the account button shows the address |
 | A download, and **Stop** then **Continue** | Files arrive, are marked Done and carry on after Stop |
 | `Get-ChildItem "$env:LOCALAPPDATA\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink"` | `settings.json` and, after a sign-in, `microsoft.token` (the log appears with the first error or with **Open log**) |
@@ -180,21 +180,40 @@ counts below were taken from those files.
 | Field in Partner Center | File | Length | Limit |
 |---|---|---|---|
 | Short description | `short-description.txt` | 239 characters | 1,000; the first 270 are shown in some places |
-| Description | `description.txt` | about 4,480 characters | 10,000; plain text, no web addresses |
-| Product features | `features.txt` | 14 lines, the longest 107 characters | 20 features of 200 characters |
+| Description | `description.txt` | about 4,600 characters | 10,000; plain text, no web addresses |
+| Product features | `features.txt` | 15 lines, the longest 107 characters | 20 features of 200 characters |
 | Keywords (formerly search terms) | `keywords.txt` | 7 terms, 17 words | 7 terms of 40 characters, 21 words; no other products' names (policy 10.1.3) |
 | Copyright and trademark info | `copyright.txt` | 171 characters | 200 |
 | Additional system requirements, minimum | `system-requirements.txt` | 5 lines | 11 of 200 characters |
 
 Other fields:
 
-- **What's new in this version**: leave empty for a first submission.
+- **What's new in this version**: `whats-new.txt` (empty for a first submission).
 - **Developed by**: AMG Cloud Engineering
 - **Additional license terms**: the text of [LICENSE](../LICENSE), or the address
   `https://amgcloud.io/apps/cloudlink/license/`. Left empty, Microsoft's standard terms apply instead of MIT.
 
 The description opens with what the app depends on (policy 10.2.4) and ends with the trademark and
 no-affiliation lines.
+
+**Polish listing.** The package declares English (en-US) and Polish (pl-PL) in its manifest, so Partner Center
+offers a Polish listing next to the English one (Store listings → Polish; if it is not listed, add it under
+**Manage additional languages**). Its texts are in [`store/listing/pl`](../store/listing/pl), file for file the
+same as the English ones:
+
+| Field | File | Length |
+|---|---|---|
+| Short description | `pl/short-description.txt` | 267 characters |
+| Description | `pl/description.txt` | about 5,200 characters |
+| Product features | `pl/features.txt` | 15 lines, the longest 142 characters |
+| Keywords | `pl/keywords.txt` | 7 terms, 19 words, the longest 34 characters |
+| Copyright and trademark info | `pl/copyright.txt` | 166 characters |
+| Additional system requirements, minimum | `pl/system-requirements.txt` | 5 lines |
+| What's new in this version | `pl/whats-new.txt` | 270 characters |
+| Screenshot captions | `pl/screenshot-captions.txt` | one line per picture |
+
+Website, support and privacy addresses, the licence terms and the notes for certification are not per
+language; they are entered once.
 
 Some lines describe paths that have not been run against the real services yet. Try them first (section 5).
 If Google sign-in for private links has not been tried by then, change the listing to what has been:
@@ -233,6 +252,13 @@ more (1470 × 1200). The tool needs a connected desktop session.
 | `empty-light` | Paste a share link, choose where to save, press Download. |
 | `downloading-light` | A dropped connection is retried without your help. Press Stop at any time and continue later. |
 | `google-key-4-done` | Google Drive folders too, after a one-time setup with credentials you create yourself. |
+
+For the Polish listing, the same pictures with the window in Polish, and the captions from
+`store/listing/pl/screenshot-captions.txt`:
+
+```powershell
+tools\screenshots.ps1 -Language pl -Out publish-store\listing\screenshots-pl -Only downloading-dark, done-dark, empty-light, downloading-light, google-key-4-done
+```
 
 **Store logo.** Upload `publish-store\listing\store-logo-300.png` as the 1:1 app tile icon (300 × 300). The box
 art and poster art slots are for games.
@@ -276,7 +302,8 @@ What the placeholders need:
 
 1. Raise `Version` in `Directory.Build.props`, add the changelog entry, and commit.
 2. `.\build-msix.ps1`
-3. **Product release** → **Start update** → Packages → upload the new `.msix` → **Submit for certification**.
+3. **Product release** → **Start update** → Packages → upload the new `.msix`; in **Store listings** paste each
+   language's `whats-new.txt` and any listing text that changed → **Submit for certification**.
    Windows installs Store updates by itself. CloudLink's manifest asks Windows to wait with an update until the
    app is closed, so a running download is not cut off (Windows 11 24H2 and later).
 
@@ -292,7 +319,7 @@ account and an Entra application with the Manager role, and it cannot make the f
 | Signed by | a self-signed certificate (Windows says *Unknown publisher*) | the Store |
 | Updates | download the new exe | the Store, by itself |
 | Settings, sign-ins, log | `%LOCALAPPDATA%\CloudLink`, kept until deleted | `%LOCALAPPDATA%\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink`, removed on uninstall |
-| Version line in the window | `Version 1.4.0 (commit)` | `Version 1.4.0, Microsoft Store`; Help and Settings add the commit |
+| Version line in the window | `Version 1.5.0 (commit)` | `Version 1.5.0, Microsoft Store`; Help and Settings add the commit |
 | Guide button | the guide on GitHub | the guide on amgcloud.io |
 | Saving under `AppData` | allowed | refused: Windows would keep the files where File Explorer does not show them |
 | `--demo` | sample window for documentation pictures | ignored |

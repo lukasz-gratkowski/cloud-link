@@ -108,12 +108,7 @@ public sealed class OneDriveProvider(HttpClient api, ITokenSource auth, string g
             // What Graph does with a work or school link it will not open for this account: it sends
             // the request on to SharePoint, often without saying where. By now the link has also been
             // tried as a guest, so both statements below are known, and why is not.
-            throw new CloudException(
-                $"Microsoft would not open this work or school link for the signed-in account (HTTP {ex.StatusCode}). "
-                + "It did not open without an account either, so it may be limited to certain people, need a password, or have expired. "
-                + "Through a sign-in, an organisation's link opens only for accounts that organisation allows, "
-                + "which a personal Microsoft account usually is not.",
-                false) { StatusCode = ex.StatusCode };
+            throw new CloudException(L.F("Prov_OneDrive_WorkLinkRefused", ex.StatusCode), false) { StatusCode = ex.StatusCode };
         }
     }
 
@@ -151,7 +146,7 @@ public sealed class OneDriveProvider(HttpClient api, ITokenSource auth, string g
     static string GuestItemUrl(SharePointGuest guest, RemoteEntry e, bool rootViaShare = true)
     {
         if (e.IsShareRoot && (rootViaShare || e.DriveId is null)) return $"{guest.ApiBase}/shares/{e.ShareToken}/driveItem";
-        if (e.DriveId is null) throw new CloudException($"SharePoint did not say which drive holds \"{e.Name}\".", false);
+        if (e.DriveId is null) throw new CloudException(L.F("Prov_SharePoint_NoDriveForItem", e.Name), false);
         return $"{guest.ApiBase}/drives/{Uri.EscapeDataString(e.DriveId)}/items/{Uri.EscapeDataString(e.Id)}";
     }
 
@@ -174,7 +169,7 @@ public sealed class OneDriveProvider(HttpClient api, ITokenSource auth, string g
             // The next page must be on the same host; the access token or guest cookie is not sent anywhere else.
             if (next is not null && !(Uri.TryCreate(next, UriKind.Absolute, out var nextUri)
                 && nextUri.Scheme == expected.Scheme && nextUri.Authority == expected.Authority))
-                throw new CloudException("OneDrive pointed to an unexpected address for the next page of the listing.", false);
+                throw new CloudException(L.T("Prov_OneDrive_UnexpectedNextPage"), false);
         }
         return result;
     }
@@ -206,9 +201,7 @@ public sealed class OneDriveProvider(HttpClient api, ITokenSource auth, string g
             // not a file) is answered like this every time.
             if (!Uri.TryCreate(address, UriKind.Absolute, out var url)
                 || url.Scheme != Uri.UriSchemeHttps && url.Scheme != new Uri(guest.ApiBase).Scheme)
-                throw new CloudException(
-                    "SharePoint did not give a download address for this file. The link may not allow downloads.",
-                    false) { WithoutAccount = true };
+                throw new CloudException(L.T("Prov_SharePoint_NoDownloadAddress"), false) { WithoutAccount = true };
             return new HttpRequestMessage(HttpMethod.Get, url);
         }
 
@@ -223,7 +216,7 @@ public sealed class OneDriveProvider(HttpClient api, ITokenSource auth, string g
     {
         using var doc = await GetAsync($"{graphBase}/me?$select=userPrincipalName,mail,displayName", ct);
         var r = doc.RootElement;
-        return Str(r, "mail") ?? Str(r, "userPrincipalName") ?? Str(r, "displayName") ?? "signed in";
+        return Str(r, "mail") ?? Str(r, "userPrincipalName") ?? Str(r, "displayName") ?? L.T("Prov_Account_SignedIn");
     }
 
     Task<JsonDocument> GetAsync(string url, CancellationToken ct, string? prefer = null) =>
@@ -240,7 +233,7 @@ public sealed class OneDriveProvider(HttpClient api, ITokenSource auth, string g
         // An item that only points into someone else's drive carries the real identity in remoteItem.
         var src = item.TryGetProperty("remoteItem", out var remote) && remote.ValueKind == JsonValueKind.Object ? remote : item;
 
-        string id = Str(src, "id") ?? Str(item, "id") ?? throw new CloudException("OneDrive returned an item without an id.", false);
+        string id = Str(src, "id") ?? Str(item, "id") ?? throw new CloudException(L.T("Prov_OneDrive_ItemWithoutId"), false);
         string name = Str(item, "name") ?? Str(src, "name") ?? id;
         bool isFile = src.TryGetProperty("file", out var file) && file.ValueKind == JsonValueKind.Object;
         bool isFolder = !isFile && (src.TryGetProperty("folder", out _) || src.TryGetProperty("package", out _));
@@ -281,7 +274,7 @@ public sealed class OneDriveProvider(HttpClient api, ITokenSource auth, string g
             Hash = hash,
             DriveId = driveId,
             ShareToken = shareToken,
-            SkipReason = isFile || isFolder ? null : "This kind of item has no file content",
+            SkipReason = isFile || isFolder ? null : L.T("Prov_OneDrive_NoFileContent"),
         };
     }
 

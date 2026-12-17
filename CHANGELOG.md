@@ -3,6 +3,25 @@
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com),
 and versions follow [Semantic Versioning](https://semver.org).
 
+## [1.5.0] - 2026-12-17
+
+### Added
+- Polish for the whole app: the window, the messages, Help, Settings and the page the browser shows after a
+  sign-in. CloudLink follows the Windows display language, Polish on a Polish Windows and English otherwise.
+  A **Language** choice in Settings (**Same as Windows**, **English**, **Polski**) overrides that; it takes
+  effect the next time CloudLink starts.
+- The user guide, privacy statement, security notes, terms of use and README in Polish (`docs/pl/`,
+  `README.pl.md`).
+- The Microsoft Store package declares Polish, and the Store listing texts are in `store/listing/pl/`.
+
+### Changed
+- The screenshot tool (`tools/screenshots.ps1`) takes `-Language` and finds controls by name in the XAML, so
+  the pictures can be made in either language.
+- Sizes and other numbers in the window are written the way its language writes them (1.69 GB in English,
+  1,69 GB in Polish).
+- The pictures in the user guide show version 1.5.0 (they still showed 1.2.0).
+- The privacy statement lists the language choice among the settings CloudLink keeps.
+
 ## [1.4.0] - 2026-11-10
 
 ### Added

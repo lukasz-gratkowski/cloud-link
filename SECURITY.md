@@ -1,3 +1,5 @@
+Polski: [Bezpieczeństwo](docs/pl/SECURITY.md)
+
 # Security
 
 ## What CloudLink does and does not do

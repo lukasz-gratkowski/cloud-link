@@ -1,0 +1,1 @@
+Pobieraj udostępnione foldery z OneDrive i Google Drive™ na komputer. Wklej link, wybierz folder i kliknij Pobierz. Przerwane pobieranie jest wznawiane od miejsca zatrzymania, a każdy plik jest sprawdzany, zanim zostanie uznany za gotowy. Bezpłatny i otwartoźródłowy.

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Polish texts of OneDrive, SharePoint and Google Drive texts: the same keys as Providers.resx. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Prov_OneDrive_WorkLinkRefused" xml:space="preserve">
+    <value>Microsoft nie otwiera tego linku służbowego lub szkolnego dla zalogowanego konta (HTTP {0}). Link nie otworzył się też bez konta, więc może być dostępny tylko dla określonych osób, wymagać hasła albo być już nieważny. Po zalogowaniu link organizacji otwiera się tylko dla kont, które ta organizacja dopuszcza, a osobiste konto Microsoft zwykle do nich nie należy.</value>
+  </data>
+  <data name="Prov_SharePoint_NoDriveForItem" xml:space="preserve">
+    <value>SharePoint nie podał, na którym dysku znajduje się „{0}”.</value>
+  </data>
+  <data name="Prov_OneDrive_UnexpectedNextPage" xml:space="preserve">
+    <value>OneDrive podał nieoczekiwany adres następnej strony listy plików.</value>
+  </data>
+  <data name="Prov_SharePoint_NoDownloadAddress" xml:space="preserve">
+    <value>SharePoint nie podał adresu pobierania tego pliku. Link może nie zezwalać na pobieranie.</value>
+  </data>
+  <data name="Prov_Account_SignedIn" xml:space="preserve">
+    <value>zalogowano</value>
+  </data>
+  <data name="Prov_OneDrive_ItemWithoutId" xml:space="preserve">
+    <value>OneDrive zwrócił element bez identyfikatora.</value>
+  </data>
+  <data name="Prov_OneDrive_NoFileContent" xml:space="preserve">
+    <value>Element tego rodzaju nie ma zawartości w postaci pliku</value>
+  </data>
+  <data name="Prov_SharePoint_NoLongerOpens" xml:space="preserve">
+    <value>Link nie otwiera się już bez konta. Mógł zostać wyłączony albo ograniczony do określonych osób.</value>
+  </data>
+  <data name="Prov_SharePoint_UnknownLink" xml:space="preserve">
+    <value>SharePoint nie rozpoznaje tego linku. Mógł zostać usunięty albo wygasnąć (HTTP 404)</value>
+  </data>
+  <data name="Prov_SharePoint_PageInsteadOfSharedItem" xml:space="preserve">
+    <value>SharePoint odpowiedział stroną zamiast udostępnionego elementu.</value>
+  </data>
+  <data name="Prov_SharePoint_GuestStopped" xml:space="preserve">
+    <value>SharePoint przestał wpuszczać CloudLink jako gościa. Link mógł zostać wyłączony albo ograniczony do określonych osób.</value>
+  </data>
+  <data name="Prov_SharePoint_PageInsteadOfItem" xml:space="preserve">
+    <value>SharePoint odpowiedział stroną zamiast elementu.</value>
+  </data>
+  <data name="Prov_SharePoint_NotFound" xml:space="preserve">
+    <value>Nie znaleziono albo link już nie działa (HTTP 404)</value>
+  </data>
+  <data name="Prov_Google_NotADriveLink" xml:space="preserve">
+    <value>To nie wygląda na link do pliku lub folderu w Google Drive.</value>
+  </data>
+  <data name="Prov_Google_ItemWithoutId" xml:space="preserve">
+    <value>Google Drive zwrócił element bez identyfikatora.</value>
+  </data>
+  <data name="Prov_Google_ShortcutNoTarget" xml:space="preserve">
+    <value>Skrót nie ma elementu docelowego</value>
+  </data>
+  <data name="Prov_Google_ShortcutTargetUnavailable" xml:space="preserve">
+    <value>Nie można otworzyć elementu docelowego skrótu</value>
+  </data>
+  <data name="Prov_Google_FormNotDownloadable" xml:space="preserve">
+    <value>Formularzy Google nie można pobrać jako plików</value>
+  </data>
+  <data name="Prov_Google_SiteNotDownloadable" xml:space="preserve">
+    <value>Witryn Google nie można pobrać jako plików</value>
+  </data>
+  <data name="Prov_Google_MapNotDownloadable" xml:space="preserve">
+    <value>Map z usługi Moje mapy Google nie można pobrać jako plików</value>
+  </data>
+  <data name="Prov_Google_KindNotDownloadable" xml:space="preserve">
+    <value>Elementów typu Google {0} nie można pobrać jako plików</value>
+  </data>
+</root>

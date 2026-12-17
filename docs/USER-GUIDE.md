@@ -1,9 +1,12 @@
+Polski: [Instrukcja obsługi CloudLink](pl/USER-GUIDE.md)
+
 # CloudLink user guide
 
 **Contents**
 
 - [Getting CloudLink](#getting-cloudlink)
 - [The window](#the-window)
+- [Language](#language)
 - [Downloading](#downloading)
 - [OneDrive and SharePoint](#onedrive-and-sharepoint)
 - [Google Drive](#google-drive): the one-time setup, step by step
@@ -35,6 +38,16 @@ From top to bottom:
    to go, and with problems.
 4. **Files**. Every file with its own progress and status. **In progress** and **Problems** narrow
    the list.
+
+## Language
+
+CloudLink follows the Windows display language: it is in Polish on a Polish Windows and in English on any
+other. To choose for yourself, open **Settings**, pick **Same as Windows**, **English** or **Polski** under
+**Language**, and press **Save**. The change takes effect the next time CloudLink starts; to switch now, close
+CloudLink and start it again.
+
+The log stays in English, so that anyone helping you can read it. Error messages that also appear in the
+window are written to it in the window's language.
 
 ## Downloading
 

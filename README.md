@@ -1,3 +1,5 @@
+Polski: [CloudLink po polsku](README.pl.md)
+
 <p align="center">
   <img src="src/CloudLink/Assets/CloudLink.png" width="96" alt="CloudLink logo">
 </p>
@@ -30,6 +32,7 @@ files themselves, one by one, resumes whatever was interrupted, and verifies eac
 | **Private links** | Links shared with the signed-in account can be downloaded, not only public ones (see [Limits](#limits)). |
 | **Google documents** | Docs, Sheets and Slides are exported to `.docx`, `.xlsx` and `.pptx`. |
 | **Light and dark** | Follows the Windows theme. Animations follow the Windows animation setting. |
+| **English and Polish** | CloudLink speaks English and Polish, following the Windows display language. You can choose the language in **Settings**, under **Language**. |
 
 ## Getting started
 

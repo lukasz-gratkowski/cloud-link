@@ -1,0 +1,7 @@
+pobieranie udostępnionych folderów
+pobieranie z linku
+pobieranie z chmury
+wznawianie pobierania
+pobieranie wielu plików
+pobieranie folderu
+weryfikacja sumy kontrolnej

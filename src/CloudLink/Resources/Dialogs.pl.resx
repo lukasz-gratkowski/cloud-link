@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Polish texts of Help, Settings and the other small windows: the same keys as Dialogs.resx. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Dlg_Save" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="Dlg_Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="Dlg_Settings_Title" xml:space="preserve">
+    <value>Ustawienia CloudLink</value>
+  </data>
+  <data name="Dlg_Settings_GoogleSteps" xml:space="preserve">
+    <value>Zgodnie z wymaganiami Google każdy użytkownik musi raz utworzyć własny dostęp w konsoli Google Cloud:
+1. Utwórz projekt i włącz „Google Drive API”.
+2. Dla linków, które każdy może otworzyć: utwórz klucz API i wklej go poniżej.
+3. Dla linków prywatnych: utwórz klienta OAuth typu „Desktop app” i wklej poniżej jego identyfikator i klucz tajny.</value>
+  </data>
+  <data name="Dlg_Settings_OpenGoogleConsole" xml:space="preserve">
+    <value>Otwórz konsolę Google Cloud</value>
+  </data>
+  <data name="Dlg_Settings_StepByStepGuide" xml:space="preserve">
+    <value>Instrukcja krok po kroku</value>
+  </data>
+  <data name="Dlg_Settings_ApiKeyCaption" xml:space="preserve">
+    <value>KLUCZ API (LINKI PUBLICZNE)</value>
+  </data>
+  <data name="Dlg_Settings_GoogleApiKey" xml:space="preserve">
+    <value>Klucz API Google</value>
+  </data>
+  <data name="Dlg_Settings_ClientIdCaption" xml:space="preserve">
+    <value>IDENTYFIKATOR KLIENTA OAUTH (LOGOWANIE)</value>
+  </data>
+  <data name="Dlg_Settings_GoogleClientId" xml:space="preserve">
+    <value>Identyfikator klienta OAuth Google</value>
+  </data>
+  <data name="Dlg_Settings_ClientSecretCaption" xml:space="preserve">
+    <value>KLUCZ TAJNY KLIENTA OAUTH</value>
+  </data>
+  <data name="Dlg_Settings_GoogleClientSecret" xml:space="preserve">
+    <value>Klucz tajny klienta OAuth Google</value>
+  </data>
+  <data name="Dlg_Settings_OpenEntra" xml:space="preserve">
+    <value>Otwórz centrum administracyjne Microsoft Entra</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftIdOptionalCaption" xml:space="preserve">
+    <value>IDENTYFIKATOR APLIKACJI (KLIENTA), OPCJONALNIE</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftIdCaption" xml:space="preserve">
+    <value>IDENTYFIKATOR APLIKACJI (KLIENTA)</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftId" xml:space="preserve">
+    <value>Identyfikator aplikacji Microsoft</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftIntroBuiltIn" xml:space="preserve">
+    <value>Z osobistym kontem Microsoft działa od razu. Konto służbowe lub szkolne zwykle wymaga jednorazowej zgody administratora na CloudLink. Identyfikator aplikacji (klienta) wpisz tutaj tylko wtedy, gdy CloudLink ma się logować przez Twoją własną rejestrację aplikacji w Microsoft Entra.</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftIntroNone" xml:space="preserve">
+    <value>Ta wersja nie ma wbudowanego identyfikatora aplikacji Microsoft. Wklej identyfikator aplikacji (klienta) z rejestracji aplikacji w Microsoft Entra, która dopuszcza konta osobiste i służbowe oraz ma adres przekierowania http://localhost. Rejestracja jest bezpłatna; mając tylko osobiste konto Microsoft, najpierw załóż bezpłatne konto Azure. Kroki opisuje instrukcja.</value>
+  </data>
+  <data name="Dlg_Settings_NotAnApplicationId" xml:space="preserve">
+    <value>To nie jest identyfikator aplikacji. Ma postać 00000000-0000-0000-0000-000000000000 i widnieje jako „Application (client) ID” na stronie „Overview” rejestracji (w polskiej wersji portalu: „Identyfikator aplikacji (klienta)” na stronie „Przegląd”).</value>
+  </data>
+  <data name="Dlg_Settings_Parallel" xml:space="preserve">
+    <value>Pliki pobierane jednocześnie</value>
+  </data>
+  <data name="Dlg_Settings_ParallelNote" xml:space="preserve">
+    <value>Wartość 4 sprawdza się przy większości połączeń. Zmniejsz ją, jeśli usługa wciąż prosi o zwolnienie tempa.</value>
+  </data>
+  <data name="Dlg_Settings_Language" xml:space="preserve">
+    <value>Język</value>
+  </data>
+  <data name="Dlg_Settings_LanguageNote" xml:space="preserve">
+    <value>CloudLink działa po angielsku i po polsku. Zmiana zacznie obowiązywać po ponownym uruchomieniu CloudLink.</value>
+  </data>
+  <data name="Dlg_Settings_LanguageWindows" xml:space="preserve">
+    <value>Jak w systemie Windows</value>
+  </data>
+  <data name="Dlg_Settings_LanguageRestart" xml:space="preserve">
+    <value>Nowy język będzie używany po ponownym uruchomieniu CloudLink. Aby przełączyć go od razu, zamknij CloudLink i uruchom go ponownie.</value>
+  </data>
+  <data name="Dlg_Help_Title" xml:space="preserve">
+    <value>Pomoc CloudLink</value>
+  </data>
+  <data name="Dlg_Help_Heading" xml:space="preserve">
+    <value>Jak działa CloudLink</value>
+  </data>
+  <data name="Dlg_Help_Subheading" xml:space="preserve">
+    <value>Najważniejsze informacje, opisane prostymi słowami</value>
+  </data>
+  <data name="Dlg_Help_GotIt" xml:space="preserve">
+    <value>Rozumiem</value>
+  </data>
+  <data name="Dlg_Help_OpenLog" xml:space="preserve">
+    <value>Otwórz dziennik</value>
+  </data>
+  <data name="Dlg_Help_OpenLogTip" xml:space="preserve">
+    <value>Zapis tego, co się działo, przydatny przy prośbie o pomoc</value>
+  </data>
+  <data name="Dlg_Help_Privacy" xml:space="preserve">
+    <value>Prywatność</value>
+  </data>
+  <data name="Dlg_Help_PrivacyTip" xml:space="preserve">
+    <value>Otwiera oświadczenie o ochronie prywatności w przeglądarce</value>
+  </data>
+  <data name="Dlg_Help_OpenThatFolder" xml:space="preserve">
+    <value>Otwórz ten folder</value>
+  </data>
+  <data name="Dlg_Help_ShareLinks_Title" xml:space="preserve">
+    <value>Linki udostępniania</value>
+  </data>
+  <data name="Dlg_Help_ShareLinks_Text" xml:space="preserve">
+    <value>Link udostępniania to adres, który ktoś Ci wysyła, aby udostępnić folder lub plik w usłudze OneDrive lub Google Drive. Wklej go do pola u góry, po jednym linku w wierszu. Cały folder jest pobierany ze wszystkimi podfolderami do folderu o tej samej nazwie w miejscu wybranym w polu „Zapisz w”.</value>
+  </data>
+  <data name="Dlg_Help_SigningIn_Title" xml:space="preserve">
+    <value>Logowanie</value>
+  </data>
+  <data name="Dlg_Help_SigningIn_Text" xml:space="preserve">
+    <value>Usługi zwykle udostępniają pliki tylko zalogowanym kontom, dlatego pierwsze pobieranie otwiera przeglądarkę, w której możesz się zalogować. CloudLink nigdy nie widzi Twojego hasła i potem pozostaje zalogowany. Przyciski w prawym górnym rogu pokazują, które konta są połączone; kliknij przycisk konta, aby się z niego wylogować. Google Drive wymaga najpierw jednorazowej konfiguracji, opisanej w oknie Ustawienia. Link z usługi OneDrive lub SharePoint organizacji, udostępniony każdemu, kto ma link, nie wymaga logowania: CloudLink otwiera go jako gość, tak jak okno przeglądania prywatnego (InPrivate).</value>
+  </data>
+  <data name="Dlg_Help_Stopping_Title" xml:space="preserve">
+    <value>Zatrzymywanie i wznawianie</value>
+  </data>
+  <data name="Dlg_Help_Stopping_Text" xml:space="preserve">
+    <value>W dowolnej chwili możesz kliknąć przycisk Zatrzymaj, zamknąć program lub ponownie uruchomić komputer; nie szkodzi też zerwanie połączenia. Niedokończone pliki są zachowywane z rozszerzeniem .part. Ponownie kliknij przycisk Pobierz, używając tego samego linku i folderu, a CloudLink wznowi pracę od miejsca, w którym się zatrzymał, i pominie wszystko, co jest już kompletne.</value>
+  </data>
+  <data name="Dlg_Help_Checking_Title" xml:space="preserve">
+    <value>Skąd wiadomo, że pliki są poprawne</value>
+  </data>
+  <data name="Dlg_Help_Checking_Text" xml:space="preserve">
+    <value>Każdy plik jest porównywany z rozmiarem i sumą kontrolną (cyfrowym odciskiem palca zawartości) podanymi przez usługę. Plik, który się nie zgadza, jest pobierany ponownie. Właściwą nazwę dostaje tylko kompletny, sprawdzony plik, więc każdemu plikowi bez rozszerzenia .part można ufać.</value>
+  </data>
+  <data name="Dlg_Help_Problems_Title" xml:space="preserve">
+    <value>Gdy coś pójdzie nie tak</value>
+  </data>
+  <data name="Dlg_Help_Problems_Text" xml:space="preserve">
+    <value>Po zerwaniu połączenia, przy zajętych serwerach lub gdy pobieranie utknie, CloudLink automatycznie ponawia próbę, za każdym razem po dłuższej przerwie, a gdy sieć jest niedostępna, czeka, aż wróci. Plik ze stanem „Błąd” pokazuje przyczynę; kliknij przycisk Spróbuj ponownie, a CloudLink pobierze tylko te pliki, których nie udało się pobrać. Stan „Pominięto” oznacza, że element nie ma zawartości w postaci pliku; tak jest na przykład w przypadku formularza Google.</value>
+  </data>
+  <data name="Dlg_Help_Safety_Title" xml:space="preserve">
+    <value>Bezpieczeństwo i prywatność</value>
+  </data>
+  <data name="Dlg_Help_Safety_Text" xml:space="preserve">
+    <value>CloudLink tylko pobiera: nigdy niczego nie przekazuje do chmury, nie zmienia ani nie usuwa w niej plików i nigdy nie uruchamia tego, co pobierze. Otwarcie linku OneDrive zostaje odnotowane jako otwarcie przez Twoje konto, tak samo jak przy otwarciu go w przeglądarce. Pliki są oznaczane jako pochodzące z internetu, więc Windows i Office stosują przy ich otwieraniu zwykłe środki ostrożności. Twoje sesje logowania są przechowywane w postaci zaszyfrowanej dla Twojego konta Windows w folderze {0} i nigdzie indziej.</value>
+  </data>
+</root>

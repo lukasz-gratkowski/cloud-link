@@ -110,7 +110,7 @@ public sealed class OAuthSession(Func<OAuthConfig> config, string tokenFileName,
     {
         var cfg = config();
         if (cfg.ClientId.Length == 0)
-            throw new CloudException($"{cfg.Service} sign-in is not set up yet. Open Settings to enter the application ID.", false);
+            throw new CloudException(L.F("Core_SignIn_NotSetUp", cfg.Service), false);
         using var loopback = new LoopbackReceiver();
         string redirect = $"http://{cfg.RedirectHost}:{loopback.Port}";
         string verifier = Base64Url(RandomNumberGenerator.GetBytes(32));
@@ -140,7 +140,7 @@ public sealed class OAuthSession(Func<OAuthConfig> config, string tokenFileName,
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            throw new CloudException($"The {cfg.Service} sign-in was not finished in time.", false);
+            throw new CloudException(L.F("Core_SignIn_TimedOut", cfg.Service), false);
         }
 
         if (reply.TryGetValue("error", out string? error))
@@ -161,7 +161,7 @@ public sealed class OAuthSession(Func<OAuthConfig> config, string tokenFileName,
         try { await RedeemAsync(cfg, form, null, ct); }
         finally { _gate.Release(); }
         if (!IsSignedIn)
-            throw new CloudException($"{cfg.Service} did not grant offline access; sign in again.", false);
+            throw new CloudException(L.F("Core_SignIn_NoOfflineAccess", cfg.Service), false);
     }
 
     /// <param name="refreshing">The stored sign-in being renewed, or null when redeeming a fresh sign-in.</param>
@@ -208,13 +208,12 @@ public sealed class OAuthSession(Func<OAuthConfig> config, string tokenFileName,
         string text = description ?? "";
         string[] needsAdmin = ["AADSTS90094", "AADSTS900941", "AADSTS90093", "AADSTS65001", "AADSTS900981"];
         if (needsAdmin.Any(code => text.Contains(code, StringComparison.OrdinalIgnoreCase)))
-            return "Your organisation requires an administrator to approve CloudLink before this account can use it. " +
-                "Ask your IT administrator to approve it. A link from a personal OneDrive that is open to anyone can also be opened with a personal Microsoft account.";
+            return L.T("Core_SignIn_NeedsAdmin");
         if (error == "access_denied")
-            return $"The {service} sign-in was cancelled, or the permission was not granted.";
+            return L.F("Core_SignIn_Cancelled", service);
         int detail = text.IndexOf("Trace ID", StringComparison.OrdinalIgnoreCase);
         if (detail > 0) text = text[..detail].Trim();   // the trace and correlation IDs mean nothing to the reader
-        return $"{service} sign-in failed: {(text.Length > 0 ? text : error)}";
+        return L.F("Core_SignIn_Failed", service, text.Length > 0 ? text : error);
     }
 
     /// <summary>
@@ -354,8 +353,8 @@ sealed class LoopbackReceiver : IDisposable
                     && query.TryGetValue("state", out string? state) && state == expectedState;
                 string page = ours
                     ? (query.ContainsKey("code")
-                        ? "<h2>Signed in</h2><p>You can close this tab and go back to CloudLink.</p>"
-                        : "<h2>Sign-in did not complete</h2><p>Go back to CloudLink for details.</p>")
+                        ? Page(L.T("Core_SignInPage_SignedIn"), L.T("Core_SignInPage_SignedInText"))
+                        : Page(L.T("Core_SignInPage_NotCompleted"), L.T("Core_SignInPage_NotCompletedText")))
                     : "";
                 byte[] bodyBytes = Encoding.UTF8.GetBytes(
                     $"<!doctype html><meta charset=utf-8><title>CloudLink</title><body style=\"font-family:Segoe UI,sans-serif;margin:3em\">{page}</body>");
@@ -371,6 +370,9 @@ sealed class LoopbackReceiver : IDisposable
         {
         }
     }
+
+    static string Page(string heading, string text) =>
+        $"<h2>{WebUtility.HtmlEncode(heading)}</h2><p>{WebUtility.HtmlEncode(text)}</p>";
 
     static async Task<string> ReadRequestLineAsync(NetworkStream stream, CancellationToken ct)
     {

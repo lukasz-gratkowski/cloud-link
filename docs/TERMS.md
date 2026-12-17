@@ -1,3 +1,5 @@
+Polski: [Warunki użytkowania CloudLink](pl/TERMS.md)
+
 # CloudLink terms of use
 
 *Last updated: 5 October 2026*

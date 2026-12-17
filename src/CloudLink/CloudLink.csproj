@@ -16,7 +16,8 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Product>CloudLink</Product>
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
-    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- English is built in; Polish comes as a satellite assembly, with .NET's and WPF's own Polish texts. -->
+    <SatelliteResourceLanguages>en;pl</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>

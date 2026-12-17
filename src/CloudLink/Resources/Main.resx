@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- English texts of the main window. Keys start with the prefix L.T maps to this file; see Core/Loc.cs. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Main_Account_MicrosoftSignIn" xml:space="preserve">
+    <value>Microsoft: sign in</value>
+    <comment>Microsoft account button text when not signed in (an application ID is available).</comment>
+  </data>
+  <data name="Main_Account_MicrosoftSignedIn" xml:space="preserve">
+    <value>Microsoft: signed in</value>
+    <comment>Microsoft account button text when signed in but the account name is unknown.</comment>
+  </data>
+  <data name="Main_Account_MicrosoftSetUp" xml:space="preserve">
+    <value>Microsoft: set up</value>
+    <comment>Microsoft account button text when no application ID exists yet.</comment>
+  </data>
+  <data name="Main_Account_MicrosoftSignedInTip" xml:space="preserve">
+    <value>Signed in for OneDrive links. Click to sign out.</value>
+    <comment>Tooltip of the Microsoft account button.</comment>
+  </data>
+  <data name="Main_Account_MicrosoftSignInTip" xml:space="preserve">
+    <value>Sign in with the Microsoft account that should open OneDrive links</value>
+    <comment>Tooltip of the Microsoft account button.</comment>
+  </data>
+  <data name="Main_Account_MicrosoftSetUpTip" xml:space="preserve">
+    <value>OneDrive needs an application ID first. Click to set it up.</value>
+    <comment>Tooltip of the Microsoft account button.</comment>
+  </data>
+  <data name="Main_Account_MicrosoftSignedInName" xml:space="preserve">
+    <value>Microsoft account: {0}, signed in</value>
+    <comment>Accessible name (screen readers) of the Microsoft button. {0} = account address or the button text.</comment>
+  </data>
+  <data name="Main_Account_MicrosoftNotSignedInName" xml:space="preserve">
+    <value>Microsoft account: not signed in</value>
+    <comment>Accessible name (screen readers) of the Microsoft button.</comment>
+  </data>
+  <data name="Main_Account_GoogleSignedIn" xml:space="preserve">
+    <value>Google: signed in</value>
+    <comment>Google account button text when signed in but the account name is unknown.</comment>
+  </data>
+  <data name="Main_Account_GooglePublicOnly" xml:space="preserve">
+    <value>Google: public links only</value>
+    <comment>Google account button text when only an API key is set.</comment>
+  </data>
+  <data name="Main_Account_GoogleSetUp" xml:space="preserve">
+    <value>Google: set up</value>
+    <comment>Google account button text when nothing is set up. Also the XAML placeholder.</comment>
+  </data>
+  <data name="Main_Account_GoogleSignedInTip" xml:space="preserve">
+    <value>Signed in for Google Drive links. Click to sign out.</value>
+    <comment>Tooltip of the Google account button.</comment>
+  </data>
+  <data name="Main_Account_GooglePublicOnlyTip" xml:space="preserve">
+    <value>An API key is set, which opens public links. Click to sign in for private ones.</value>
+    <comment>Tooltip of the Google account button.</comment>
+  </data>
+  <data name="Main_Account_GoogleSetUpTip" xml:space="preserve">
+    <value>Google Drive needs a one-time setup. Click to start.</value>
+    <comment>Tooltip of the Google account button.</comment>
+  </data>
+  <data name="Main_Account_GoogleSignedInName" xml:space="preserve">
+    <value>Google account: {0}, signed in</value>
+    <comment>Accessible name of the Google button. {0} = account address or the button text.</comment>
+  </data>
+  <data name="Main_Account_GoogleName" xml:space="preserve">
+    <value>Google account: {0}</value>
+    <comment>Accessible name of the Google button when not signed in. {0} = the button text, such as "Google: set up".</comment>
+  </data>
+  <data name="Main_Ask_SignOutMicrosoft" xml:space="preserve">
+    <value>Sign out of the Microsoft account?</value>
+    <comment>Yes/No message box.</comment>
+  </data>
+  <data name="Main_Ask_SignOutGoogle" xml:space="preserve">
+    <value>Sign out of the Google account?</value>
+    <comment>Yes/No message box.</comment>
+  </data>
+  <data name="Main_Ask_CloseWhileDownloading" xml:space="preserve">
+    <value>A download is running. Stop it and close? It can be continued later.</value>
+    <comment>Yes/No message box when the window is closed during a download.</comment>
+  </data>
+  <data name="Main_Ask_CloseWhileWorking" xml:space="preserve">
+    <value>CloudLink is still working. Stop and close?</value>
+    <comment>Yes/No message box when the window is closed while signing in or listing files.</comment>
+  </data>
+  <data name="Main_Settings_MicrosoftSetupReason" xml:space="preserve">
+    <value>This build of CloudLink has no Microsoft application ID built in, so OneDrive needs one entered below.</value>
+    <comment>Notice shown at the top of Settings when it opens because OneDrive has no application ID.</comment>
+  </data>
+  <data name="Main_Settings_GoogleSignInReason" xml:space="preserve">
+    <value>Google sign-in needs a client ID and secret first. The steps are below.</value>
+    <comment>Notice at the top of Settings when opened from the Google button without an OAuth client.</comment>
+  </data>
+  <data name="Main_Settings_GoogleSetupReason" xml:space="preserve">
+    <value>Google Drive needs a one-time setup: either an API key (public links) or a client ID and secret (sign-in).</value>
+    <comment>Notice at the top of Settings when a Google link is downloaded with nothing set up.</comment>
+  </data>
+  <data name="Main_Help" xml:space="preserve">
+    <value>Help</value>
+    <comment>Accessible name of the Help icon button.</comment>
+  </data>
+  <data name="Main_Help_ToolTip" xml:space="preserve">
+    <value>Help (F1)</value>
+    <comment>Tooltip of the Help icon button.</comment>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Tooltip and accessible name of the Settings icon button.</comment>
+  </data>
+  <data name="Main_Version" xml:space="preserve">
+    <value>Version {0}</value>
+    <comment>Under the CloudLink name. {0} = version number.</comment>
+  </data>
+  <data name="Main_SharedLink_Caption" xml:space="preserve">
+    <value>SHARED LINK</value>
+    <comment>Caption above the link box (written in capitals).</comment>
+  </data>
+  <data name="Main_SharedLinks_Name" xml:space="preserve">
+    <value>Shared links, one per line</value>
+    <comment>Accessible name of the link box.</comment>
+  </data>
+  <data name="Main_Links_Hint" xml:space="preserve">
+    <value>Paste a OneDrive or Google Drive link. More than one? Put each on its own line.</value>
+    <comment>Grey hint inside the empty link box.</comment>
+  </data>
+  <data name="Main_Paste" xml:space="preserve">
+    <value>Paste</value>
+    <comment>Button text.</comment>
+  </data>
+  <data name="Main_Paste_ToolTip" xml:space="preserve">
+    <value>Add the link from the clipboard</value>
+    <comment>Tooltip of the Paste button.</comment>
+  </data>
+  <data name="Main_Paste_Name" xml:space="preserve">
+    <value>Paste link from clipboard</value>
+    <comment>Accessible name of the Paste button.</comment>
+  </data>
+  <data name="Main_SaveTo_Caption" xml:space="preserve">
+    <value>SAVE TO</value>
+    <comment>Caption above the destination folder box (capitals).</comment>
+  </data>
+  <data name="Main_Destination_Name" xml:space="preserve">
+    <value>Destination folder</value>
+    <comment>Accessible name of the destination folder box.</comment>
+  </data>
+  <data name="Main_Browse" xml:space="preserve">
+    <value>Browse</value>
+    <comment>Button text.</comment>
+  </data>
+  <data name="Main_Browse_ToolTip" xml:space="preserve">
+    <value>Choose the folder the files go into</value>
+    <comment>Tooltip of the Browse button.</comment>
+  </data>
+  <data name="Main_Browse_Name" xml:space="preserve">
+    <value>Browse for destination folder</value>
+    <comment>Accessible name of the Browse button.</comment>
+  </data>
+  <data name="Main_Browse_DialogTitle" xml:space="preserve">
+    <value>Where should the files go?</value>
+    <comment>Title of the folder picker opened by Browse.</comment>
+  </data>
+  <data name="Main_Download" xml:space="preserve">
+    <value>Download</value>
+    <comment>The main button. Quoted as a button name in other texts.</comment>
+  </data>
+  <data name="Main_Continue" xml:space="preserve">
+    <value>Continue</value>
+    <comment>The main button after a run was stopped.</comment>
+  </data>
+  <data name="Main_TryAgain" xml:space="preserve">
+    <value>Try again</value>
+    <comment>The main button after a run with failed files.</comment>
+  </data>
+  <data name="Main_Stop" xml:space="preserve">
+    <value>Stop</value>
+    <comment>Button shown in place of Download while working; also its accessible name.</comment>
+  </data>
+  <data name="Main_Stop_ToolTip" xml:space="preserve">
+    <value>Stop now (Esc). What is finished is kept and the rest can be continued later.</value>
+    <comment>Tooltip of the Stop button.</comment>
+  </data>
+  <data name="Main_OverallProgress_Name" xml:space="preserve">
+    <value>Overall progress</value>
+    <comment>Accessible name of the progress bar on the status card.</comment>
+  </data>
+  <data name="Main_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+    <comment>Button text on the status card.</comment>
+  </data>
+  <data name="Main_OpenFolder_ToolTip" xml:space="preserve">
+    <value>Show the destination folder in File Explorer</value>
+    <comment>Tooltip of the Open folder button.</comment>
+  </data>
+  <data name="Main_OpenFolder_Name" xml:space="preserve">
+    <value>Open destination folder</value>
+    <comment>Accessible name of the Open folder button.</comment>
+  </data>
+  <data name="Main_Filter_All" xml:space="preserve">
+    <value>All</value>
+    <comment>File list filter (segmented button).</comment>
+  </data>
+  <data name="Main_Filter_InProgress" xml:space="preserve">
+    <value>In progress</value>
+    <comment>File list filter (segmented button).</comment>
+  </data>
+  <data name="Main_Filter_Problems" xml:space="preserve">
+    <value>Problems</value>
+    <comment>File list filter (segmented button).</comment>
+  </data>
+  <data name="Main_Files_Caption" xml:space="preserve">
+    <value>FILES</value>
+    <comment>Caption above the file list before the files are counted (capitals).</comment>
+  </data>
+  <data name="Main_FileCount" xml:space="preserve">
+    <value>{0:N0} FILE|{0:N0} FILES</value>
+    <comment>Caption above the file list (capitals). {0} = number of files.</comment>
+  </data>
+  <data name="Main_Files_Name" xml:space="preserve">
+    <value>Files</value>
+    <comment>Accessible name of the file list.</comment>
+  </data>
+  <data name="Main_Column_File" xml:space="preserve">
+    <value>File</value>
+    <comment>File list column header.</comment>
+  </data>
+  <data name="Main_Column_Size" xml:space="preserve">
+    <value>Size</value>
+    <comment>File list column header (90 px wide).</comment>
+  </data>
+  <data name="Main_Column_Progress" xml:space="preserve">
+    <value>Progress</value>
+    <comment>File list column header.</comment>
+  </data>
+  <data name="Main_Column_Status" xml:space="preserve">
+    <value>Status</value>
+    <comment>File list column header.</comment>
+  </data>
+  <data name="Main_Empty_Title" xml:space="preserve">
+    <value>Nothing here yet</value>
+    <comment>Shown in the empty file list.</comment>
+  </data>
+  <data name="Main_Empty_Detail" xml:space="preserve">
+    <value>Paste a share link above, or drop one anywhere on this window.
+The files in it will be listed here.</value>
+    <comment>Shown in the empty file list; two lines.</comment>
+  </data>
+  <data name="Main_Stat_Done" xml:space="preserve">
+    <value>{0:N0} done|{0:N0} done</value>
+    <comment>Counter under the progress bar (green dot). {0} = files finished; agrees with "plik".</comment>
+  </data>
+  <data name="Main_Stat_ToGo" xml:space="preserve">
+    <value>{0:N0} to go|{0:N0} to go</value>
+    <comment>Counter under the progress bar (blue dot). {0} = files not finished yet.</comment>
+  </data>
+  <data name="Main_Stat_Problems" xml:space="preserve">
+    <value>{0:N0} problem|{0:N0} problems</value>
+    <comment>Counter under the progress bar (red dot). {0} = failed or skipped files.</comment>
+  </data>
+  <data name="Main_Link_NotHttps" xml:space="preserve">
+    <value>"{0}" is not an https link.</value>
+    <comment>Detail when the link box holds something that is not an https address. {0} = the text (shortened).</comment>
+  </data>
+  <data name="Main_Link_NotCloudAddress" xml:space="preserve">
+    <value>"{0}" is not a OneDrive or Google Drive address.</value>
+    <comment>Detail when a link points elsewhere. {0} = the host name, such as example.com.</comment>
+  </data>
+  <data name="Main_Status_Ready" xml:space="preserve">
+    <value>Ready when you are</value>
+    <comment>Status headline at start. The code compares the headline with this text.</comment>
+  </data>
+  <data name="Main_Status_PasteHint" xml:space="preserve">
+    <value>Paste a shared link above and press Download.</value>
+    <comment>Status detail at start and after signing in.</comment>
+  </data>
+  <data name="Main_Status_ClipboardLink" xml:space="preserve">
+    <value>Found a link on the clipboard. Press Download to start.</value>
+    <comment>Status detail when a link was taken from the clipboard.</comment>
+  </data>
+  <data name="Main_Status_NoFolderYet" xml:space="preserve">
+    <value>That folder does not exist yet</value>
+    <comment>Status headline after Open folder.</comment>
+  </data>
+  <data name="Main_Status_NoFolderYetDetail" xml:space="preserve">
+    <value>It is created when a download starts.</value>
+    <comment>Status detail after Open folder.</comment>
+  </data>
+  <data name="Main_Status_SignedIn" xml:space="preserve">
+    <value>Signed in</value>
+    <comment>Status headline.</comment>
+  </data>
+  <data name="Main_Status_SignInStopped" xml:space="preserve">
+    <value>Sign-in stopped</value>
+    <comment>Status headline after Stop during sign-in.</comment>
+  </data>
+  <data name="Main_Status_NothingChanged" xml:space="preserve">
+    <value>Nothing was changed.</value>
+    <comment>Status detail after Stop during sign-in.</comment>
+  </data>
+  <data name="Main_Status_SignInFailed" xml:space="preserve">
+    <value>Sign-in did not work</value>
+    <comment>Status headline (error). Quoted in the user guide.</comment>
+  </data>
+  <data name="Main_Status_WaitingMicrosoft" xml:space="preserve">
+    <value>Waiting for the Microsoft sign-in</value>
+    <comment>Status headline while the browser shows Microsoft's sign-in. Quoted in the user guide.</comment>
+  </data>
+  <data name="Main_Status_WaitingMicrosoftDetail" xml:space="preserve">
+    <value>Finish signing in in your browser. Microsoft's page mentions editing files; that permission is what lets an app open share links, and CloudLink only downloads. Stop cancels.</value>
+    <comment>Status detail during the Microsoft sign-in.</comment>
+  </data>
+  <data name="Main_Status_WaitingMicrosoftDetailWhy" xml:space="preserve">
+    <value>{0} Finish signing in in your browser. Microsoft's page mentions editing files; that permission is what lets an app open share links, and CloudLink only downloads. Stop cancels.</value>
+    <comment>Same as Main_Status_WaitingMicrosoftDetail with a reason first. {0} = a sentence saying why the sign-in is needed (Main_Status_NeedsMicrosoftSignIn).</comment>
+  </data>
+  <data name="Main_Status_NeedsMicrosoftSignIn" xml:space="preserve">
+    <value>This link did not open without an account, so it needs a Microsoft sign-in.</value>
+    <comment>Sentence put before the Microsoft sign-in detail. Quoted in the user guide.</comment>
+  </data>
+  <data name="Main_Status_WaitingGoogle" xml:space="preserve">
+    <value>Waiting for the Google sign-in</value>
+    <comment>Status headline while the browser shows Google's sign-in.</comment>
+  </data>
+  <data name="Main_Status_WaitingGoogleDetail" xml:space="preserve">
+    <value>Finish signing in in your browser, then come back here. Stop cancels.</value>
+    <comment>Status detail during the Google sign-in.</comment>
+  </data>
+  <data name="Main_Status_NoLinkYet" xml:space="preserve">
+    <value>There is no link yet</value>
+    <comment>Status headline when Download is pressed with an empty link box.</comment>
+  </data>
+  <data name="Main_Status_NoLinkYetDetail" xml:space="preserve">
+    <value>Paste a shared OneDrive or Google Drive link into the box above.</value>
+    <comment>Status detail when the link box is empty.</comment>
+  </data>
+  <data name="Main_Status_LinkUnusable" xml:space="preserve">
+    <value>That link cannot be used</value>
+    <comment>Status headline; the detail is Main_Link_NotHttps or Main_Link_NotCloudAddress.</comment>
+  </data>
+  <data name="Main_Folder_NotFullPath" xml:space="preserve">
+    <value>Enter the full path of a folder, for example C:\Users\you\Downloads, or press Browse.</value>
+    <comment>Status detail when the destination is not a full path. The sample path stays as it is.</comment>
+  </data>
+  <data name="Main_Folder_UnderAppData" xml:space="preserve">
+    <value>The Microsoft Store version of CloudLink cannot save under AppData: Windows may keep such files where File Explorer does not show them. Choose another folder, for example Downloads.</value>
+    <comment>Status detail (Store version only). Pobrane = Downloads as Polish Windows shows it.</comment>
+  </data>
+  <data name="Main_Status_FolderUnusable" xml:space="preserve">
+    <value>That folder cannot be used</value>
+    <comment>Status headline for a destination folder problem.</comment>
+  </data>
+  <data name="Main_Status_CheckingSignIn" xml:space="preserve">
+    <value>Checking the sign-in</value>
+    <comment>Status headline.</comment>
+  </data>
+  <data name="Main_Status_NotSetUp" xml:space="preserve">
+    <value>{0} is not set up yet</value>
+    <comment>Status headline. {0} = OneDrive or Google Drive.</comment>
+  </data>
+  <data name="Main_Status_NotSetUpDetail" xml:space="preserve">
+    <value>Open Settings to finish the one-time setup, then press Download again.</value>
+    <comment>Status detail.</comment>
+  </data>
+  <data name="Main_Status_LinkNotOpened" xml:space="preserve">
+    <value>The link could not be opened</value>
+    <comment>Status headline (error while listing). Quoted in the user guide.</comment>
+  </data>
+  <data name="Main_Status_Looking" xml:space="preserve">
+    <value>Looking through the shared items</value>
+    <comment>Status headline while files are listed.</comment>
+  </data>
+  <data name="Main_Status_LookingDetail" xml:space="preserve">
+    <value>Finding every file and folder behind the link.</value>
+    <comment>Status detail while files are listed.</comment>
+  </data>
+  <data name="Main_Status_FoundSoFar" xml:space="preserve">
+    <value>{0:N0} files found so far.|{0:N0} files found so far.</value>
+    <comment>Status detail, updated while listing. {0} = files found. English keeps "files" for 1, as before.</comment>
+  </data>
+  <data name="Main_Status_LinkEmpty" xml:space="preserve">
+    <value>The link opened, but it is empty</value>
+    <comment>Status headline.</comment>
+  </data>
+  <data name="Main_Status_LinkEmptyDetail" xml:space="preserve">
+    <value>There are no files in the shared folder.</value>
+    <comment>Status detail.</comment>
+  </data>
+  <data name="Main_Status_NoRoom" xml:space="preserve">
+    <value>Not enough free space</value>
+    <comment>Status headline.</comment>
+  </data>
+  <data name="Main_Status_NoRoomDetail" xml:space="preserve">
+    <value>{0} to download, but only {1} free on {2} Choose another folder or free some space.</value>
+    <comment>Status detail. {0} = size still to download, {1} = free space, {2} = drive root such as C:\ (English has no period after it, as before).</comment>
+  </data>
+  <data name="Main_Status_DownloadProblem" xml:space="preserve">
+    <value>The download ran into a problem</value>
+    <comment>Status headline for an error during the download.</comment>
+  </data>
+  <data name="Main_Status_Starting" xml:space="preserve">
+    <value>Starting the download</value>
+    <comment>Status headline.</comment>
+  </data>
+  <data name="Main_Status_Downloading" xml:space="preserve">
+    <value>Downloading {0} of {1}</value>
+    <comment>Status headline during the download. {0} = size received, {1} = total size (e.g. 648 MB, 1.69 GB).</comment>
+  </data>
+  <data name="Main_Status_Connecting" xml:space="preserve">
+    <value>Connecting</value>
+    <comment>Status detail before a speed is known.</comment>
+  </data>
+  <data name="Main_Status_SpeedTimeLeft" xml:space="preserve">
+    <value>{0}, about {1} left</value>
+    <comment>Status detail during the download. {0} = speed such as 11.4 MB/s, {1} = time such as 1 min 32 s.</comment>
+  </data>
+  <data name="Main_Status_Stopping" xml:space="preserve">
+    <value>Stopping</value>
+    <comment>Status headline after Stop.</comment>
+  </data>
+  <data name="Main_Status_StoppingDetail" xml:space="preserve">
+    <value>Finishing what is in hand.</value>
+    <comment>Status detail after Stop.</comment>
+  </data>
+  <data name="Main_Status_Stopped" xml:space="preserve">
+    <value>Stopped</value>
+    <comment>Status headline.</comment>
+  </data>
+  <data name="Main_Status_StoppedDetail" xml:space="preserve">
+    <value>Nothing is lost. Press Continue to carry on from where it stopped.</value>
+    <comment>Status detail after a stop.</comment>
+  </data>
+  <data name="Main_Error_AccountMayHelp" xml:space="preserve">
+    <value>{0}. If you have an account that may open this link, click the Microsoft button, sign in and press Download again.</value>
+    <comment>Error detail. {0} = the reason (an error message, without its final period).</comment>
+  </data>
+  <data name="Main_Error_PrivateForKey" xml:space="preserve">
+    <value>{0}. An API key opens only links that anyone with the link can open. For a private link, click the Google button and sign in first.</value>
+    <comment>Error detail. {0} = the reason, without its final period.</comment>
+  </data>
+  <data name="Main_Error_CheckLinkInBrowser" xml:space="preserve">
+    <value>{0}. Check that the link is complete and that it still opens in a browser.</value>
+    <comment>Error detail. {0} = the reason, without its final period. The English second sentence is quoted in the user guide.</comment>
+  </data>
+  <data name="Main_Error_CheckLinkAllowed" xml:space="preserve">
+    <value>{0}. Check that the link is complete and that the signed-in account is allowed to open it.</value>
+    <comment>Error detail. {0} = the reason, without its final period.</comment>
+  </data>
+  <data name="Main_Outcome_Done" xml:space="preserve">
+    <value>Done. Your file is ready|Done. All {0:N0} files are ready</value>
+    <comment>Status headline after a run with no problems. {0} = number of files.</comment>
+  </data>
+  <data name="Main_Outcome_DoneDetail" xml:space="preserve">
+    <value>{0} in place. Every file was checked against the size and checksum the service reports.</value>
+    <comment>Status detail after a run with no problems. {0} = total size, such as 212 MB.</comment>
+  </data>
+  <data name="Main_Outcome_Problems" xml:space="preserve">
+    <value>Finished with problems</value>
+    <comment>Status headline when some files failed.</comment>
+  </data>
+  <data name="Main_Outcome_Skipped" xml:space="preserve">
+    <value>Finished, with some items skipped</value>
+    <comment>Status headline when some items could not be downloaded at all.</comment>
+  </data>
+  <data name="Main_Outcome_DownloadedOf" xml:space="preserve">
+    <value>{1:N0} of {0:N0} files downloaded|{1:N0} of {0:N0} files downloaded</value>
+    <comment>First part of the summary list. {0} = total files (the count that picks the form), {1} = files done.</comment>
+  </data>
+  <data name="Main_Outcome_Failed" xml:space="preserve">
+    <value>{0:N0} failed|{0:N0} failed</value>
+    <comment>Part of the summary list, after a comma. {0} = failed files.</comment>
+  </data>
+  <data name="Main_Outcome_CannotDownload" xml:space="preserve">
+    <value>{0:N0} cannot be downloaded|{0:N0} cannot be downloaded</value>
+    <comment>Part of the summary list, after a comma. {0} = skipped items.</comment>
+  </data>
+  <data name="Main_Outcome_ProblemsDetail" xml:space="preserve">
+    <value>{0}. Press Try again for the failed ones; finished files are not downloaded twice.</value>
+    <comment>Status detail. {0} = the summary list, parts joined with ", " (Main_Outcome_DownloadedOf, Main_Outcome_Failed, Main_Outcome_CannotDownload).</comment>
+  </data>
+  <data name="Main_Outcome_SkippedDetail" xml:space="preserve">
+    <value>{0}. The skipped items have no file content; the list below says why.</value>
+    <comment>Status detail. {0} = the summary list, parts joined with ", ".</comment>
+  </data>
+  <data name="Main_Demo_MicrosoftAccount" xml:space="preserve">
+    <value>Microsoft account</value>
+    <comment>Demo mode only (--demo, for pictures): fixed accessible name of the Microsoft button.</comment>
+  </data>
+  <data name="Main_Demo_GoogleAccount" xml:space="preserve">
+    <value>Google account</value>
+    <comment>Demo mode only: fixed accessible name of the Google button.</comment>
+  </data>
+  <data name="Main_Demo_Holiday" xml:space="preserve">
+    <value>Holiday</value>
+    <comment>Demo sample folder name (pictures for the documentation and the Store).</comment>
+  </data>
+  <data name="Main_Demo_Video" xml:space="preserve">
+    <value>Video.mp4</value>
+    <comment>Demo sample file name; keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_Notes" xml:space="preserve">
+    <value>Notes.docx</value>
+    <comment>Demo sample file name; keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_Plan" xml:space="preserve">
+    <value>Plan.xlsx</value>
+    <comment>Demo sample file name (a holiday plan); keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_Form" xml:space="preserve">
+    <value>Form</value>
+    <comment>Demo sample item name: a Google Form, which has no extension.</comment>
+  </data>
+  <data name="Main_Demo_AlreadyDownloaded" xml:space="preserve">
+    <value>Already downloaded</value>
+    <comment>Demo row status (a file found complete on disk).</comment>
+  </data>
+  <data name="Main_Demo_NetworkRetry" xml:space="preserve">
+    <value>Network problem. Trying again in {0} s</value>
+    <comment>Demo row status. {0} = seconds.</comment>
+  </data>
+  <data name="Main_Demo_FormSkipped" xml:space="preserve">
+    <value>Google form items cannot be downloaded as files</value>
+    <comment>Demo row status, shown after the Skipped prefix.</comment>
+  </data>
+  <data name="Main_Demo_Trip" xml:space="preserve">
+    <value>Trip</value>
+    <comment>Demo sample folder name (Google Drive pictures).</comment>
+  </data>
+  <data name="Main_Demo_Day" xml:space="preserve">
+    <value>Day {0}</value>
+    <comment>Demo sample folder name. {0} = day number (1, 2).</comment>
+  </data>
+  <data name="Main_Demo_Clip" xml:space="preserve">
+    <value>Clip.mp4</value>
+    <comment>Demo sample file name; keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_Itinerary" xml:space="preserve">
+    <value>Itinerary.docx</value>
+    <comment>Demo sample file name; keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_ProjectFiles" xml:space="preserve">
+    <value>Project files</value>
+    <comment>Demo sample folder name (Google sign-in pictures).</comment>
+  </data>
+  <data name="Main_Demo_Drawings" xml:space="preserve">
+    <value>Drawings</value>
+    <comment>Demo sample folder name.</comment>
+  </data>
+  <data name="Main_Demo_Contract" xml:space="preserve">
+    <value>Contract.pdf</value>
+    <comment>Demo sample file name; keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_FloorPlan" xml:space="preserve">
+    <value>Floor plan.dwg</value>
+    <comment>Demo sample file name (an architectural drawing); keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_SitePhoto" xml:space="preserve">
+    <value>Site photo.jpg</value>
+    <comment>Demo sample file name; keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_MeetingNotes" xml:space="preserve">
+    <value>Meeting notes.docx</value>
+    <comment>Demo sample file name; keep the extension.</comment>
+  </data>
+  <data name="Main_Demo_DoneDetail" xml:space="preserve">
+    <value>{0} in place, each file checked against the size and checksum the service reports.</value>
+    <comment>Demo only (--done): status detail. {0} = total size such as 1.69 GB. The English differs from Main_Outcome_DoneDetail on purpose, as the demo had it.</comment>
+  </data>
+</root>

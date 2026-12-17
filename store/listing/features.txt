@@ -11,4 +11,5 @@ Sign-in happens in your browser; CloudLink never sees a password
 Download only: never uploads, changes or deletes files in the cloud
 Downloaded files are tagged as coming from the internet, so Windows and Office apply their usual caution
 Light and dark theme, following Windows
+English and Polish, following the Windows display language or the choice in Settings
 No telemetry and no advertising; free and open source under the MIT licence

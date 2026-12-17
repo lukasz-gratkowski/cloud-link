@@ -14,9 +14,6 @@ namespace CloudLink.Providers;
 sealed class SharePointGuest : IDisposable
 {
     const int MaxHops = 10;
-    const string NoLongerOpens =
-        "The link no longer opens without an account. It may have been switched off or limited to certain people.";
-    const string Unknown = "SharePoint does not know this link. It may have been removed or have expired (HTTP 404)";
 
     readonly HttpClient _http;
     readonly CookieContainer _cookies = new();
@@ -82,7 +79,7 @@ sealed class SharePointGuest : IDisposable
                 catch (JsonException)
                 {
                     Log.Write($"The link did not open as a guest: the OneDrive API on {resp.RequestMessage?.RequestUri?.Host} answered with something other than the shared item.");
-                    throw new CloudException("SharePoint answered with a page instead of the shared item.", false) { WithoutAccount = true };
+                    throw new CloudException(L.T("Prov_SharePoint_PageInsteadOfSharedItem"), false) { WithoutAccount = true };
                 }
             }
             bool session = guest.HasSession;
@@ -93,7 +90,7 @@ sealed class SharePointGuest : IDisposable
             // SharePoint showed a page of its own instead of letting the guest in, and its API says the
             // link is not there (a link that exists but needs an account gets 401). No account finds it either.
             if (code == 404 && !session)
-                throw new CloudException(Unknown, false) { StatusCode = 404, WithoutAccount = true };
+                throw new CloudException(L.T("Prov_SharePoint_UnknownLink"), false) { StatusCode = 404, WithoutAccount = true };
             // Refused, unknown to a guest, or sent elsewhere: the signed-in route may still open it.
             if (code is 401 or 403 or 404 or >= 300 and < 400) return null;
             throw AsGuest(Errors.FromResponse(resp, body));
@@ -126,9 +123,7 @@ sealed class SharePointGuest : IDisposable
         {
             // Renewed visits were turned away as well, so the rest of the run is spared the same wait.
             // (A 401 with no renewal behind it, the last of a row of other failures, is left for another try.)
-            _closed = new CloudException(
-                "SharePoint stopped letting CloudLink in as a guest. The link may have been switched off or limited to certain people.",
-                false) { StatusCode = 401 };
+            _closed = new CloudException(L.T("Prov_SharePoint_GuestStopped"), false) { StatusCode = 401 };
             throw Closed();
         }
         catch (CloudException ex) when (!ex.WithoutAccount)
@@ -137,7 +132,7 @@ sealed class SharePointGuest : IDisposable
         }
         catch (JsonException)
         {
-            throw new CloudException("SharePoint answered with a page instead of the item.", false) { WithoutAccount = true };
+            throw new CloudException(L.T("Prov_SharePoint_PageInsteadOfItem"), false) { WithoutAccount = true };
         }
     }
 
@@ -178,7 +173,7 @@ sealed class SharePointGuest : IDisposable
                     {
                         Log.Write($"The link did not open as a guest: {at.Host} answered HTTP {code}.");
                         if (code == 404)
-                            throw new CloudException("Not found, or the link no longer works (HTTP 404)", false) { StatusCode = 404, WithoutAccount = true };
+                            throw new CloudException(L.T("Prov_SharePoint_NotFound"), false) { StatusCode = 404, WithoutAccount = true };
                         return null;
                     }
                     return at.GetLeftPart(UriPartial.Authority) + "/_api/v2.0";
@@ -214,7 +209,7 @@ sealed class SharePointGuest : IDisposable
             // or leaves no session (a link removed in the meantime gets a page and no cookie), is not a renewal.
             if (landed != ApiBase || !HasSession)
             {
-                _closed = new CloudException(NoLongerOpens, false) { StatusCode = 403 };
+                _closed = new CloudException(L.T("Prov_SharePoint_NoLongerOpens"), false) { StatusCode = 403 };
                 throw Closed();
             }
             Log.Write("Renewed the guest visit to SharePoint.");

@@ -1,0 +1,15 @@
+Pobiera udostępnione foldery i pojedyncze pliki z linków udostępniania OneDrive i Google Drive
+Odtwarza udostępniony folder na dysku ze wszystkimi podfolderami
+Wklej jeden link lub kilka albo upuść link na okno; link ze schowka jest wykrywany automatycznie
+Wznawia pobieranie przerwanych plików od miejsca zatrzymania: po utracie połączenia, zatrzymaniu, ponownym uruchomieniu programu lub komputera
+Sprawdza każdy plik pod kątem rozmiaru i sumy kontrolnej podanych przez usługę i ponownie pobiera plik niezgodny
+Sam ponawia próbę po błędach sieci, zastojach i ograniczeniu przepustowości, a bez sieci czeka na jej powrót
+Jeden pasek postępu dla całego zadania, z prędkością i pozostałym czasem, oraz stan każdego pliku
+Filtry pokazujące tylko pliki w trakcie pobierania lub tylko pliki z problemami
+Eksportuje Dokumenty, Arkusze i Prezentacje Google jako pliki .docx, .xlsx i .pptx
+Logowanie odbywa się w Twojej przeglądarce; CloudLink nigdy nie widzi hasła
+Tylko pobieranie: nigdy niczego nie przekazuje do chmury, nie zmienia ani nie usuwa w niej plików
+Pobrane pliki są oznaczane jako pochodzące z internetu, więc Windows i Office zachowują zwykłą ostrożność
+Jasny i ciemny motyw, zgodnie z ustawieniem systemu Windows
+Po polsku i po angielsku, zgodnie z językiem systemu Windows lub wyborem w Ustawieniach
+Bez telemetrii i reklam; bezpłatny i otwartoźródłowy, na licencji MIT

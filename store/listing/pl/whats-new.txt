@@ -1,0 +1,1 @@
+CloudLink działa teraz po polsku i po angielsku. Język jest dobierany do języka wyświetlania systemu Windows, a w Ustawieniach można go też wybrać samodzielnie. Instrukcja obsługi, oświadczenie o ochronie prywatności i informacje o bezpieczeństwie są dostępne po polsku.

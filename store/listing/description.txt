@@ -13,6 +13,7 @@ KEY FEATURES
 • Parallel downloads. Four files at a time by default, adjustable in Settings.
 • Several links at once. Paste one link per line, or drop a link onto the window.
 • Google documents. Docs, Sheets and Slides are exported as .docx, .xlsx and .pptx files.
+• English and Polish. CloudLink follows the Windows display language; the language can also be chosen in Settings.
 
 ACCOUNTS AND ACCESS
 OneDrive and SharePoint. A link from an organisation's OneDrive or SharePoint that is shared with anyone with the link opens without any account, as it does in a private browser window. Other OneDrive links require a Microsoft sign-in, which takes place in your browser; with a personal Microsoft account no further setup is needed. Microsoft's consent page states that the app can edit your files, because Microsoft opens share links only for apps that hold a read and write permission. CloudLink only downloads and never uploads, changes or deletes files. The same page describes the app as "unverified", which refers to Microsoft's publisher verification programme, not to the software itself.

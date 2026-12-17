@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Polish texts of the main window: the same keys as Main.resx. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Main_Account_MicrosoftSignIn" xml:space="preserve">
+    <value>Microsoft: zaloguj się</value>
+  </data>
+  <data name="Main_Account_MicrosoftSignedIn" xml:space="preserve">
+    <value>Microsoft: zalogowano</value>
+  </data>
+  <data name="Main_Account_MicrosoftSetUp" xml:space="preserve">
+    <value>Microsoft: skonfiguruj</value>
+  </data>
+  <data name="Main_Account_MicrosoftSignedInTip" xml:space="preserve">
+    <value>Zalogowano na potrzeby linków OneDrive. Kliknij, aby się wylogować.</value>
+  </data>
+  <data name="Main_Account_MicrosoftSignInTip" xml:space="preserve">
+    <value>Zaloguj się przy użyciu konta Microsoft, które ma otwierać linki OneDrive</value>
+  </data>
+  <data name="Main_Account_MicrosoftSetUpTip" xml:space="preserve">
+    <value>OneDrive wymaga najpierw identyfikatora aplikacji. Kliknij, aby go ustawić.</value>
+  </data>
+  <data name="Main_Account_MicrosoftSignedInName" xml:space="preserve">
+    <value>Konto Microsoft: {0}, zalogowano</value>
+  </data>
+  <data name="Main_Account_MicrosoftNotSignedInName" xml:space="preserve">
+    <value>Konto Microsoft: nie zalogowano</value>
+  </data>
+  <data name="Main_Account_GoogleSignedIn" xml:space="preserve">
+    <value>Google: zalogowano</value>
+  </data>
+  <data name="Main_Account_GooglePublicOnly" xml:space="preserve">
+    <value>Google: tylko linki publiczne</value>
+  </data>
+  <data name="Main_Account_GoogleSetUp" xml:space="preserve">
+    <value>Google: skonfiguruj</value>
+  </data>
+  <data name="Main_Account_GoogleSignedInTip" xml:space="preserve">
+    <value>Zalogowano na potrzeby linków Google Drive. Kliknij, aby się wylogować.</value>
+  </data>
+  <data name="Main_Account_GooglePublicOnlyTip" xml:space="preserve">
+    <value>Ustawiono klucz API, który otwiera linki publiczne. Kliknij, aby zalogować się na potrzeby linków prywatnych.</value>
+  </data>
+  <data name="Main_Account_GoogleSetUpTip" xml:space="preserve">
+    <value>Google Drive wymaga jednorazowej konfiguracji. Kliknij, aby ją rozpocząć.</value>
+  </data>
+  <data name="Main_Account_GoogleSignedInName" xml:space="preserve">
+    <value>Konto Google: {0}, zalogowano</value>
+  </data>
+  <data name="Main_Account_GoogleName" xml:space="preserve">
+    <value>Konto Google: {0}</value>
+  </data>
+  <data name="Main_Ask_SignOutMicrosoft" xml:space="preserve">
+    <value>Wylogować się z konta Microsoft?</value>
+  </data>
+  <data name="Main_Ask_SignOutGoogle" xml:space="preserve">
+    <value>Wylogować się z konta Google?</value>
+  </data>
+  <data name="Main_Ask_CloseWhileDownloading" xml:space="preserve">
+    <value>Trwa pobieranie. Zatrzymać je i zamknąć? Można je wznowić później.</value>
+  </data>
+  <data name="Main_Ask_CloseWhileWorking" xml:space="preserve">
+    <value>CloudLink nadal pracuje. Zatrzymać i zamknąć?</value>
+  </data>
+  <data name="Main_Settings_MicrosoftSetupReason" xml:space="preserve">
+    <value>Ta wersja CloudLink nie ma wbudowanego identyfikatora aplikacji Microsoft, dlatego na potrzeby OneDrive trzeba go wpisać poniżej.</value>
+  </data>
+  <data name="Main_Settings_GoogleSignInReason" xml:space="preserve">
+    <value>Logowanie do konta Google wymaga najpierw identyfikatora klienta i klucza tajnego klienta. Kroki opisano poniżej.</value>
+  </data>
+  <data name="Main_Settings_GoogleSetupReason" xml:space="preserve">
+    <value>Google Drive wymaga jednorazowej konfiguracji: klucza API (linki publiczne) albo identyfikatora klienta i klucza tajnego klienta (logowanie).</value>
+  </data>
+  <data name="Main_Help" xml:space="preserve">
+    <value>Pomoc</value>
+  </data>
+  <data name="Main_Help_ToolTip" xml:space="preserve">
+    <value>Pomoc (F1)</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="Main_Version" xml:space="preserve">
+    <value>Wersja {0}</value>
+  </data>
+  <data name="Main_SharedLink_Caption" xml:space="preserve">
+    <value>LINK UDOSTĘPNIANIA</value>
+  </data>
+  <data name="Main_SharedLinks_Name" xml:space="preserve">
+    <value>Linki udostępniania, po jednym w wierszu</value>
+  </data>
+  <data name="Main_Links_Hint" xml:space="preserve">
+    <value>Wklej link OneDrive lub Google Drive. Masz ich więcej? Umieść każdy w osobnym wierszu.</value>
+  </data>
+  <data name="Main_Paste" xml:space="preserve">
+    <value>Wklej</value>
+  </data>
+  <data name="Main_Paste_ToolTip" xml:space="preserve">
+    <value>Dodaj link ze schowka</value>
+  </data>
+  <data name="Main_Paste_Name" xml:space="preserve">
+    <value>Wklej link ze schowka</value>
+  </data>
+  <data name="Main_SaveTo_Caption" xml:space="preserve">
+    <value>ZAPISZ W</value>
+  </data>
+  <data name="Main_Destination_Name" xml:space="preserve">
+    <value>Folder docelowy</value>
+  </data>
+  <data name="Main_Browse" xml:space="preserve">
+    <value>Przeglądaj</value>
+  </data>
+  <data name="Main_Browse_ToolTip" xml:space="preserve">
+    <value>Wybierz folder, do którego trafią pliki</value>
+  </data>
+  <data name="Main_Browse_Name" xml:space="preserve">
+    <value>Przeglądaj, aby wybrać folder docelowy</value>
+  </data>
+  <data name="Main_Browse_DialogTitle" xml:space="preserve">
+    <value>Gdzie zapisać pliki?</value>
+  </data>
+  <data name="Main_Download" xml:space="preserve">
+    <value>Pobierz</value>
+  </data>
+  <data name="Main_Continue" xml:space="preserve">
+    <value>Wznów</value>
+  </data>
+  <data name="Main_TryAgain" xml:space="preserve">
+    <value>Spróbuj ponownie</value>
+  </data>
+  <data name="Main_Stop" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="Main_Stop_ToolTip" xml:space="preserve">
+    <value>Zatrzymaj teraz (Esc). Ukończone pliki zostaną zachowane, a resztę można wznowić później.</value>
+  </data>
+  <data name="Main_OverallProgress_Name" xml:space="preserve">
+    <value>Postęp ogólny</value>
+  </data>
+  <data name="Main_OpenFolder" xml:space="preserve">
+    <value>Otwórz folder</value>
+  </data>
+  <data name="Main_OpenFolder_ToolTip" xml:space="preserve">
+    <value>Pokaż folder docelowy w Eksploratorze plików</value>
+  </data>
+  <data name="Main_OpenFolder_Name" xml:space="preserve">
+    <value>Otwórz folder docelowy</value>
+  </data>
+  <data name="Main_Filter_All" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="Main_Filter_InProgress" xml:space="preserve">
+    <value>W toku</value>
+  </data>
+  <data name="Main_Filter_Problems" xml:space="preserve">
+    <value>Problemy</value>
+  </data>
+  <data name="Main_Files_Caption" xml:space="preserve">
+    <value>PLIKI</value>
+  </data>
+  <data name="Main_FileCount" xml:space="preserve">
+    <value>{0:N0} PLIK|{0:N0} PLIKI|{0:N0} PLIKÓW</value>
+  </data>
+  <data name="Main_Files_Name" xml:space="preserve">
+    <value>Pliki</value>
+  </data>
+  <data name="Main_Column_File" xml:space="preserve">
+    <value>Plik</value>
+  </data>
+  <data name="Main_Column_Size" xml:space="preserve">
+    <value>Rozmiar</value>
+  </data>
+  <data name="Main_Column_Progress" xml:space="preserve">
+    <value>Postęp</value>
+  </data>
+  <data name="Main_Column_Status" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="Main_Empty_Title" xml:space="preserve">
+    <value>Na razie nic tu nie ma</value>
+  </data>
+  <data name="Main_Empty_Detail" xml:space="preserve">
+    <value>Wklej powyżej link udostępniania albo upuść go w dowolnym miejscu tego okna.
+Znajdujące się w nim pliki pojawią się tutaj.</value>
+  </data>
+  <data name="Main_Stat_Done" xml:space="preserve">
+    <value>{0:N0} gotowy|{0:N0} gotowe|{0:N0} gotowych</value>
+  </data>
+  <data name="Main_Stat_ToGo" xml:space="preserve">
+    <value>{0:N0} do pobrania|{0:N0} do pobrania|{0:N0} do pobrania</value>
+  </data>
+  <data name="Main_Stat_Problems" xml:space="preserve">
+    <value>{0:N0} problem|{0:N0} problemy|{0:N0} problemów</value>
+  </data>
+  <data name="Main_Link_NotHttps" xml:space="preserve">
+    <value>„{0}” nie jest linkiem https.</value>
+  </data>
+  <data name="Main_Link_NotCloudAddress" xml:space="preserve">
+    <value>„{0}” nie jest adresem OneDrive ani Google Drive.</value>
+  </data>
+  <data name="Main_Status_Ready" xml:space="preserve">
+    <value>Możesz zaczynać</value>
+  </data>
+  <data name="Main_Status_PasteHint" xml:space="preserve">
+    <value>Wklej powyżej link udostępniania i kliknij przycisk Pobierz.</value>
+  </data>
+  <data name="Main_Status_ClipboardLink" xml:space="preserve">
+    <value>Znaleziono link w schowku. Kliknij przycisk Pobierz, aby rozpocząć.</value>
+  </data>
+  <data name="Main_Status_NoFolderYet" xml:space="preserve">
+    <value>Ten folder jeszcze nie istnieje</value>
+  </data>
+  <data name="Main_Status_NoFolderYetDetail" xml:space="preserve">
+    <value>Zostanie utworzony po rozpoczęciu pobierania.</value>
+  </data>
+  <data name="Main_Status_SignedIn" xml:space="preserve">
+    <value>Zalogowano</value>
+  </data>
+  <data name="Main_Status_SignInStopped" xml:space="preserve">
+    <value>Przerwano logowanie</value>
+  </data>
+  <data name="Main_Status_NothingChanged" xml:space="preserve">
+    <value>Niczego nie zmieniono.</value>
+  </data>
+  <data name="Main_Status_SignInFailed" xml:space="preserve">
+    <value>Nie udało się zalogować</value>
+  </data>
+  <data name="Main_Status_WaitingMicrosoft" xml:space="preserve">
+    <value>Oczekiwanie na logowanie do konta Microsoft</value>
+  </data>
+  <data name="Main_Status_WaitingMicrosoftDetail" xml:space="preserve">
+    <value>Dokończ logowanie w przeglądarce. Strona Microsoft wspomina o edytowaniu plików; to uprawnienie pozwala aplikacji otwierać linki udostępniania, a CloudLink tylko pobiera. Przycisk Zatrzymaj anuluje logowanie.</value>
+  </data>
+  <data name="Main_Status_WaitingMicrosoftDetailWhy" xml:space="preserve">
+    <value>{0} Dokończ logowanie w przeglądarce. Strona Microsoft wspomina o edytowaniu plików; to uprawnienie pozwala aplikacji otwierać linki udostępniania, a CloudLink tylko pobiera. Przycisk Zatrzymaj anuluje logowanie.</value>
+  </data>
+  <data name="Main_Status_NeedsMicrosoftSignIn" xml:space="preserve">
+    <value>Ten link nie otworzył się bez konta, więc wymaga zalogowania do konta Microsoft.</value>
+  </data>
+  <data name="Main_Status_WaitingGoogle" xml:space="preserve">
+    <value>Oczekiwanie na logowanie do konta Google</value>
+  </data>
+  <data name="Main_Status_WaitingGoogleDetail" xml:space="preserve">
+    <value>Dokończ logowanie w przeglądarce, a potem wróć tutaj. Przycisk Zatrzymaj anuluje logowanie.</value>
+  </data>
+  <data name="Main_Status_NoLinkYet" xml:space="preserve">
+    <value>Nie ma jeszcze linku</value>
+  </data>
+  <data name="Main_Status_NoLinkYetDetail" xml:space="preserve">
+    <value>Wklej link udostępniania OneDrive lub Google Drive w polu powyżej.</value>
+  </data>
+  <data name="Main_Status_LinkUnusable" xml:space="preserve">
+    <value>Nie można użyć tego linku</value>
+  </data>
+  <data name="Main_Folder_NotFullPath" xml:space="preserve">
+    <value>Wpisz pełną ścieżkę folderu, na przykład C:\Users\you\Downloads, albo kliknij przycisk Przeglądaj.</value>
+  </data>
+  <data name="Main_Folder_UnderAppData" xml:space="preserve">
+    <value>Wersja CloudLink ze sklepu Microsoft Store nie może zapisywać plików w folderze AppData: system Windows może je przechowywać tam, gdzie Eksplorator plików ich nie pokazuje. Wybierz inny folder, na przykład Pobrane.</value>
+  </data>
+  <data name="Main_Status_FolderUnusable" xml:space="preserve">
+    <value>Nie można użyć tego folderu</value>
+  </data>
+  <data name="Main_Status_CheckingSignIn" xml:space="preserve">
+    <value>Sprawdzanie logowania</value>
+  </data>
+  <data name="Main_Status_NotSetUp" xml:space="preserve">
+    <value>Usługa {0} nie jest jeszcze skonfigurowana</value>
+  </data>
+  <data name="Main_Status_NotSetUpDetail" xml:space="preserve">
+    <value>Otwórz Ustawienia, aby dokończyć jednorazową konfigurację, a potem ponownie kliknij przycisk Pobierz.</value>
+  </data>
+  <data name="Main_Status_LinkNotOpened" xml:space="preserve">
+    <value>Nie udało się otworzyć linku</value>
+  </data>
+  <data name="Main_Status_Looking" xml:space="preserve">
+    <value>Przeglądanie udostępnionych elementów</value>
+  </data>
+  <data name="Main_Status_LookingDetail" xml:space="preserve">
+    <value>Wyszukiwanie wszystkich plików i folderów, do których prowadzi link.</value>
+  </data>
+  <data name="Main_Status_FoundSoFar" xml:space="preserve">
+    <value>Do tej pory znaleziono {0:N0} plik.|Do tej pory znaleziono {0:N0} pliki.|Do tej pory znaleziono {0:N0} plików.</value>
+  </data>
+  <data name="Main_Status_LinkEmpty" xml:space="preserve">
+    <value>Link się otworzył, ale jest pusty</value>
+  </data>
+  <data name="Main_Status_LinkEmptyDetail" xml:space="preserve">
+    <value>W udostępnionym folderze nie ma plików.</value>
+  </data>
+  <data name="Main_Status_NoRoom" xml:space="preserve">
+    <value>Za mało wolnego miejsca</value>
+  </data>
+  <data name="Main_Status_NoRoomDetail" xml:space="preserve">
+    <value>Trzeba pobrać {0}, a wolne miejsce na dysku {2} to tylko {1}. Wybierz inny folder albo zwolnij trochę miejsca.</value>
+  </data>
+  <data name="Main_Status_DownloadProblem" xml:space="preserve">
+    <value>Podczas pobierania wystąpił problem</value>
+  </data>
+  <data name="Main_Status_Starting" xml:space="preserve">
+    <value>Rozpoczynanie pobierania</value>
+  </data>
+  <data name="Main_Status_Downloading" xml:space="preserve">
+    <value>Pobieranie: {0} z {1}</value>
+  </data>
+  <data name="Main_Status_Connecting" xml:space="preserve">
+    <value>Łączenie</value>
+  </data>
+  <data name="Main_Status_SpeedTimeLeft" xml:space="preserve">
+    <value>{0}, pozostało około {1}</value>
+  </data>
+  <data name="Main_Status_Stopping" xml:space="preserve">
+    <value>Zatrzymywanie</value>
+  </data>
+  <data name="Main_Status_StoppingDetail" xml:space="preserve">
+    <value>Kończenie rozpoczętych operacji.</value>
+  </data>
+  <data name="Main_Status_Stopped" xml:space="preserve">
+    <value>Zatrzymano</value>
+  </data>
+  <data name="Main_Status_StoppedDetail" xml:space="preserve">
+    <value>Nic nie zostało utracone. Kliknij przycisk Wznów, aby kontynuować od miejsca zatrzymania.</value>
+  </data>
+  <data name="Main_Error_AccountMayHelp" xml:space="preserve">
+    <value>{0}. Jeśli masz konto, które może otworzyć ten link, kliknij przycisk Microsoft, zaloguj się i ponownie kliknij przycisk Pobierz.</value>
+  </data>
+  <data name="Main_Error_PrivateForKey" xml:space="preserve">
+    <value>{0}. Klucz API otwiera tylko linki, które może otworzyć każdy, kto ma link. W przypadku linku prywatnego najpierw kliknij przycisk Google i zaloguj się.</value>
+  </data>
+  <data name="Main_Error_CheckLinkInBrowser" xml:space="preserve">
+    <value>{0}. Sprawdź, czy link jest kompletny i czy nadal otwiera się w przeglądarce.</value>
+  </data>
+  <data name="Main_Error_CheckLinkAllowed" xml:space="preserve">
+    <value>{0}. Sprawdź, czy link jest kompletny i czy zalogowane konto ma prawo go otworzyć.</value>
+  </data>
+  <data name="Main_Outcome_Done" xml:space="preserve">
+    <value>Gotowe. Pobrano Twój plik|Gotowe. Pobrano wszystkie {0:N0} pliki|Gotowe. Pobrano wszystkie {0:N0} plików</value>
+  </data>
+  <data name="Main_Outcome_DoneDetail" xml:space="preserve">
+    <value>Zapisano {0}. Każdy plik sprawdzono pod kątem rozmiaru i sumy kontrolnej podawanych przez usługę.</value>
+  </data>
+  <data name="Main_Outcome_Problems" xml:space="preserve">
+    <value>Zakończono z problemami</value>
+  </data>
+  <data name="Main_Outcome_Skipped" xml:space="preserve">
+    <value>Zakończono, ale niektóre elementy pominięto</value>
+  </data>
+  <data name="Main_Outcome_DownloadedOf" xml:space="preserve">
+    <value>Pobrano {1:N0} z {0:N0} pliku|Pobrano {1:N0} z {0:N0} plików|Pobrano {1:N0} z {0:N0} plików</value>
+  </data>
+  <data name="Main_Outcome_Failed" xml:space="preserve">
+    <value>{0:N0} z błędem|{0:N0} z błędem|{0:N0} z błędem</value>
+  </data>
+  <data name="Main_Outcome_CannotDownload" xml:space="preserve">
+    <value>{0:N0} nie do pobrania|{0:N0} nie do pobrania|{0:N0} nie do pobrania</value>
+  </data>
+  <data name="Main_Outcome_ProblemsDetail" xml:space="preserve">
+    <value>{0}. Kliknij przycisk Spróbuj ponownie, aby ponowić pobieranie plików z błędem; ukończone pliki nie są pobierane drugi raz.</value>
+  </data>
+  <data name="Main_Outcome_SkippedDetail" xml:space="preserve">
+    <value>{0}. Pominięte elementy nie mają zawartości w postaci pliku; powód podano na liście poniżej.</value>
+  </data>
+  <data name="Main_Demo_MicrosoftAccount" xml:space="preserve">
+    <value>Konto Microsoft</value>
+  </data>
+  <data name="Main_Demo_GoogleAccount" xml:space="preserve">
+    <value>Konto Google</value>
+  </data>
+  <data name="Main_Demo_Holiday" xml:space="preserve">
+    <value>Wakacje</value>
+  </data>
+  <data name="Main_Demo_Video" xml:space="preserve">
+    <value>Film.mp4</value>
+  </data>
+  <data name="Main_Demo_Notes" xml:space="preserve">
+    <value>Notatki.docx</value>
+  </data>
+  <data name="Main_Demo_Plan" xml:space="preserve">
+    <value>Plan wyjazdu.xlsx</value>
+  </data>
+  <data name="Main_Demo_Form" xml:space="preserve">
+    <value>Formularz</value>
+  </data>
+  <data name="Main_Demo_AlreadyDownloaded" xml:space="preserve">
+    <value>Pobrano wcześniej</value>
+  </data>
+  <data name="Main_Demo_NetworkRetry" xml:space="preserve">
+    <value>Błąd sieci. Ponowna próba za {0} s</value>
+  </data>
+  <data name="Main_Demo_FormSkipped" xml:space="preserve">
+    <value>Formularzy Google nie można pobrać jako plików</value>
+  </data>
+  <data name="Main_Demo_Trip" xml:space="preserve">
+    <value>Wycieczka</value>
+  </data>
+  <data name="Main_Demo_Day" xml:space="preserve">
+    <value>Dzień {0}</value>
+  </data>
+  <data name="Main_Demo_Clip" xml:space="preserve">
+    <value>Nagranie.mp4</value>
+  </data>
+  <data name="Main_Demo_Itinerary" xml:space="preserve">
+    <value>Plan wycieczki.docx</value>
+  </data>
+  <data name="Main_Demo_ProjectFiles" xml:space="preserve">
+    <value>Pliki projektu</value>
+  </data>
+  <data name="Main_Demo_Drawings" xml:space="preserve">
+    <value>Rysunki</value>
+  </data>
+  <data name="Main_Demo_Contract" xml:space="preserve">
+    <value>Umowa.pdf</value>
+  </data>
+  <data name="Main_Demo_FloorPlan" xml:space="preserve">
+    <value>Rzut piętra.dwg</value>
+  </data>
+  <data name="Main_Demo_SitePhoto" xml:space="preserve">
+    <value>Zdjęcie działki.jpg</value>
+  </data>
+  <data name="Main_Demo_MeetingNotes" xml:space="preserve">
+    <value>Notatki ze spotkania.docx</value>
+  </data>
+  <data name="Main_Demo_DoneDetail" xml:space="preserve">
+    <value>Zapisano {0}, każdy plik sprawdzono pod kątem rozmiaru i sumy kontrolnej podawanych przez usługę.</value>
+  </data>
+</root>

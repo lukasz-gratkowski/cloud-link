@@ -1,0 +1,1 @@
+CloudLink now speaks Polish as well as English. It follows the Windows display language, and the language can also be chosen in Settings. The user guide, privacy statement and security notes are available in Polish.

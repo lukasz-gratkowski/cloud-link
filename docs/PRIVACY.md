@@ -1,6 +1,8 @@
+Polski: [Oświadczenie o ochronie prywatności CloudLink](pl/PRIVACY.md)
+
 # CloudLink privacy statement
 
-*Last updated: 9 November 2026*
+*Last updated: 17 December 2026*
 
 CloudLink is a program that runs on your own computer. AMG Cloud Engineering, its publisher, operates no
 service for it, and **CloudLink sends the publisher nothing**: no account details, no file names, no usage
@@ -48,8 +50,8 @@ In one folder, whose address **Help** shows:
 
 It holds:
 
-- your settings, including the address of each signed-in account and the last folder you saved to (not
-  encrypted);
+- your settings (not encrypted), including the address of each signed-in account, the last folder you saved to
+  and the language choice (`en`, `pl` or empty for **Same as Windows**);
 - your sign-ins (refresh tokens) and, if you entered them, your Google API key and client secret, all
   encrypted with Windows data protection for your Windows account;
 - a log containing file names and error messages, which helps when something goes wrong. It contains no

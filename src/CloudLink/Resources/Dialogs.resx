@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- English texts of Help, Settings and the other small windows. Keys start with the prefix L.T maps to this file; see Core/Loc.cs. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Dlg_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Dlg_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Dlg_Settings_Title" xml:space="preserve">
+    <value>CloudLink settings</value>
+  </data>
+  <data name="Dlg_Settings_GoogleSteps" xml:space="preserve">
+    <value>Google asks every user to create their own access, once, in the Google Cloud console:
+1. Create a project and enable "Google Drive API".
+2. For links anyone can open: create an API key and paste it below.
+3. For private links: create an OAuth client of type "Desktop app" and paste its ID and secret below.</value>
+    <comment>Shown in Settings above the Google fields. "Google Drive API" and "Desktop app" are names in Google's console, which is in English for most users; keep them.</comment>
+  </data>
+  <data name="Dlg_Settings_OpenGoogleConsole" xml:space="preserve">
+    <value>Open Google Cloud console</value>
+  </data>
+  <data name="Dlg_Settings_StepByStepGuide" xml:space="preserve">
+    <value>Step-by-step guide</value>
+  </data>
+  <data name="Dlg_Settings_ApiKeyCaption" xml:space="preserve">
+    <value>API KEY (PUBLIC LINKS)</value>
+  </data>
+  <data name="Dlg_Settings_GoogleApiKey" xml:space="preserve">
+    <value>Google API key</value>
+  </data>
+  <data name="Dlg_Settings_ClientIdCaption" xml:space="preserve">
+    <value>OAUTH CLIENT ID (SIGN-IN)</value>
+  </data>
+  <data name="Dlg_Settings_GoogleClientId" xml:space="preserve">
+    <value>Google OAuth client ID</value>
+  </data>
+  <data name="Dlg_Settings_ClientSecretCaption" xml:space="preserve">
+    <value>OAUTH CLIENT SECRET</value>
+  </data>
+  <data name="Dlg_Settings_GoogleClientSecret" xml:space="preserve">
+    <value>Google OAuth client secret</value>
+  </data>
+  <data name="Dlg_Settings_OpenEntra" xml:space="preserve">
+    <value>Open Microsoft Entra admin center</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftIdOptionalCaption" xml:space="preserve">
+    <value>APPLICATION (CLIENT) ID, OPTIONAL</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftIdCaption" xml:space="preserve">
+    <value>APPLICATION (CLIENT) ID</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftId" xml:space="preserve">
+    <value>Microsoft application ID</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftIntroBuiltIn" xml:space="preserve">
+    <value>Works out of the box with a personal Microsoft account. A work or school account usually needs its administrator to approve CloudLink once. Enter an application (client) ID here only if you want CloudLink to sign in through your own Microsoft Entra app registration instead.</value>
+  </data>
+  <data name="Dlg_Settings_MicrosoftIntroNone" xml:space="preserve">
+    <value>This build has no Microsoft application ID built in. Paste the Application (client) ID of a Microsoft Entra app registration that allows personal and work accounts and has the redirect address http://localhost. Registering one is free; with only a personal Microsoft account you first need a free Azure account. The guide has the steps.</value>
+  </data>
+  <data name="Dlg_Settings_NotAnApplicationId" xml:space="preserve">
+    <value>That is not an application ID. It looks like 00000000-0000-0000-0000-000000000000 and is shown as "Application (client) ID" on the registration's Overview page.</value>
+  </data>
+  <data name="Dlg_Settings_Parallel" xml:space="preserve">
+    <value>Files downloaded at the same time</value>
+  </data>
+  <data name="Dlg_Settings_ParallelNote" xml:space="preserve">
+    <value>4 suits most connections. Lower it if the service keeps asking to slow down.</value>
+  </data>
+  <data name="Dlg_Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Dlg_Settings_LanguageNote" xml:space="preserve">
+    <value>CloudLink speaks English and Polish. The change takes effect the next time CloudLink starts.</value>
+  </data>
+  <data name="Dlg_Settings_LanguageWindows" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
+  <data name="Dlg_Settings_LanguageRestart" xml:space="preserve">
+    <value>The new language is used the next time CloudLink starts. Close CloudLink and start it again to switch now.</value>
+  </data>
+  <data name="Dlg_Help_Title" xml:space="preserve">
+    <value>CloudLink help</value>
+    <comment>Title bar of the Help window. Matches the style of Dlg_Settings_Title ("Ustawienia CloudLink").</comment>
+  </data>
+  <data name="Dlg_Help_Heading" xml:space="preserve">
+    <value>How CloudLink works</value>
+    <comment>Large heading at the top of the Help window.</comment>
+  </data>
+  <data name="Dlg_Help_Subheading" xml:space="preserve">
+    <value>The few ideas worth knowing, in plain words</value>
+    <comment>Grey line under the Help window heading.</comment>
+  </data>
+  <data name="Dlg_Help_GotIt" xml:space="preserve">
+    <value>Got it</value>
+    <comment>Button that closes the Help window.</comment>
+  </data>
+  <data name="Dlg_Help_OpenLog" xml:space="preserve">
+    <value>Open log</value>
+    <comment>Button in the Help window that opens the log file in Notepad.</comment>
+  </data>
+  <data name="Dlg_Help_OpenLogTip" xml:space="preserve">
+    <value>A record of what happened, useful when asking for help</value>
+    <comment>Tooltip of the Open log button in the Help window.</comment>
+  </data>
+  <data name="Dlg_Help_Privacy" xml:space="preserve">
+    <value>Privacy</value>
+    <comment>Button in the Help window that opens the privacy statement.</comment>
+  </data>
+  <data name="Dlg_Help_PrivacyTip" xml:space="preserve">
+    <value>Opens the privacy statement in your browser</value>
+    <comment>Tooltip of the Privacy button in the Help window.</comment>
+  </data>
+  <data name="Dlg_Help_OpenThatFolder" xml:space="preserve">
+    <value>Open that folder</value>
+    <comment>Link under the last Help card (Safety and privacy) that opens the folder named in that card, where CloudLink keeps its data.</comment>
+  </data>
+  <data name="Dlg_Help_ShareLinks_Title" xml:space="preserve">
+    <value>Share links</value>
+    <comment>Title of the first Help card.</comment>
+  </data>
+  <data name="Dlg_Help_ShareLinks_Text" xml:space="preserve">
+    <value>A share link is the address someone sends you for a folder or file in OneDrive or Google Drive. Paste it into the box at the top, one link per line. A whole folder is downloaded with all its subfolders, into a folder of the same name inside the place you chose under Save to.</value>
+    <comment>Text of the Share links Help card. "Save to" is the label of the destination field in the main window (Polish: Zapisz w).</comment>
+  </data>
+  <data name="Dlg_Help_SigningIn_Title" xml:space="preserve">
+    <value>Signing in</value>
+    <comment>Title of the second Help card.</comment>
+  </data>
+  <data name="Dlg_Help_SigningIn_Text" xml:space="preserve">
+    <value>The services mostly hand out files to a signed-in account, so the first download opens your browser to sign in. CloudLink never sees your password, and it stays signed in afterwards. The buttons at the top right show which accounts are connected; click one to sign out. Google Drive needs a one-time setup first, explained in Settings. A link from an organisation's OneDrive or SharePoint that is shared with anyone with the link needs no sign-in: CloudLink opens it as a guest, as a private browser window does.</value>
+    <comment>Text of the Signing in Help card. "Settings" is the Settings window (Polish: Ustawienia).</comment>
+  </data>
+  <data name="Dlg_Help_Stopping_Title" xml:space="preserve">
+    <value>Stopping and continuing</value>
+    <comment>Title of the third Help card.</comment>
+  </data>
+  <data name="Dlg_Help_Stopping_Text" xml:space="preserve">
+    <value>You can press Stop, close the program, lose the connection or restart the PC at any point. Unfinished files are kept with a .part ending. Press Download again with the same link and folder and CloudLink carries on from where it stopped, skipping everything that is already complete.</value>
+    <comment>Text of the Stopping and continuing Help card. Stop and Download are the main window's buttons (Polish: Zatrzymaj, Pobierz). ".part" is a file name ending; keep it.</comment>
+  </data>
+  <data name="Dlg_Help_Checking_Title" xml:space="preserve">
+    <value>How you know the files are right</value>
+    <comment>Title of the fourth Help card.</comment>
+  </data>
+  <data name="Dlg_Help_Checking_Text" xml:space="preserve">
+    <value>Every file is compared with the size and checksum (a fingerprint of the content) that the service reports. A file that does not match is downloaded again. Only a complete, checked file gets its real name, so anything without the .part ending can be trusted.</value>
+    <comment>Text of the How you know the files are right Help card. ".part" is a file name ending; keep it.</comment>
+  </data>
+  <data name="Dlg_Help_Problems_Title" xml:space="preserve">
+    <value>When something goes wrong</value>
+    <comment>Title of the fifth Help card.</comment>
+  </data>
+  <data name="Dlg_Help_Problems_Text" xml:space="preserve">
+    <value>Connection drops, busy servers and stalls are retried automatically, with longer pauses each time, and CloudLink waits if the network goes away. A file marked Failed shows the reason; press Try again and only the failed ones are fetched. Skipped means the item has no file content, for example a Google Form.</value>
+    <comment>Text of the When something goes wrong Help card. Failed and Skipped are file states shown in the main window's list (Polish: Błąd, Pominięto); Try again is the main window's button (Polish: Spróbuj ponownie). Keep these the same as the main window's texts.</comment>
+  </data>
+  <data name="Dlg_Help_Safety_Title" xml:space="preserve">
+    <value>Safety and privacy</value>
+    <comment>Title of the sixth and last Help card.</comment>
+  </data>
+  <data name="Dlg_Help_Safety_Text" xml:space="preserve">
+    <value>CloudLink only downloads: it never uploads, changes or deletes files in the cloud, and never runs what it downloads. Opening a OneDrive link records your account as having opened it, just as opening it in a browser does. Files are tagged as coming from the internet, so Windows and Office apply their usual caution when you open them. Your sign-ins are stored encrypted for your Windows account in {0} and nowhere else.</value>
+    <comment>Text of the Safety and privacy Help card. {0} is the folder where CloudLink keeps its data, for example %LOCALAPPDATA%\CloudLink (a long package folder in the Store version). The Open that folder link follows this text.</comment>
+  </data>
+</root>

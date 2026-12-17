@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- English texts of OneDrive, SharePoint and Google Drive texts. Keys start with the prefix L.T maps to this file; see Core/Loc.cs. -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Prov_OneDrive_WorkLinkRefused" xml:space="preserve">
+    <value>Microsoft would not open this work or school link for the signed-in account (HTTP {0}). It did not open without an account either, so it may be limited to certain people, need a password, or have expired. Through a sign-in, an organisation's link opens only for accounts that organisation allows, which a personal Microsoft account usually is not.</value>
+    <comment>Error shown when Microsoft Graph redirects a work/school (SharePoint) link instead of opening it for the signed-in account, after the guest attempt also failed. {0} is the HTTP status code (3xx).</comment>
+  </data>
+  <data name="Prov_SharePoint_NoDriveForItem" xml:space="preserve">
+    <value>SharePoint did not say which drive holds "{0}".</value>
+    <comment>Error for a file or folder opened as a guest whose drive is unknown. {0} is the item's name.</comment>
+  </data>
+  <data name="Prov_OneDrive_UnexpectedNextPage" xml:space="preserve">
+    <value>OneDrive pointed to an unexpected address for the next page of the listing.</value>
+    <comment>Error while listing a shared folder: the next page lives on another host, so it is not requested.</comment>
+  </data>
+  <data name="Prov_SharePoint_NoDownloadAddress" xml:space="preserve">
+    <value>SharePoint did not give a download address for this file. The link may not allow downloads.</value>
+    <comment>File error for a link opened without an account (typically a link with Block download).</comment>
+  </data>
+  <data name="Prov_Account_SignedIn" xml:space="preserve">
+    <value>signed in</value>
+    <comment>Shown on the Microsoft or Google account button in place of the account's e-mail when the service gives no name. Lower case, as in English. It is saved in settings.</comment>
+  </data>
+  <data name="Prov_OneDrive_ItemWithoutId" xml:space="preserve">
+    <value>OneDrive returned an item without an id.</value>
+    <comment>Error: malformed answer from OneDrive/SharePoint.</comment>
+  </data>
+  <data name="Prov_OneDrive_NoFileContent" xml:space="preserve">
+    <value>This kind of item has no file content</value>
+    <comment>Skip reason, shown after "Skipped: " (Polish "Pominięto: ") in the file list, for OneDrive items that are neither files nor folders. No final full stop.</comment>
+  </data>
+  <data name="Prov_SharePoint_NoLongerOpens" xml:space="preserve">
+    <value>The link no longer opens without an account. It may have been switched off or limited to certain people.</value>
+    <comment>File error part way through a download: renewing the guest visit failed.</comment>
+  </data>
+  <data name="Prov_SharePoint_UnknownLink" xml:space="preserve">
+    <value>SharePoint does not know this link. It may have been removed or have expired (HTTP 404)</value>
+    <comment>Error when SharePoint answers a guest's request with 404 and no session. No final full stop, as in English.</comment>
+  </data>
+  <data name="Prov_SharePoint_PageInsteadOfSharedItem" xml:space="preserve">
+    <value>SharePoint answered with a page instead of the shared item.</value>
+    <comment>Error when opening a link as a guest: the API answered with HTML or other non-JSON content.</comment>
+  </data>
+  <data name="Prov_SharePoint_GuestStopped" xml:space="preserve">
+    <value>SharePoint stopped letting CloudLink in as a guest. The link may have been switched off or limited to certain people.</value>
+    <comment>File error part way through a download: renewed guest visits were refused too (HTTP 401).</comment>
+  </data>
+  <data name="Prov_SharePoint_PageInsteadOfItem" xml:space="preserve">
+    <value>SharePoint answered with a page instead of the item.</value>
+    <comment>Error while listing or downloading as a guest: the answer was not JSON.</comment>
+  </data>
+  <data name="Prov_SharePoint_NotFound" xml:space="preserve">
+    <value>Not found, or the link no longer works (HTTP 404)</value>
+    <comment>Error when visiting the link itself as a guest returns 404. No final full stop, as in English.</comment>
+  </data>
+  <data name="Prov_Google_NotADriveLink" xml:space="preserve">
+    <value>This does not look like a Google Drive file or folder link.</value>
+    <comment>Error for a Google link whose file or folder id cannot be found in the address.</comment>
+  </data>
+  <data name="Prov_Google_ItemWithoutId" xml:space="preserve">
+    <value>Google Drive returned an item without an id.</value>
+    <comment>Error: malformed answer from Google Drive.</comment>
+  </data>
+  <data name="Prov_Google_ShortcutNoTarget" xml:space="preserve">
+    <value>The shortcut has no target</value>
+    <comment>Skip reason, shown after "Skipped: " in the file list, for a Google Drive shortcut. No final full stop.</comment>
+  </data>
+  <data name="Prov_Google_ShortcutTargetUnavailable" xml:space="preserve">
+    <value>The shortcut's target cannot be opened</value>
+    <comment>Skip reason, shown after "Skipped: " in the file list, for a Google Drive shortcut whose target cannot be opened. No final full stop.</comment>
+  </data>
+  <data name="Prov_Google_FormNotDownloadable" xml:space="preserve">
+    <value>Google form items cannot be downloaded as files</value>
+    <comment>Skip reason, shown after "Skipped: ", for a Google Form (mime ...google-apps.form). No final full stop.</comment>
+  </data>
+  <data name="Prov_Google_SiteNotDownloadable" xml:space="preserve">
+    <value>Google site items cannot be downloaded as files</value>
+    <comment>Skip reason, shown after "Skipped: ", for a Google Site (mime ...google-apps.site). No final full stop.</comment>
+  </data>
+  <data name="Prov_Google_MapNotDownloadable" xml:space="preserve">
+    <value>Google map items cannot be downloaded as files</value>
+    <comment>Skip reason, shown after "Skipped: ", for a Google My Maps map (mime ...google-apps.map). No final full stop.</comment>
+  </data>
+  <data name="Prov_Google_KindNotDownloadable" xml:space="preserve">
+    <value>Google {0} items cannot be downloaded as files</value>
+    <comment>Skip reason, shown after "Skipped: ", for any other Google item type with no file content. {0} is the last part of Google's type name, untranslated (for example jam, fusiontable, drive-sdk). No final full stop.</comment>
+  </data>
+</root>

@@ -20,6 +20,11 @@ public partial class App : Application
         };
         base.OnStartup(e);
 
+        // The language is settled before any window opens; "--lang pl" or "--lang en" overrides the
+        // setting, for documentation pictures.
+        int lang = Array.IndexOf(e.Args, "--lang");
+        L.Apply(lang >= 0 && lang + 1 < e.Args.Length ? e.Args[lang + 1] : Settings.Load().Language);
+
         // Two copies writing the same .part files would only get in each other's way.
         _single = new Mutex(true, @"Local\CloudLink.SingleInstance", out bool first);
         var wake = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\CloudLink.Wake");

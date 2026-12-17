@@ -40,7 +40,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        VersionText.Text = "Version " + AppInfo.Brief;
+        VersionText.Text = L.F("Main_Version", AppInfo.Brief);
+        ShowCounts(0, 0, 0);
         string last = _services.Settings.LastFolder;
         DestinationBox.Text = KeepOutOfProgramFolder(last.Length > 0 ? last
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"));
@@ -65,13 +66,13 @@ public partial class MainWindow : Window
             if (!candidate.Contains("://")) candidate = "https://" + candidate;
             if (!Uri.TryCreate(candidate, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
             {
-                problem = $"\"{Shorten(raw)}\" is not an https link.";
+                problem = L.F("Main_Link_NotHttps", Shorten(raw));
                 continue;
             }
             var provider = _services.Providers.FirstOrDefault(p => p.Matches(uri));
             if (provider is null)
             {
-                problem = $"\"{Shorten(uri.Host)}\" is not a OneDrive or Google Drive address.";
+                problem = L.F("Main_Link_NotCloudAddress", Shorten(uri.Host));
                 continue;
             }
             if (!result.Any(r => r.Item1 == uri)) result.Add((uri, provider));
@@ -93,8 +94,8 @@ public partial class MainWindow : Window
             if (ParseLinks(text, out string? problem).Count > 0 && problem is null)
             {
                 LinksBox.Text = text;
-                if (StatusText.Text == "Ready when you are")
-                    DetailText.Text = "Found a link on the clipboard. Press Download to start.";
+                if (StatusText.Text == L.T("Main_Status_Ready"))
+                    DetailText.Text = L.T("Main_Status_ClipboardLink");
             }
         }
         catch (COMException) { }   // another program holds the clipboard
@@ -134,7 +135,7 @@ public partial class MainWindow : Window
 
     void Browse_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFolderDialog { Title = "Where should the files go?" };
+        var dialog = new OpenFolderDialog { Title = L.T("Main_Browse_DialogTitle") };
         if (Directory.Exists(DestinationBox.Text)) dialog.InitialDirectory = DestinationBox.Text;
         if (dialog.ShowDialog(this) == true) DestinationBox.Text = dialog.FolderName;
     }
@@ -145,7 +146,7 @@ public partial class MainWindow : Window
         // By full path: a bare "explorer.exe" would first be looked for next to CloudLink, where downloads may land.
         string explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
         if (Directory.Exists(path)) Process.Start(new ProcessStartInfo(explorer) { ArgumentList = { path } });
-        else if (!_busy) Say(Stage.Idle, "That folder does not exist yet", "It is created when a download starts.");
+        else if (!_busy) Say(Stage.Idle, L.T("Main_Status_NoFolderYet"), L.T("Main_Status_NoFolderYetDetail"));
     }
 
     // ---- accounts ------------------------------------------------------------
@@ -155,20 +156,22 @@ public partial class MainWindow : Window
         var s = _services.Settings;
         bool microsoft = _services.MicrosoftAuth.IsSignedIn, google = _services.GoogleAuth.IsSignedIn;
         bool googleKey = s.GoogleApiKey.Trim().Length > 0;
-        MicrosoftText.Text = microsoft ? (s.MicrosoftAccount.Length > 0 ? s.MicrosoftAccount : "Microsoft: signed in")
-            : s.HasMicrosoftClientId ? "Microsoft: sign in" : "Microsoft: set up";
+        MicrosoftText.Text = microsoft ? (s.MicrosoftAccount.Length > 0 ? s.MicrosoftAccount : L.T("Main_Account_MicrosoftSignedIn"))
+            : s.HasMicrosoftClientId ? L.T("Main_Account_MicrosoftSignIn") : L.T("Main_Account_MicrosoftSetUp");
         MicrosoftDot.SetResourceReference(Shape.FillProperty, microsoft ? "OkBrush" : "IdleBrush");
-        MicrosoftButton.ToolTip = microsoft ? "Signed in for OneDrive links. Click to sign out."
-            : s.HasMicrosoftClientId ? "Sign in with the Microsoft account that should open OneDrive links"
-            : "OneDrive needs an application ID first. Click to set it up.";
-        System.Windows.Automation.AutomationProperties.SetName(MicrosoftButton, "Microsoft account: " + (microsoft ? MicrosoftText.Text + ", signed in" : "not signed in"));
-        GoogleText.Text = google ? (s.GoogleAccount.Length > 0 ? s.GoogleAccount : "Google: signed in")
-            : googleKey ? "Google: public links only" : "Google: set up";
+        MicrosoftButton.ToolTip = microsoft ? L.T("Main_Account_MicrosoftSignedInTip")
+            : s.HasMicrosoftClientId ? L.T("Main_Account_MicrosoftSignInTip")
+            : L.T("Main_Account_MicrosoftSetUpTip");
+        System.Windows.Automation.AutomationProperties.SetName(MicrosoftButton, microsoft
+            ? L.F("Main_Account_MicrosoftSignedInName", MicrosoftText.Text) : L.T("Main_Account_MicrosoftNotSignedInName"));
+        GoogleText.Text = google ? (s.GoogleAccount.Length > 0 ? s.GoogleAccount : L.T("Main_Account_GoogleSignedIn"))
+            : googleKey ? L.T("Main_Account_GooglePublicOnly") : L.T("Main_Account_GoogleSetUp");
         GoogleDot.SetResourceReference(Shape.FillProperty, google ? "OkBrush" : googleKey ? "WarnBrush" : "IdleBrush");
-        GoogleButton.ToolTip = google ? "Signed in for Google Drive links. Click to sign out."
-            : googleKey ? "An API key is set, which opens public links. Click to sign in for private ones."
-            : "Google Drive needs a one-time setup. Click to start.";
-        System.Windows.Automation.AutomationProperties.SetName(GoogleButton, "Google account: " + (google ? GoogleText.Text + ", signed in" : GoogleText.Text));
+        GoogleButton.ToolTip = google ? L.T("Main_Account_GoogleSignedInTip")
+            : googleKey ? L.T("Main_Account_GooglePublicOnlyTip")
+            : L.T("Main_Account_GoogleSetUpTip");
+        System.Windows.Automation.AutomationProperties.SetName(GoogleButton, google
+            ? L.F("Main_Account_GoogleSignedInName", GoogleText.Text) : L.F("Main_Account_GoogleName", GoogleText.Text));
     }
 
     async void Microsoft_Click(object sender, RoutedEventArgs e)
@@ -176,7 +179,7 @@ public partial class MainWindow : Window
         if (_busy) return;
         if (_services.MicrosoftAuth.IsSignedIn)
         {
-            if (Ask("Sign out of the Microsoft account?"))
+            if (Ask(L.T("Main_Ask_SignOutMicrosoft")))
             {
                 _services.MicrosoftAuth.SignOut();
                 _services.Settings.MicrosoftAccount = "";
@@ -189,7 +192,7 @@ public partial class MainWindow : Window
         await RunSignInAsync(ct => SignInMicrosoftAsync(ct));
     }
 
-    const string MicrosoftSetupReason = "This build of CloudLink has no Microsoft application ID built in, so OneDrive needs one entered below.";
+    static string MicrosoftSetupReason => L.T("Main_Settings_MicrosoftSetupReason");
 
     /// <summary>Whether there is an application ID to sign in to Microsoft with, offering Settings if not.</summary>
     bool MicrosoftConfigured()
@@ -204,7 +207,7 @@ public partial class MainWindow : Window
         if (_busy) return;
         if (_services.GoogleAuth.IsSignedIn)
         {
-            if (Ask("Sign out of the Google account?"))
+            if (Ask(L.T("Main_Ask_SignOutGoogle")))
             {
                 _services.GoogleAuth.SignOut();
                 _services.Settings.GoogleAccount = "";
@@ -215,7 +218,7 @@ public partial class MainWindow : Window
         }
         if (!GoogleSignInConfigured())
         {
-            ShowSettings("Google sign-in needs a client ID and secret first. The steps are below.");
+            ShowSettings(L.T("Main_Settings_GoogleSignInReason"));
             if (!GoogleSignInConfigured()) return;
         }
         await RunSignInAsync(SignInGoogleAsync);
@@ -231,16 +234,16 @@ public partial class MainWindow : Window
         try
         {
             await signIn(_cts.Token);
-            Say(Stage.Idle, "Signed in", "Paste a shared link above and press Download.");
+            Say(Stage.Idle, L.T("Main_Status_SignedIn"), L.T("Main_Status_PasteHint"));
         }
         catch (OperationCanceledException) when (_cts?.IsCancellationRequested == true)
         {
-            Say(Stage.Idle, "Sign-in stopped", "Nothing was changed.");
+            Say(Stage.Idle, L.T("Main_Status_SignInStopped"), L.T("Main_Status_NothingChanged"));
         }
         catch (Exception ex)
         {
             Log.Write("Sign-in: " + ex);
-            Say(Stage.Error, "Sign-in did not work", Errors.Describe(ex));
+            Say(Stage.Error, L.T("Main_Status_SignInFailed"), Errors.Describe(ex));
         }
         finally
         {
@@ -251,9 +254,8 @@ public partial class MainWindow : Window
     /// <param name="why">A sentence, shown first, on why the sign-in is asked for when that is not obvious.</param>
     async Task SignInMicrosoftAsync(CancellationToken ct, string? why = null)
     {
-        Say(Stage.Looking, "Waiting for the Microsoft sign-in", (why is null ? "" : why + " ") +
-            "Finish signing in in your browser. Microsoft's page mentions editing files; " +
-            "that permission is what lets an app open share links, and CloudLink only downloads. Stop cancels.");
+        Say(Stage.Looking, L.T("Main_Status_WaitingMicrosoft"), why is null
+            ? L.T("Main_Status_WaitingMicrosoftDetail") : L.F("Main_Status_WaitingMicrosoftDetailWhy", why));
         await _services.MicrosoftAuth.SignInAsync(ct);
         Activate();
         try { _services.Settings.MicrosoftAccount = await _services.OneDrive.GetAccountNameAsync(ct); }
@@ -264,7 +266,7 @@ public partial class MainWindow : Window
 
     async Task SignInGoogleAsync(CancellationToken ct)
     {
-        Say(Stage.Looking, "Waiting for the Google sign-in", "Finish signing in in your browser, then come back here. Stop cancels.");
+        Say(Stage.Looking, L.T("Main_Status_WaitingGoogle"), L.T("Main_Status_WaitingGoogleDetail"));
         await _services.GoogleAuth.SignInAsync(ct);
         Activate();
         try { _services.Settings.GoogleAccount = await _services.GoogleDrive.GetAccountNameAsync(ct); }
@@ -299,7 +301,7 @@ public partial class MainWindow : Window
         if (_services.GoogleDrive.CanWork) return true;
         if (!GoogleSignInConfigured())
         {
-            ShowSettings("Google Drive needs a one-time setup: either an API key (public links) or a client ID and secret (sign-in).");
+            ShowSettings(L.T("Main_Settings_GoogleSetupReason"));
             if (_services.GoogleDrive.CanWork) return true;
             if (!GoogleSignInConfigured()) return false;
         }
@@ -372,8 +374,8 @@ public partial class MainWindow : Window
         var links = ParseLinks(LinksBox.Text, out string? problem);
         if (problem is not null || links.Count == 0)
         {
-            Say(Stage.Error, problem is null ? "There is no link yet" : "That link cannot be used",
-                problem ?? "Paste a shared OneDrive or Google Drive link into the box above.");
+            Say(Stage.Error, problem is null ? L.T("Main_Status_NoLinkYet") : L.T("Main_Status_LinkUnusable"),
+                problem ?? L.T("Main_Status_NoLinkYetDetail"));
             LinksBox.Focus();
             return;
         }
@@ -383,15 +385,15 @@ public partial class MainWindow : Window
         {
             // A packaged app has no working directory worth resolving a relative name against.
             if (!Path.IsPathFullyQualified(destination))
-                throw new ArgumentException(@"Enter the full path of a folder, for example C:\Users\you\Downloads, or press Browse.");
+                throw new ArgumentException(L.T("Main_Folder_NotFullPath"));
             destination = KeepOutOfProgramFolder(Path.GetFullPath(destination));
             if (AppPackage.IsPackaged && AppPaths.IsUnderAppData(destination))
-                throw new ArgumentException("The Microsoft Store version of CloudLink cannot save under AppData: Windows may keep such files where File Explorer does not show them. Choose another folder, for example Downloads.");
+                throw new ArgumentException(L.T("Main_Folder_UnderAppData"));
             Directory.CreateDirectory(destination);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
-            Say(Stage.Error, "That folder cannot be used", ex.Message);
+            Say(Stage.Error, L.T("Main_Status_FolderUnusable"), ex.Message);
             DestinationBox.Focus();
             return;
         }
@@ -407,12 +409,12 @@ public partial class MainWindow : Window
         FilesList.ItemsSource = null;
         EmptyState.Visibility = Visibility.Visible;
         StatsPanel.Visibility = Visibility.Collapsed;
-        CountText.Text = "FILES";
+        CountText.Text = L.T("Main_Files_Caption");
         FilterAll.IsChecked = true;
         SetProgress(0, animate: false);
         PreventSleep(true);
 
-        string step = "Sign-in did not work";
+        string step = L.T("Main_Status_SignInFailed");
         object? opening = null;   // the service whose link is being looked through
         try
         {
@@ -420,16 +422,16 @@ public partial class MainWindow : Window
             // in a private browser window; the sign-in is asked for only if such a link turns out not to.
             foreach (var provider in links.Where(l => !MayOpenWithoutSignIn(l)).Select(l => l.Provider).Distinct())
             {
-                Say(Stage.Looking, "Checking the sign-in", "");
+                Say(Stage.Looking, L.T("Main_Status_CheckingSignIn"), "");
                 if (!await EnsureAccessAsync(provider, ct))
                 {
-                    Say(Stage.Error, $"{provider.Name} is not set up yet", "Open Settings to finish the one-time setup, then press Download again.");
+                    Say(Stage.Error, L.F("Main_Status_NotSetUp", provider.Name), L.T("Main_Status_NotSetUpDetail"));
                     return;
                 }
             }
 
             _scanned = 0;
-            step = "The link could not be opened";
+            step = L.T("Main_Status_LinkNotOpened");
             SayLooking();
             var found = new List<FileItem>();
             var roots = new HashSet<string>();
@@ -454,13 +456,13 @@ public partial class MainWindow : Window
                     lock (found) found.RemoveRange(foundBefore, found.Count - foundBefore);
                     roots.IntersectWith(rootsBefore);
                     Interlocked.Exchange(ref _scanned, foundBefore);
-                    step = "Sign-in did not work";
-                    if (!await EnsureAccessAsync(provider, ct, "This link did not open without an account, so it needs a Microsoft sign-in."))
+                    step = L.T("Main_Status_SignInFailed");
+                    if (!await EnsureAccessAsync(provider, ct, L.T("Main_Status_NeedsMicrosoftSignIn")))
                     {
-                        Say(Stage.Error, $"{provider.Name} is not set up yet", "Open Settings to finish the one-time setup, then press Download again.");
+                        Say(Stage.Error, L.F("Main_Status_NotSetUp", provider.Name), L.T("Main_Status_NotSetUpDetail"));
                         return;
                     }
-                    step = "The link could not be opened";
+                    step = L.T("Main_Status_LinkNotOpened");
                     SayLooking();
                     await Scan();
                 }
@@ -471,25 +473,25 @@ public partial class MainWindow : Window
                 .OrderBy(f => f.DisplayPath, StringComparer.CurrentCultureIgnoreCase).ToList();
             FilesList.ItemsSource = _items;
             EmptyState.Visibility = _items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            CountText.Text = _items.Count == 1 ? "1 FILE" : $"{_items.Count:N0} FILES";
+            CountText.Text = L.P("Main_FileCount", _items.Count);
 
             if (_items.Count == 0)
             {
-                Say(Stage.Problems, "The link opened, but it is empty", "There are no files in the shared folder.");
+                Say(Stage.Problems, L.T("Main_Status_LinkEmpty"), L.T("Main_Status_LinkEmptyDetail"));
                 return;
             }
             string room = await Task.Run(() => HasRoom(destination, out string why) ? "" : why, ct);
             if (room.Length > 0)
             {
-                Say(Stage.Error, "Not enough free space", room);
+                Say(Stage.Error, L.T("Main_Status_NoRoom"), room);
                 return;
             }
 
             _lastTransferred = 0;
             _lastTick = Stopwatch.GetTimestamp();
             _speed = 0;
-            step = "The download ran into a problem";
-            Say(Stage.Running, "Starting the download", "");
+            step = L.T("Main_Status_DownloadProblem");
+            Say(Stage.Running, L.T("Main_Status_Starting"), "");
             PercentText.Text = "0%";
             StatsPanel.Visibility = Visibility.Visible;
             _downloading = true;
@@ -501,8 +503,8 @@ public partial class MainWindow : Window
             foreach (var item in _items.Where(i => i.IsActive)) item.Set(FileState.Canceled);
             Tick();
             _downloading = false;
-            Say(Stage.Stopped, "Stopped", "Nothing is lost. Press Continue to carry on from where it stopped.");
-            StartText.Text = "Continue";
+            Say(Stage.Stopped, L.T("Main_Status_Stopped"), L.T("Main_Status_StoppedDetail"));
+            StartText.Text = L.T("Main_Continue");
         }
         catch (Exception ex)
         {
@@ -517,17 +519,19 @@ public partial class MainWindow : Window
             // An answer on the guest route that is neither a refusal nor a passing fault: an account may still open the link.
             bool accountMayHelp = ex is CloudException { WithoutAccount: true, Transient: false, StatusCode: not (403 or 404) }
                 && !_services.MicrosoftAuth.IsSignedIn;
-            string hint = accountMayHelp
-                ? " If you have an account that may open this link, click the Microsoft button, sign in and press Download again."
-                : ex is not CloudException { StatusCode: 403 or 404 } ? ""
+            // The reason, then what may help: one sentence each, put together in the language's own order.
+            string reason = Errors.Describe(ex).TrimEnd('.');
+            string detail = accountMayHelp
+                ? L.F("Main_Error_AccountMayHelp", reason)
+                : ex is not CloudException { StatusCode: 403 or 404 } ? reason + "."
                 : privateForKey
-                    ? " An API key opens only links that anyone with the link can open. For a private link, click the Google button and sign in first."
+                    ? L.F("Main_Error_PrivateForKey", reason)
                     : noAccount
-                        ? " Check that the link is complete and that it still opens in a browser."
-                        : " Check that the link is complete and that the signed-in account is allowed to open it.";
+                        ? L.F("Main_Error_CheckLinkInBrowser", reason)
+                        : L.F("Main_Error_CheckLinkAllowed", reason);
             // A stored sign-in that could not be renewed is a sign-in problem wherever in the run it shows.
-            string headline = ex is CloudException { AtSignIn: true } ? "Sign-in did not work" : step;
-            Say(Stage.Error, headline, Errors.Describe(ex).TrimEnd('.') + "." + hint);
+            string headline = ex is CloudException { AtSignIn: true } ? L.T("Main_Status_SignInFailed") : step;
+            Say(Stage.Error, headline, detail);
         }
         finally
         {
@@ -564,7 +568,7 @@ public partial class MainWindow : Window
             }
             long free = new DriveInfo(Path.GetPathRoot(destination)!).AvailableFreeSpace;
             if (needed <= free) return true;
-            message = $"{Format.Bytes(needed)} to download, but only {Format.Bytes(free)} free on {Path.GetPathRoot(destination)} Choose another folder or free some space.";
+            message = L.F("Main_Status_NoRoomDetail", Format.Bytes(needed), Format.Bytes(free), Path.GetPathRoot(destination));
             return false;
         }
         catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException)
@@ -581,24 +585,22 @@ public partial class MainWindow : Window
         int failed = _items.Count(i => i.State == FileState.Failed);
         int skipped = _items.Count(i => i.State == FileState.Skipped);
         long bytes = _items.Where(i => i.State == FileState.Done).Sum(i => i.Size ?? 0);
-        StartText.Text = "Download";
+        StartText.Text = L.T("Main_Download");
 
         if (failed == 0 && skipped == 0)
         {
             SetProgress(100);
-            Say(Stage.Success, done == 1 ? "Done. Your file is ready" : $"Done. All {done:N0} files are ready",
-                $"{Format.Bytes(bytes)} in place. Every file was checked against the size and checksum the service reports.");
+            Say(Stage.Success, L.P("Main_Outcome_Done", done), L.F("Main_Outcome_DoneDetail", Format.Bytes(bytes)));
             return;
         }
 
-        var parts = new List<string> { $"{done:N0} of {_items.Count:N0} files downloaded" };
-        if (failed > 0) parts.Add($"{failed:N0} failed");
-        if (skipped > 0) parts.Add($"{skipped:N0} cannot be downloaded");
-        Say(failed > 0 ? Stage.Error : Stage.Problems, failed > 0 ? "Finished with problems" : "Finished, with some items skipped",
-            string.Join(", ", parts) + (failed > 0
-                ? ". Press Try again for the failed ones; finished files are not downloaded twice."
-                : ". The skipped items have no file content; the list below says why."));
-        if (failed > 0) StartText.Text = "Try again";
+        var parts = new List<string> { L.P("Main_Outcome_DownloadedOf", _items.Count, done) };
+        if (failed > 0) parts.Add(L.P("Main_Outcome_Failed", failed));
+        if (skipped > 0) parts.Add(L.P("Main_Outcome_CannotDownload", skipped));
+        string summary = string.Join(", ", parts);
+        Say(failed > 0 ? Stage.Error : Stage.Problems, failed > 0 ? L.T("Main_Outcome_Problems") : L.T("Main_Outcome_Skipped"),
+            failed > 0 ? L.F("Main_Outcome_ProblemsDetail", summary) : L.F("Main_Outcome_SkippedDetail", summary));
+        if (failed > 0) StartText.Text = L.T("Main_TryAgain");
         FilterProblems.IsChecked = true;
         ApplyFilter();
     }
@@ -606,8 +608,8 @@ public partial class MainWindow : Window
     void Cancel_Click(object sender, RoutedEventArgs e)
     {
         _cts?.Cancel();
-        StatusText.Text = "Stopping";
-        DetailText.Text = "Finishing what is in hand.";
+        StatusText.Text = L.T("Main_Status_Stopping");
+        DetailText.Text = L.T("Main_Status_StoppingDetail");
     }
 
     void Tick()
@@ -617,7 +619,7 @@ public partial class MainWindow : Window
         if (!_downloading || _engine is null)
         {
             if (_busy && _counting && _scanned > 0 && !stopping)
-                DetailText.Text = $"{_scanned:N0} files found so far.";
+                DetailText.Text = L.P("Main_Status_FoundSoFar", _scanned);
             return;
         }
 
@@ -652,9 +654,7 @@ public partial class MainWindow : Window
         PercentText.Text = percent;
         Taskbar.ProgressValue = fraction;
         Title = $"{percent} - CloudLink";
-        StatDone.Text = $"{done:N0} done";
-        StatLeft.Text = $"{_items.Count - finished:N0} to go";
-        StatProblems.Text = problems == 1 ? "1 problem" : $"{problems:N0} problems";
+        ShowCounts(done, _items.Count - finished, problems);
 
         // The In progress and Problems views change as files move on; keep them current without churning.
         int signature = FilterAll.IsChecked == true ? -1 : HashCode.Combine(finished, problems, active);
@@ -665,11 +665,19 @@ public partial class MainWindow : Window
         }
 
         if (!_busy || stopping) return;
-        StatusText.Text = $"Downloading {Format.Bytes(received)} of {Format.Bytes(total)}";
-        string speed = _speed > 0 ? Format.Bytes((long)_speed) + "/s" : "Connecting";
-        string left = _speed > 1024 && total > received
-            ? ", about " + Format.Duration(TimeSpan.FromSeconds((total - received) / _speed)) + " left" : "";
-        DetailText.Text = speed + left;
+        StatusText.Text = L.F("Main_Status_Downloading", Format.Bytes(received), Format.Bytes(total));
+        string speed = _speed > 0 ? Format.Bytes((long)_speed) + "/s" : L.T("Main_Status_Connecting");
+        DetailText.Text = _speed > 1024 && total > received
+            ? L.F("Main_Status_SpeedTimeLeft", speed, Format.Duration(TimeSpan.FromSeconds((total - received) / _speed)))
+            : speed;
+    }
+
+    /// <summary>The counters under the progress bar: files done, still to go, and with a problem.</summary>
+    void ShowCounts(long done, long left, long problems)
+    {
+        StatDone.Text = L.P("Main_Stat_Done", done);
+        StatLeft.Text = L.P("Main_Stat_ToGo", left);
+        StatProblems.Text = L.P("Main_Stat_Problems", problems);
     }
 
     void Filter_Click(object sender, RoutedEventArgs e) => ApplyFilter();
@@ -694,7 +702,7 @@ public partial class MainWindow : Window
     /// <summary>The search for files. The timer puts the running count under this headline and under no other.</summary>
     void SayLooking()
     {
-        Say(Stage.Looking, "Looking through the shared items", "Finding every file and folder behind the link.");
+        Say(Stage.Looking, L.T("Main_Status_Looking"), L.T("Main_Status_LookingDetail"));
         _counting = true;
     }
 
@@ -852,8 +860,7 @@ public partial class MainWindow : Window
     void OnClosing(object? sender, CancelEventArgs e)
     {
         if (!_busy) return;
-        if (!Ask(_downloading ? "A download is running. Stop it and close? It can be continued later."
-                : "CloudLink is still working. Stop and close?"))
+        if (!Ask(_downloading ? L.T("Main_Ask_CloseWhileDownloading") : L.T("Main_Ask_CloseWhileWorking")))
         {
             e.Cancel = true;
             return;
@@ -898,34 +905,38 @@ public partial class MainWindow : Window
             item.Set(state, message);
             return item;
         }
+        // Sizes written the way the language writes numbers, whatever this PC's regional format: the pictures
+        // of each language's documentation then match its text.
+        static string Amount(double value, string unit) => value.ToString("0.##", L.Culture) + " " + unit;
         LinksBox.Text = "https://1drv.ms/f/c/0123456789abcdef/Example";
         DestinationBox.Text = @"C:\Users\you\Downloads";
-        VersionText.Text = "Version " + AppInfo.Version;
+        VersionText.Text = L.F("Main_Version", AppInfo.Version);
         // Never the real accounts: these pictures end up in the documentation.
         MicrosoftText.Text = "you@example.com";
         MicrosoftDot.SetResourceReference(Shape.FillProperty, "OkBrush");
-        GoogleText.Text = "Google: set up";
+        GoogleText.Text = L.T("Main_Account_GoogleSetUp");
         GoogleDot.SetResourceReference(Shape.FillProperty, "IdleBrush");
         // Fixed names for the screenshot tool, whatever this PC's real sign-in state is.
-        System.Windows.Automation.AutomationProperties.SetName(MicrosoftButton, "Microsoft account");
-        System.Windows.Automation.AutomationProperties.SetName(GoogleButton, "Google account");
+        System.Windows.Automation.AutomationProperties.SetName(MicrosoftButton, L.T("Main_Demo_MicrosoftAccount"));
+        System.Windows.Automation.AutomationProperties.SetName(GoogleButton, L.T("Main_Demo_GoogleAccount"));
+        // Sample folders and files, named in the language the pictures are taken in.
+        string holiday = L.T("Main_Demo_Holiday");
         _items =
         [
-            Row(@"Holiday\2024\IMG_0001.jpg", 4_200_000, 4_200_000, FileState.Done),
-            Row(@"Holiday\2024\IMG_0002.jpg", 3_900_000, 3_900_000, FileState.Done, "Already downloaded"),
-            Row(@"Holiday\2024\Video.mp4", 1_800_000_000, 640_000_000, FileState.Downloading),
-            Row(@"Holiday\Notes.docx", 48_000, 0, FileState.Retrying, "Network problem. Trying again in 4 s"),
-            Row(@"Holiday\Plan.xlsx", 22_000, 0, FileState.Waiting),
-            Row(@"Holiday\Form", 0, 0, FileState.Skipped, "Google form items cannot be downloaded as files"),
+            Row(Path.Combine(holiday, "2024", "IMG_0001.jpg"), 4_200_000, 4_200_000, FileState.Done),
+            Row(Path.Combine(holiday, "2024", "IMG_0002.jpg"), 3_900_000, 3_900_000, FileState.Done, L.T("Main_Demo_AlreadyDownloaded")),
+            Row(Path.Combine(holiday, "2024", L.T("Main_Demo_Video")), 1_800_000_000, 640_000_000, FileState.Downloading),
+            Row(Path.Combine(holiday, L.T("Main_Demo_Notes")), 48_000, 0, FileState.Retrying, L.F("Main_Demo_NetworkRetry", 4)),
+            Row(Path.Combine(holiday, L.T("Main_Demo_Plan")), 22_000, 0, FileState.Waiting),
+            Row(Path.Combine(holiday, L.T("Main_Demo_Form")), 0, 0, FileState.Skipped, L.T("Main_Demo_FormSkipped")),
         ];
         FilesList.ItemsSource = _items;
         EmptyState.Visibility = Visibility.Collapsed;
-        CountText.Text = "6 FILES";
+        CountText.Text = L.P("Main_FileCount", 6);
         StatsPanel.Visibility = Visibility.Visible;
-        StatDone.Text = "2 done";
-        StatLeft.Text = "3 to go";
-        StatProblems.Text = "1 problem";
-        Say(Stage.Running, "Downloading 648 MB of 1.69 GB", "11.4 MB/s, about 1 min 32 s left");
+        ShowCounts(2, 3, 1);
+        Say(Stage.Running, L.F("Main_Status_Downloading", Amount(648, "MB"), Amount(1.69, "GB")),
+            L.F("Main_Status_SpeedTimeLeft", Amount(11.4, "MB/s"), Format.Duration(TimeSpan.FromSeconds(92))));
         PercentText.Text = "36%";
         SetProgress(36, animate: false);
 
@@ -936,23 +947,23 @@ public partial class MainWindow : Window
             // The Google Drive walkthrough: a public folder fetched with an API key.
             FileItem File(string path, long size) => Row(path, size, size, FileState.Done);
             LinksBox.Text = "https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz012345";
-            MicrosoftText.Text = "Microsoft: sign in";
+            MicrosoftText.Text = L.T("Main_Account_MicrosoftSignIn");
             MicrosoftDot.SetResourceReference(Shape.FillProperty, "IdleBrush");
-            GoogleText.Text = "Google: public links only";
+            GoogleText.Text = L.T("Main_Account_GooglePublicOnly");
             GoogleDot.SetResourceReference(Shape.FillProperty, "WarnBrush");
+            string trip = L.T("Main_Demo_Trip"), day1 = L.F("Main_Demo_Day", 1), day2 = L.F("Main_Demo_Day", 2);
             _items =
             [
-                File(@"Trip\Day 1\IMG_2041.jpg", 5_100_000),
-                File(@"Trip\Day 1\IMG_2042.jpg", 4_700_000),
-                File(@"Trip\Day 2\Clip.mp4", 212_000_000),
-                File(@"Trip\Itinerary.docx", 31_000),
+                File(Path.Combine(trip, day1, "IMG_2041.jpg"), 5_100_000),
+                File(Path.Combine(trip, day1, "IMG_2042.jpg"), 4_700_000),
+                File(Path.Combine(trip, day2, L.T("Main_Demo_Clip")), 212_000_000),
+                File(Path.Combine(trip, L.T("Main_Demo_Itinerary")), 31_000),
             ];
             FilesList.ItemsSource = _items;
-            CountText.Text = "4 FILES";
-            StatDone.Text = "4 done"; StatLeft.Text = "0 to go"; StatProblems.Text = "0 problems";
+            CountText.Text = L.P("Main_FileCount", 4);
+            ShowCounts(4, 0, 0);
             SetProgress(100, animate: false);
-            Say(Stage.Success, "Done. All 4 files are ready",
-                "212 MB in place. Every file was checked against the size and checksum the service reports.");
+            Say(Stage.Success, L.P("Main_Outcome_Done", 4), L.F("Main_Outcome_DoneDetail", Amount(212, "MB")));
         }
         bool privateLink = args.Contains("--google-private");
         if (privateLink)
@@ -960,31 +971,31 @@ public partial class MainWindow : Window
             // The Google sign-in walkthrough: a private folder, opened after signing in.
             FileItem File(string path, long size) => Row(path, size, size, FileState.Done);
             LinksBox.Text = "https://drive.google.com/drive/folders/1ZyXwVuTsRqPoNmLkJiHgFeDcBa987654";
-            MicrosoftText.Text = "Microsoft: sign in";
+            MicrosoftText.Text = L.T("Main_Account_MicrosoftSignIn");
             MicrosoftDot.SetResourceReference(Shape.FillProperty, "IdleBrush");
             bool signedIn = args.Contains("--signed-in");
-            GoogleText.Text = signedIn ? "you@example.com" : "Google: set up";
+            GoogleText.Text = signedIn ? "you@example.com" : L.T("Main_Account_GoogleSetUp");
             GoogleDot.SetResourceReference(Shape.FillProperty, signedIn ? "OkBrush" : "IdleBrush");
+            string project = L.T("Main_Demo_ProjectFiles"), drawings = Path.Combine(project, L.T("Main_Demo_Drawings"));
             _items =
             [
-                File(@"Project files\Contract.pdf", 1_400_000),
-                File(@"Project files\Drawings\Floor plan.dwg", 8_300_000),
-                File(@"Project files\Drawings\Site photo.jpg", 3_600_000),
-                File(@"Project files\Meeting notes.docx", 42_000),
+                File(Path.Combine(project, L.T("Main_Demo_Contract")), 1_400_000),
+                File(Path.Combine(drawings, L.T("Main_Demo_FloorPlan")), 8_300_000),
+                File(Path.Combine(drawings, L.T("Main_Demo_SitePhoto")), 3_600_000),
+                File(Path.Combine(project, L.T("Main_Demo_MeetingNotes")), 42_000),
             ];
             FilesList.ItemsSource = _items;
-            CountText.Text = "4 FILES";
-            StatDone.Text = "4 done"; StatLeft.Text = "0 to go"; StatProblems.Text = "0 problems";
+            CountText.Text = L.P("Main_FileCount", 4);
+            ShowCounts(4, 0, 0);
             SetProgress(100, animate: false);
-            Say(Stage.Success, "Done. All 4 files are ready",
-                "12.7 MB in place. Every file was checked against the size and checksum the service reports.");
+            Say(Stage.Success, L.P("Main_Outcome_Done", 4), L.F("Main_Outcome_DoneDetail", Amount(12.7, "MB")));
         }
         if (args.Contains("--done"))
         {
             foreach (var item in _items) { item.Received = item.Size ?? 0; item.Set(FileState.Done); }
-            StatDone.Text = "6 done"; StatLeft.Text = "0 to go"; StatProblems.Text = "0 problems";
+            ShowCounts(6, 0, 0);
             SetProgress(100, animate: false);
-            Say(Stage.Success, "Done. All 6 files are ready", "1.69 GB in place, each file checked against the size and checksum the service reports.");
+            Say(Stage.Success, L.P("Main_Outcome_Done", 6), L.F("Main_Demo_DoneDetail", Amount(1.69, "GB")));
         }
         if (args.Contains("--empty"))
         {
@@ -993,13 +1004,13 @@ public partial class MainWindow : Window
             FilesList.ItemsSource = null;
             EmptyState.Visibility = Visibility.Visible;
             StatsPanel.Visibility = Visibility.Collapsed;
-            CountText.Text = "FILES";
+            CountText.Text = L.T("Main_Files_Caption");
             SetProgress(0, animate: false);
-            Say(Stage.Idle, "Ready when you are", "Paste a shared link above and press Download.");
+            Say(Stage.Idle, L.T("Main_Status_Ready"), L.T("Main_Status_PasteHint"));
         }
         if (args.Contains("--help")) new HelpWindow { Owner = this }.Show();
         bool waiting = args.Contains("--waiting");
-        if (waiting) Say(Stage.Looking, "Waiting for the Google sign-in", "Finish signing in in your browser, then come back here. Stop cancels.");
+        if (waiting) Say(Stage.Looking, L.T("Main_Status_WaitingGoogle"), L.T("Main_Status_WaitingGoogleDetail"));
         // A run in progress looks the way the real window does: Stop in place of Download, the rest locked.
         bool running = !google && !privateLink && !args.Contains("--done") && !args.Contains("--empty");
         if (waiting || running)
@@ -1020,7 +1031,7 @@ public partial class MainWindow : Window
                 GoogleClientSecret = privateLink ? "placeholder-not-a-real-secret-0000" : "",
             };
             // Opened from the Google button with no client saved, Settings explains why it opened.
-            string? notice = privateLink ? "Google sign-in needs a client ID and secret first. The steps are below." : null;
+            string? notice = privateLink ? L.T("Main_Settings_GoogleSignInReason") : null;
             new SettingsWindow(shown, notice) { Owner = this }.Show();
         }
         int say = Array.IndexOf(args, "--say");
