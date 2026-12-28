@@ -3,6 +3,18 @@
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com),
 and versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+Work towards moving the window from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing here is released yet.
+
+### Changed
+- Everything that is not window code (the download engine, the cloud services, sign-in, settings, the log and
+  the texts in both languages) moved into a library of its own, `src/CloudLink.Core`, which uses no UI
+  framework. The tests now build against it alone. The window, its texts and its behaviour are unchanged.
+- The rows of the file list are now updated only by the window's 250 ms timer, for every row that changed
+  since the last tick; the download threads no longer send change notifications of their own, which WinUI
+  does not allow.
+
 ## [1.5.1] - 2026-12-17
 
 ### Changed

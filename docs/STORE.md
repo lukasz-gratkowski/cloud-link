@@ -327,4 +327,4 @@ The two do not share settings or sign-ins: someone who moves from the exe to the
 and enters the Google credentials again. Only one of them runs at a time; starting the second brings the
 first one's window forward.
 
-The code that knows about the package is [`Core/AppPackage.cs`](../src/CloudLink/Core/AppPackage.cs).
+The code that knows about the package is [`Core/AppPackage.cs`](../src/CloudLink.Core/Core/AppPackage.cs).

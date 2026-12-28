@@ -3,7 +3,7 @@
 CloudLink is a .NET 10 WPF application with no third-party runtime dependencies.
 
 ```
-src/CloudLink
+src/CloudLink.Core         everything but the windows, with no UI framework (CloudLink.Core.dll)
 ├── Core/
 │   ├── Models.cs          RemoteEntry, FileItem, ICloudProvider, ITokenSource
 │   ├── DownloadEngine.cs  folder walk, parallel download, resume, verification, retry
@@ -12,17 +12,22 @@ src/CloudLink
 │   ├── Hashing.cs         QuickXorHash, streaming MD5 / SHA-1 / SHA-256
 │   ├── PathSafety.cs      Windows-safe, unique file names
 │   ├── AppPackage.cs      what differs when installed as a package (the Microsoft Store version)
+│   ├── Loc.cs             the texts in English or Polish, and the amgcloud.io addresses
+│   ├── WindowsTheme.cs    the light or dark app mode chosen in Windows
 │   └── Settings.cs        settings, the data folder, version info, log
 ├── Providers/
 │   ├── OneDriveProvider.cs     Microsoft Graph shares API, and the guest route below
 │   ├── SharePointGuest.cs      the guest visit for work or school links shared with anyone
 │   └── GoogleDriveProvider.cs  Google Drive v3 API
+├── Resources/             Main, Dialogs, Core and Providers texts (.resx English, .pl.resx Polish)
+└── Services.cs            the HTTP clients, sign-ins and providers, wired together once
+src/CloudLink              the program and its windows (CloudLink.exe)
 ├── App.xaml               brand resources and control styles
 ├── Theme.cs               light / dark brand colours, motion preference
 ├── MainWindow.xaml(.cs)   the window
 ├── HelpWindow.xaml(.cs)   in-app help
 └── SettingsWindow.xaml(.cs)
-tests/CloudLink.Tests      engine, provider and sign-in tests against a scripted local HTTP server
+tests/CloudLink.Tests      engine, provider, sign-in and text tests (against CloudLink.Core, with a scripted local HTTP server)
 tools/                     icon, Store asset and screenshot generators, app-registration check
 store/                     manifest, identity and listing texts of the Microsoft Store package (built by build-msix.ps1)
 branding/                  logo files for use outside the program
