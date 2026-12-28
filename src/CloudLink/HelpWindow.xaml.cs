@@ -2,6 +2,7 @@ using System.Diagnostics;
 using CloudLink.Core;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Documents;
@@ -32,6 +33,7 @@ public sealed partial class HelpWindow : Window
         WindowPlacement.SetIcon(this);
         VersionText.Text = "CloudLink " + AppInfo.Display;
         ToolTipService.SetToolTip(VersionText, VersionText.Text);
+        AutomationProperties.SetHelpText(VersionText, VersionText.Text);   // WPF gave screen readers the tooltip by itself
         var resources = Application.Current.Resources;
         StackPanel? last = null;
         foreach (var (glyph, title, text) in Sections())

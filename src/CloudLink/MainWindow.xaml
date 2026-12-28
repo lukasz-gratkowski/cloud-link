@@ -75,9 +75,9 @@
                                 </StackPanel>
                             </Button>
                             <Button x:Name="HelpButton" Style="{StaticResource IconButton}" Click="Help_Click" Margin="0,0,8,0" Content="&#xE897;"
-                                    ToolTipService.ToolTip="{l:Loc Key=Main_Help_ToolTip}" AutomationProperties.Name="{l:Loc Key=Main_Help}" TabIndex="22" />
+                                    ToolTipService.ToolTip="{l:Loc Key=Main_Help_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Help_ToolTip}" AutomationProperties.Name="{l:Loc Key=Main_Help}" TabIndex="22" />
                             <Button x:Name="SettingsButton" Style="{StaticResource IconButton}" Click="Settings_Click" Content="&#xE713;"
-                                    ToolTipService.ToolTip="{l:Loc Key=Main_Settings}" AutomationProperties.Name="{l:Loc Key=Main_Settings}" TabIndex="23" />
+                                    ToolTipService.ToolTip="{l:Loc Key=Main_Settings}" AutomationProperties.HelpText="{l:Loc Key=Main_Settings}" AutomationProperties.Name="{l:Loc Key=Main_Settings}" TabIndex="23" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <l:Logo Width="40" Height="40" Margin="0,0,12,0" />
@@ -108,7 +108,7 @@
                             <TextBlock x:Name="LinksHint" Grid.Row="1" IsHitTestVisible="False" Opacity="0.65" Margin="11,6,0,0"
                                        Text="{l:Loc Key=Main_Links_Hint}" />
                             <Button x:Name="PasteButton" Grid.Row="1" Grid.Column="1" Style="{StaticResource GhostButton}" Click="Paste_Click"
-                                    Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Top" ToolTipService.ToolTip="{l:Loc Key=Main_Paste_ToolTip}"
+                                    Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Top" ToolTipService.ToolTip="{l:Loc Key=Main_Paste_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Paste_ToolTip}"
                                     TabIndex="2" AutomationProperties.Name="{l:Loc Key=Main_Paste_Name}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE77F;" Margin="0,2,8,0" />
@@ -130,7 +130,7 @@
                                 <TextBox x:Name="DestinationBox" Grid.Row="1" VerticalAlignment="Center"
                                          AutomationProperties.Name="{l:Loc Key=Main_Destination_Name}" TabIndex="3" />
                                 <Button x:Name="BrowseButton" Grid.Row="1" Grid.Column="1" Style="{StaticResource GhostButton}" Click="Browse_Click"
-                                        Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Center" ToolTipService.ToolTip="{l:Loc Key=Main_Browse_ToolTip}"
+                                        Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Center" ToolTipService.ToolTip="{l:Loc Key=Main_Browse_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Browse_ToolTip}"
                                         TabIndex="4" AutomationProperties.Name="{l:Loc Key=Main_Browse_Name}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE8B7;" Margin="0,2,8,0" />
@@ -147,7 +147,7 @@
                                         </StackPanel>
                                     </l:GlowButton>
                                     <Button x:Name="CancelButton" Style="{StaticResource GhostButton}" Click="Cancel_Click" Height="44"
-                                            Visibility="Collapsed" ToolTipService.ToolTip="{l:Loc Key=Main_Stop_ToolTip}"
+                                            Visibility="Collapsed" ToolTipService.ToolTip="{l:Loc Key=Main_Stop_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Stop_ToolTip}"
                                             TabIndex="5" AutomationProperties.Name="{l:Loc Key=Main_Stop}">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE71A;" Margin="0,2,10,0" />
@@ -200,7 +200,7 @@
                             </StackPanel>
 
                             <Button x:Name="OpenFolderButton" Grid.Column="2" Style="{StaticResource GhostButton}" Click="OpenFolder_Click"
-                                    Margin="18,0,0,0" VerticalAlignment="Center" ToolTipService.ToolTip="{l:Loc Key=Main_OpenFolder_ToolTip}"
+                                    Margin="18,0,0,0" VerticalAlignment="Center" ToolTipService.ToolTip="{l:Loc Key=Main_OpenFolder_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_OpenFolder_ToolTip}"
                                     TabIndex="6" AutomationProperties.Name="{l:Loc Key=Main_OpenFolder_Name}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE838;" Margin="0,2,8,0" />

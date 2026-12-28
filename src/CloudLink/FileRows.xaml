@@ -20,7 +20,7 @@
                 <ColumnDefinition Width="56" />
             </Grid.ColumnDefinitions>
             <TextBlock Margin="12,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                       ToolTipService.ToolTip="{x:Bind DisplayPath}">
+                       ToolTipService.ToolTip="{x:Bind DisplayPath}" AutomationProperties.HelpText="{x:Bind DisplayPath}">
                 <Run Text="{x:Bind FileName}" /><Run Text="{x:Bind FolderText}" Foreground="{ThemeResource IdleBrush}" />
             </TextBlock>
             <TextBlock Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Text="{x:Bind SizeText, Mode=OneWay}" />

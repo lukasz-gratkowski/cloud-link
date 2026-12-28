@@ -40,9 +40,9 @@
                     <l:GlowButton x:Name="GotItButton" Grid.Column="3" Style="{StaticResource PrimaryButton}" Height="38" Click="GotIt_Click"
                                   Content="{l:Loc Key=Dlg_Help_GotIt}" />
                     <Button Grid.Column="2" Style="{StaticResource GhostButton}" Click="OpenLog_Click" Margin="0,0,10,0"
-                            Content="{l:Loc Key=Dlg_Help_OpenLog}" ToolTipService.ToolTip="{l:Loc Key=Dlg_Help_OpenLogTip}" />
+                            Content="{l:Loc Key=Dlg_Help_OpenLog}" ToolTipService.ToolTip="{l:Loc Key=Dlg_Help_OpenLogTip}" AutomationProperties.HelpText="{l:Loc Key=Dlg_Help_OpenLogTip}" />
                     <Button Grid.Column="1" Style="{StaticResource GhostButton}" Click="OpenPrivacy_Click" Margin="0,0,10,0"
-                            Content="{l:Loc Key=Dlg_Help_Privacy}" ToolTipService.ToolTip="{l:Loc Key=Dlg_Help_PrivacyTip}" />
+                            Content="{l:Loc Key=Dlg_Help_Privacy}" ToolTipService.ToolTip="{l:Loc Key=Dlg_Help_PrivacyTip}" AutomationProperties.HelpText="{l:Loc Key=Dlg_Help_PrivacyTip}" />
                     <StackPanel VerticalAlignment="Center" Opacity="0.7">
                         <TextBlock x:Name="VersionText" TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="© AMG Cloud Engineering" FontSize="11.5" TextTrimming="CharacterEllipsis" />

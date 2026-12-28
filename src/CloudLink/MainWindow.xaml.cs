@@ -205,7 +205,7 @@ public sealed partial class MainWindow : Window
         MicrosoftText.Text = microsoft ? (s.MicrosoftAccount.Length > 0 ? s.MicrosoftAccount : L.T("Main_Account_MicrosoftSignedIn"))
             : s.HasMicrosoftClientId ? L.T("Main_Account_MicrosoftSignIn") : L.T("Main_Account_MicrosoftSetUp");
         MicrosoftDot.Kind = microsoft ? "ok" : "idle";
-        ToolTipService.SetToolTip(MicrosoftButton, microsoft ? L.T("Main_Account_MicrosoftSignedInTip")
+        Tip(MicrosoftButton, microsoft ? L.T("Main_Account_MicrosoftSignedInTip")
             : s.HasMicrosoftClientId ? L.T("Main_Account_MicrosoftSignInTip")
             : L.T("Main_Account_MicrosoftSetUpTip"));
         AutomationProperties.SetName(MicrosoftButton, microsoft
@@ -213,11 +213,21 @@ public sealed partial class MainWindow : Window
         GoogleText.Text = google ? (s.GoogleAccount.Length > 0 ? s.GoogleAccount : L.T("Main_Account_GoogleSignedIn"))
             : googleKey ? L.T("Main_Account_GooglePublicOnly") : L.T("Main_Account_GoogleSetUp");
         GoogleDot.Kind = google ? "ok" : googleKey ? "warn" : "idle";
-        ToolTipService.SetToolTip(GoogleButton, google ? L.T("Main_Account_GoogleSignedInTip")
+        Tip(GoogleButton, google ? L.T("Main_Account_GoogleSignedInTip")
             : googleKey ? L.T("Main_Account_GooglePublicOnlyTip")
             : L.T("Main_Account_GoogleSetUpTip"));
         AutomationProperties.SetName(GoogleButton, google
             ? L.F("Main_Account_GoogleSignedInName", GoogleText.Text) : L.F("Main_Account_GoogleName", GoogleText.Text));
+    }
+
+    /// <summary>
+    /// A tooltip, which screen readers also read as the control's help text. WPF gave them the tooltip by itself;
+    /// WinUI does not.
+    /// </summary>
+    static void Tip(FrameworkElement element, string text)
+    {
+        ToolTipService.SetToolTip(element, text);
+        AutomationProperties.SetHelpText(element, text);
     }
 
     async void Microsoft_Click(object sender, RoutedEventArgs e) => await Guard.RunAsync(async () =>
