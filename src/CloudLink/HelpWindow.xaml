@@ -37,8 +37,8 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Button x:Name="GotItButton" Grid.Column="3" Style="{StaticResource PrimaryButton}" Height="38" Click="GotIt_Click"
-                            Content="{l:Loc Key=Dlg_Help_GotIt}" />
+                    <l:GlowButton x:Name="GotItButton" Grid.Column="3" Style="{StaticResource PrimaryButton}" Height="38" Click="GotIt_Click"
+                                  Content="{l:Loc Key=Dlg_Help_GotIt}" />
                     <Button Grid.Column="2" Style="{StaticResource GhostButton}" Click="OpenLog_Click" Margin="0,0,10,0"
                             Content="{l:Loc Key=Dlg_Help_OpenLog}" ToolTipService.ToolTip="{l:Loc Key=Dlg_Help_OpenLogTip}" />
                     <Button Grid.Column="1" Style="{StaticResource GhostButton}" Click="OpenPrivacy_Click" Margin="0,0,10,0"

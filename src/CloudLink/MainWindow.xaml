@@ -139,13 +139,13 @@
                                 </Button>
                                 <Grid Grid.Row="1" Grid.Column="2" Margin="18,0,0,0" MinWidth="168">
                                     <!-- Enter presses it from anywhere but the link box (WPF's IsDefault); see Enter_Invoked. -->
-                                    <Button x:Name="StartButton" Style="{StaticResource PrimaryButton}" Click="Start_Click" TabIndex="5"
-                                            AutomationProperties.Name="{Binding Text, ElementName=StartText}">
+                                    <l:GlowButton x:Name="StartButton" Style="{StaticResource PrimaryButton}" Click="Start_Click" TabIndex="5"
+                                                  AutomationProperties.Name="{Binding Text, ElementName=StartText}">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE896;" Margin="0,3,10,0" />
                                             <TextBlock x:Name="StartText" Text="{l:Loc Key=Main_Download}" />
                                         </StackPanel>
-                                    </Button>
+                                    </l:GlowButton>
                                     <Button x:Name="CancelButton" Style="{StaticResource GhostButton}" Click="Cancel_Click" Height="44"
                                             Visibility="Collapsed" ToolTipService.ToolTip="{l:Loc Key=Main_Stop_ToolTip}"
                                             TabIndex="5" AutomationProperties.Name="{l:Loc Key=Main_Stop}">

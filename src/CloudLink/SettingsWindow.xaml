@@ -25,8 +25,8 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Button x:Name="SaveButton" Grid.Column="2" Style="{StaticResource PrimaryButton}" Height="38" Click="Save_Click"
-                            Content="{l:Loc Key=Dlg_Save}" />
+                    <l:GlowButton x:Name="SaveButton" Grid.Column="2" Style="{StaticResource PrimaryButton}" Height="38" Click="Save_Click"
+                                  Content="{l:Loc Key=Dlg_Save}" />
                     <Button Grid.Column="1" Style="{StaticResource GhostButton}" Click="Cancel_Click" MinWidth="90"
                             Margin="0,0,10,0" Content="{l:Loc Key=Dlg_Cancel}" />
                     <TextBlock x:Name="VersionText" VerticalAlignment="Center" Opacity="0.7" />
