@@ -38,6 +38,9 @@ public sealed partial class BrandProgressBar : ProgressBar
         base.OnApplyTemplate();
         _running = false;
         _fillShine = Prepare("FillShimmerHost", "FillShine");
+        // The highlight covers the filled part only: its host takes the indicator's width, which the ProgressBar sets.
+        if (GetTemplateChild("DeterminateProgressBarIndicator") is FrameworkElement indicator && GetTemplateChild("FillShimmerHost") is FrameworkElement fillHost)
+            indicator.SizeChanged += (_, e) => fillHost.Width = e.NewSize.Width;
         _busyShine = Prepare("BusyShimmerHost", "BusyShine");
         Update();
     }

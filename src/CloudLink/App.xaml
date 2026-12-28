@@ -336,8 +336,7 @@
                                 <Border x:Name="Busy" CornerRadius="5" Background="{StaticResource BrandGradientH}" Opacity="0.45" Visibility="Collapsed" />
                                 <Rectangle x:Name="DeterminateProgressBarIndicator" RadiusX="5" RadiusY="5" HorizontalAlignment="Left"
                                            Fill="{StaticResource BrandGradientH}" />
-                                <Grid x:Name="FillShimmerHost" HorizontalAlignment="Left"
-                                      Width="{Binding Width, ElementName=DeterminateProgressBarIndicator}">
+                                <Grid x:Name="FillShimmerHost" HorizontalAlignment="Left" Width="0">
                                     <Rectangle x:Name="FillShine" Fill="{StaticResource ShimmerBrush}" Visibility="Collapsed" />
                                 </Grid>
                                 <Grid x:Name="BusyShimmerHost">
