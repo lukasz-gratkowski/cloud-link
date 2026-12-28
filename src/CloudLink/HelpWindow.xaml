@@ -1,38 +1,54 @@
 <Window x:Class="CloudLink.HelpWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:l="clr-namespace:CloudLink"
-        Title="{l:Loc Dlg_Help_Title}" Width="620" Height="700" MinWidth="600" MinHeight="420"
-        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Icon="/Assets/CloudLink.ico">
-    <Grid TextElement.Foreground="{DynamicResource TextBrush}" Margin="24,20,24,20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+        xmlns:l="using:CloudLink">
+    <!-- Title, size (620 x 700, at least 600 x 420), owner and icon are set in code: a WinUI Window has none of them in XAML. -->
+    <Grid x:Name="Root" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" KeyboardAcceleratorPlacementMode="Hidden">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="Escape" Invoked="Close_Invoked" />
+            <KeyboardAccelerator Key="Enter" Invoked="Enter_Invoked" />
+        </Grid.KeyboardAccelerators>
+        <!-- Passes the text colour down to every text, as WPF's TextElement.Foreground on the panel did. -->
+        <UserControl Foreground="{ThemeResource TextBrush}" IsTabStop="False">
+            <Grid Margin="24,20,24,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-            <Image Source="{StaticResource LogoImage}" Width="40" Height="40" Margin="0,0,12,0" />
-            <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{l:Loc Dlg_Help_Heading}" FontSize="20" FontWeight="SemiBold" />
-                <TextBlock Opacity="0.6" Text="{l:Loc Dlg_Help_Subheading}" />
-            </StackPanel>
-        </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <l:Logo Width="40" Height="40" Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{l:Loc Key=Dlg_Help_Heading}" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Opacity="0.6" Text="{l:Loc Key=Dlg_Help_Subheading}" />
+                    </StackPanel>
+                </StackPanel>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
-            <StackPanel x:Name="Topics" Margin="0,0,6,0" />
-        </ScrollViewer>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" IsTabStop="False">
+                    <StackPanel x:Name="Topics" Margin="0,0,6,0" />
+                </ScrollViewer>
 
-        <DockPanel Grid.Row="2" Margin="0,16,0,0">
-            <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Height="38" IsCancel="True" IsDefault="True" Content="{l:Loc Dlg_Help_GotIt}" />
-            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Click="OpenLog_Click" Margin="0,0,10,0" Content="{l:Loc Dlg_Help_OpenLog}"
-                    ToolTip="{l:Loc Dlg_Help_OpenLogTip}" />
-            <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Click="OpenPrivacy_Click" Margin="0,0,10,0" Content="{l:Loc Dlg_Help_Privacy}"
-                    ToolTip="{l:Loc Dlg_Help_PrivacyTip}" />
-            <StackPanel VerticalAlignment="Center" Opacity="0.7">
-                <TextBlock x:Name="VersionText" TextTrimming="CharacterEllipsis" />
-                <TextBlock Text="© AMG Cloud Engineering" FontSize="11.5" TextTrimming="CharacterEllipsis" />
-            </StackPanel>
-        </DockPanel>
+                <!-- Declared in WPF's order, which is also the order Tab goes through them. -->
+                <Grid Grid.Row="2" Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="GotItButton" Grid.Column="3" Style="{StaticResource PrimaryButton}" Height="38" Click="GotIt_Click"
+                            Content="{l:Loc Key=Dlg_Help_GotIt}" />
+                    <Button Grid.Column="2" Style="{StaticResource GhostButton}" Click="OpenLog_Click" Margin="0,0,10,0"
+                            Content="{l:Loc Key=Dlg_Help_OpenLog}" ToolTipService.ToolTip="{l:Loc Key=Dlg_Help_OpenLogTip}" />
+                    <Button Grid.Column="1" Style="{StaticResource GhostButton}" Click="OpenPrivacy_Click" Margin="0,0,10,0"
+                            Content="{l:Loc Key=Dlg_Help_Privacy}" ToolTipService.ToolTip="{l:Loc Key=Dlg_Help_PrivacyTip}" />
+                    <StackPanel VerticalAlignment="Center" Opacity="0.7">
+                        <TextBlock x:Name="VersionText" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="© AMG Cloud Engineering" FontSize="11.5" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </UserControl>
     </Grid>
 </Window>

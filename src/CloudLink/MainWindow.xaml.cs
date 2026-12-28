@@ -15,6 +15,10 @@ public sealed partial class MainWindow : Window
         WindowPlacement.CenterOnScreen(this, 980, 800, 760, 600);
         Theme.Follow(this);
         VersionText.Text = L.F("Main_Version", AppInfo.Brief);
+        Root.Loaded += async (_, _) => await Guard.RunAsync(async () =>
+        {
+            if (Program.Args.Contains("--help")) await new HelpWindow().ShowAsync(this, modal: !App.Demo);
+        });
     }
 
     /// <summary>A second copy was started: come forward.</summary>

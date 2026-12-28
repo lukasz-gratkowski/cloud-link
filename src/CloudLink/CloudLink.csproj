@@ -61,11 +61,11 @@
     <ProjectReference Include="..\CloudLink.Core\CloudLink.Core.csproj" />
   </ItemGroup>
 
-  <!-- PORT IN PROGRESS: the WPF Help and Settings windows, until their WinUI versions replace them. -->
+  <!-- PORT IN PROGRESS: the WPF Settings window, until its WinUI version replaces it. -->
   <ItemGroup>
-    <Page Remove="HelpWindow.xaml;SettingsWindow.xaml" />
-    <None Include="HelpWindow.xaml;SettingsWindow.xaml" />
-    <Compile Remove="HelpWindow.xaml.cs;SettingsWindow.xaml.cs" />
+    <Page Remove="SettingsWindow.xaml" />
+    <None Include="SettingsWindow.xaml" />
+    <Compile Remove="SettingsWindow.xaml.cs" />
   </ItemGroup>
 
   <!--

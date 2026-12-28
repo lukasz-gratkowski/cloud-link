@@ -15,7 +15,7 @@ public static class Theme
 {
     static readonly UISettings Settings = new();
     static readonly AccessibilitySettings Accessibility = new();
-    static readonly List<WeakReference<Window>> Windows = [];
+    static readonly List<(WeakReference<Window> Window, Action? Changed)> Windows = [];
 
     public static bool IsDark => WindowsTheme.IsDark;
 
@@ -33,14 +33,18 @@ public static class Theme
     /// <summary>The theme the windows show now.</summary>
     public static ElementTheme Current => (Forced ?? IsDark) ? ElementTheme.Dark : ElementTheme.Light;
 
-    /// <summary>Gives the window the current theme, caption included, and keeps it in step from now on.</summary>
-    public static void Follow(Window window)
+    /// <summary>
+    /// Gives the window the current theme, caption included, and keeps it in step from now on.
+    /// <paramref name="changed"/> runs on the window's thread after any change of Windows' colours.
+    /// </summary>
+    public static void Follow(Window window, Action? changed = null)
     {
-        lock (Windows) Windows.Add(new WeakReference<Window>(window));
+        var entry = (new WeakReference<Window>(window), changed);
+        lock (Windows) Windows.Add(entry);
         Apply(window);
         window.Closed += (_, _) =>
         {
-            lock (Windows) Windows.RemoveAll(w => !w.TryGetTarget(out var open) || open == window);
+            lock (Windows) Windows.Remove(entry);
         };
     }
 
@@ -54,14 +58,21 @@ public static class Theme
     /// <summary>Starts listening for Windows' colour settings (app mode, contrast). Once, at start.</summary>
     public static void Watch()
     {
-        // Raised on a background thread; each window is updated on its own.
+        // Raised on a background thread; each window is updated on its own. A forced theme stays, but high
+        // contrast can still come and go, which code-set colours hear of through their callback.
         Settings.ColorValuesChanged += (_, _) =>
         {
-            if (Forced is not null) return;
-            Window[] open;
-            lock (Windows) open = [.. Windows.Select(w => w.TryGetTarget(out var x) ? x : null).OfType<Window>()];
-            foreach (var window in open)
-                Guard.Enqueue(window.DispatcherQueue, () => Apply(window));
+            (WeakReference<Window> Window, Action? Changed)[] open;
+            lock (Windows) open = [.. Windows];
+            foreach (var (reference, changed) in open)
+            {
+                if (!reference.TryGetTarget(out var window)) continue;
+                Guard.Enqueue(window.DispatcherQueue, () =>
+                {
+                    Apply(window);
+                    changed?.Invoke();
+                });
+            }
         };
     }
 
