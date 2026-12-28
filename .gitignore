@@ -5,3 +5,7 @@ publish/
 *.user
 TestResults/
 publish-store/
+# Packages made by the Windows App SDK's own MSIX tooling (Visual Studio, GenerateAppxPackageOnBuild);
+# CloudLink's Store package is made by build-msix.ps1 into publish-store/.
+AppPackages/
+BundleArtifacts/

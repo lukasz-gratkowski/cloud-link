@@ -36,6 +36,8 @@
   <Dependencies>
     <!-- 19041 (Windows 10 2004): from 1903 on, what the app writes under AppData is kept the way AppPackage.cs expects. -->
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+    <!-- No PackageDependency: the package carries .NET and the Windows App SDK itself (self-contained). -->
+
   </Dependencies>
 
   <Applications>
@@ -60,7 +62,7 @@
         </uap:DefaultTile>
       </uap:VisualElements>
       <Extensions>
-        <!-- "cloudlink" from Win+R or a terminal, so that a switch (software rendering, a theme) can be passed. -->
+        <!-- "cloudlink" from Win+R or a terminal, so that a switch (a theme, the language) can be passed. -->
         <uap3:Extension Category="windows.appExecutionAlias" Executable="CloudLink.exe" EntryPoint="Windows.FullTrustApplication">
           <uap3:AppExecutionAlias>
             <desktop:ExecutionAlias Alias="cloudlink.exe" />
@@ -72,7 +74,8 @@
 
   <Capabilities>
     <Capability Name="internetClient" />
-    <!-- Every packaged desktop (WPF) program declares this; it is explained to the Store on the Submission options page. -->
+    <!-- Every packaged desktop program declares this, WinUI 3 ones included (they run as a full-trust process);
+         it is explained to the Store on the Submission options page. -->
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
 </Package>

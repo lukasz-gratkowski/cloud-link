@@ -4,7 +4,8 @@
 
     tests -> publish (self-contained folder) -> icons -> AppxManifest.xml -> resources.pri -> .msix
 
-    The package is left unsigned: the Store signs it. Nothing here installs or registers anything.
+    The package carries .NET and the Windows App SDK itself (self-contained), so it depends on no framework
+    package. The package is left unsigned: the Store signs it. Nothing here installs or registers anything.
     See docs\STORE.md.
 
 .PARAMETER IdentityName
@@ -32,7 +33,9 @@
     not hold what was built.
 
 .PARAMETER SdkBin
-    Folder holding makeappx.exe and makepri.exe (Windows SDK). Found automatically when omitted.
+    Folder holding makeappx.exe and makepri.exe (Windows SDK). Found automatically when omitted: in the
+    Windows SDK, or else in the Microsoft.Windows.SDK.BuildTools NuGet package that the build itself brings
+    (in the NUGET_PACKAGES folder when that environment variable is set).
 #>
 [CmdletBinding(PositionalBinding = $false)]   # a mistyped switch or a stray word stops the build instead of being ignored
 param(
@@ -99,7 +102,8 @@ function Find-SdkBin {
     $kits ='D:\DevDrive\Windows Kits\10\bin', "${env:ProgramFiles(x86)}\Windows Kits\10\bin" | Where-Object { Test-Path $_ }
     $fromKits = $kits | ForEach-Object { Get-ChildItem $_ -Directory -Filter '10.*' } |
         Sort-Object { [version]$_.Name } -Descending | ForEach-Object { Join-Path $_.FullName 'x64' }
-    $fromNuGet = Get-ChildItem "$env:USERPROFILE\.nuget\packages\microsoft.windows.sdk.buildtools" -Directory -ErrorAction SilentlyContinue |
+    $nuget = if ($env:NUGET_PACKAGES) { $env:NUGET_PACKAGES } else { Join-Path $env:USERPROFILE '.nuget\packages' }
+    $fromNuGet = Get-ChildItem (Join-Path $nuget 'microsoft.windows.sdk.buildtools') -Directory -ErrorAction SilentlyContinue |
         Sort-Object { [version]$_.Name } -Descending |
         ForEach-Object { Get-ChildItem (Join-Path $_.FullName 'bin') -Directory | ForEach-Object { Join-Path $_.FullName 'x64' } }
     foreach ($candidate in @($SdkBin) + @($fromKits) + @($fromNuGet)) {
@@ -124,12 +128,23 @@ if ($registered) {
 if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $layout | Out-Null
 
-# --- 1. Publish: an ordinary self-contained folder. The single-file exe of build.ps1 would unpack its native
-#        DLLs to %TEMP% at start, outside the package.
+# --- 1. Publish: an ordinary self-contained folder, .NET and the Windows App SDK included. The single-file exe
+#        of build.ps1 would unpack the whole program to %TEMP% at start, outside the package.
 dotnet publish src\CloudLink\CloudLink.csproj -c Release -r "win-$Arch" --self-contained -p:DebugType=none -o $layout -nologo -v q
 if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
 $unwanted = Get-ChildItem $layout -Recurse -File -Include *.pfx, *.snk, *.cer, *.pdb
 if ($unwanted) { throw "Files that must not be in the package: $($unwanted.Name -join ', ')" }
+# The package depends on no framework package, so the Windows App SDK must be in it, and so must both languages:
+# CloudLink's own Polish texts (.NET) and WinUI's (the text box menu and the like).
+foreach ($needed in 'CloudLink.exe', 'CloudLink.Core.dll', 'Microsoft.WindowsAppRuntime.dll', 'Microsoft.ui.xaml.dll',
+                    'pl\CloudLink.Core.resources.dll', 'pl-PL\Microsoft.ui.xaml.dll.mui') {
+    if (-not (Test-Path -LiteralPath (Join-Path $layout $needed))) { throw "The publish has no $needed." }
+}
+# WinUI keeps the compiled windows (.xbf) and its own texts in the program's PRI, under the program's name. A
+# packaged process reads them from resources.pri, under the package's name, so they are merged in there below.
+$appPri = Join-Path $stage 'CloudLink.pri'
+if (-not (Test-Path -LiteralPath (Join-Path $layout 'CloudLink.pri'))) { throw 'The publish has no CloudLink.pri (the windows and WinUI''s texts).' }
+Move-Item -LiteralPath (Join-Path $layout 'CloudLink.pri') $appPri
 
 # --- 2. Icons and tiles, and the logo for the Store listing.
 & (Join-Path $PSScriptRoot 'tools\make-store-assets.ps1') -OutDir (Join-Path $layout 'Assets') -ListingDir (Join-Path $out 'listing') | Out-Null
@@ -147,14 +162,18 @@ $manifest = (Get-Content store\AppxManifest.xml -Raw -Encoding UTF8).
 if ($manifest -match '__[A-Z_]+__') { throw "Unfilled placeholder in the manifest: $($Matches[0])" }
 $manifestPath = Join-Path $layout 'AppxManifest.xml'
 [IO.File]::WriteAllText($manifestPath, $manifest, (New-Object Text.UTF8Encoding $false))
+if ($manifest -match '<PackageDependency') { throw 'The manifest names a framework package, but this package carries the Windows App SDK itself.' }
 
-# --- 4. resources.pri: the index that maps "Assets\StoreLogo.png" in the manifest to the right picture for
-#        each size and theme. One file, built from the pictures only.
+# --- 4. resources.pri, the package's one resource index, built from two lists: the pictures, so that
+#        "Assets\StoreLogo.png" in the manifest finds the right picture for each size and theme, and the
+#        program's own PRI (its windows and WinUI's texts in every language), merged in as it is.
 $config = Join-Path $stage 'priconfig.xml'; $pri = Join-Path $stage 'resources.pri'
 & $makepri createconfig /cf $config /dq en-US /pv 10.0.0 /o | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'makepri createconfig failed.' }
 $listed = Join-Path $layout 'assets.resfiles'
 Get-ChildItem (Join-Path $layout 'Assets') -Filter *.png | ForEach-Object { "Assets\$($_.Name)" } | Set-Content $listed -Encoding ascii
+$priListed = Join-Path $stage 'pri.resfiles'
+Set-Content $priListed $appPri -Encoding utf8
 $xml = [xml](Get-Content $config -Raw)
 # Without this makepri splits the scales into resources.scale-NNN.pri files, which only a bundle can carry.
 if ($xml.resources['packaging']) { [void]$xml.resources.RemoveChild($xml.resources['packaging']) }
@@ -164,24 +183,44 @@ foreach ($indexer in @($index.SelectNodes('indexer-config'))) { [void]$index.Rem
 $files = $xml.CreateElement('indexer-config')
 $files.SetAttribute('type', 'resfiles'); $files.SetAttribute('qualifierDelimiter', '.')
 [void]$index.AppendChild($files)
+$merged = $index.CloneNode($true)
+$merged.SetAttribute('startIndexAt', $priListed)
+$priIndexer = $xml.CreateElement('indexer-config'); $priIndexer.SetAttribute('type', 'PRI')
+[void]$merged.InsertBefore($priIndexer, $merged.SelectSingleNode('indexer-config'))
+[void]$xml.resources.InsertAfter($merged, $index)
 $xml.Save($config)
 & $makepri new /pr $layout /cf $config /mn $manifestPath /of $pri /o | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'makepri new failed.' }
 Remove-Item -LiteralPath $listed
 if (@(Get-ChildItem $stage -Filter 'resources*.pri').Count -ne 1) { throw 'makepri wrote more than one .pri file.' }
 
-# makeappx does not notice a manifest picture that the index cannot find, so that is checked here.
+# makeappx does not notice a resource that the index lacks, so the index is read back and checked here.
 $dump = Join-Path $stage 'resources.pri.xml'
-& $makepri dump /if $pri /of $dump /o | Out-Null
+& $makepri dump /if $pri /of $dump /dt detailed /o | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'makepri dump failed.' }
-$dumped = Get-Content $dump -Raw
+$dumped = New-Object Xml.XmlDocument
+$dumped.Load($dump)
+$named = @{}
+foreach ($resource in $dumped.SelectNodes('//NamedResource')) { $named[$resource.GetAttribute('uri')] = $resource }
+function Assert-Resource([string]$path, [string]$what) {
+    $uri = "ms-resource://$IdentityName/$path"
+    if (-not $named.ContainsKey($uri)) { throw "resources.pri has no entry for $what (expected $uri)." }
+    $named[$uri]
+}
+# Every picture the manifest names.
 $pictures = [regex]::Matches($manifest, '"(Assets\\[^"]+\.png)"|>(Assets\\[^<]+\.png)<') |
     ForEach-Object { if ($_.Groups[1].Success) { $_.Groups[1].Value } else { $_.Groups[2].Value } } | Sort-Object -Unique
-foreach ($picture in $pictures) {
-    $uri = "ms-resource://$IdentityName/Files/" + $picture.Replace('\', '/')
-    if (-not $dumped.Contains($uri)) { throw "resources.pri has no entry for $picture (expected $uri)." }
-}
+foreach ($picture in $pictures) { Assert-Resource ('Files/' + $picture.Replace('\', '/')) $picture | Out-Null }
+# Every window and resource file of the program (one .xbf for each .xaml), and WinUI's own styles.
+$pages = @(Get-ChildItem src\CloudLink -Filter *.xaml | ForEach-Object { [IO.Path]::ChangeExtension($_.Name, '.xbf') }) +
+    'Microsoft.UI.Xaml/Themes/themeresources.xbf', 'Microsoft.UI.Xaml/Themes/generic.xbf'
+foreach ($page in $pages) { Assert-Resource "Files/$page" $page | Out-Null }
+# WinUI's own texts in Polish: the text box menu's "Select All".
+$selectAll = Assert-Resource 'Microsoft.UI.Xaml/Resources/TextCommandLabelSelectAll' "WinUI's text box menu"
+$polish = $selectAll.SelectNodes("Candidate[QualifierSet/Qualifier[@name='Language' and @value='PL-PL']]/Value")
+if ($polish.Count -ne 1 -or $polish[0].InnerText -cne 'Zaznacz wszystko') { throw 'resources.pri has no Polish text for WinUI''s text box menu.' }
 Copy-Item $pri (Join-Path $layout 'resources.pri') -Force
+Remove-Item -LiteralPath $priListed, $appPri
 
 # --- 5. Package.
 $name = "CloudLink_${packageVersion}_$Arch" + $(if ($DryRun) { '_DRYRUN' }) + $(if ($UnsignedTest) { '_UNSIGNED-TEST' }) +
@@ -200,5 +239,6 @@ if ($LASTEXITCODE -ne 0) { $log | Select-Object -Last 12 | Write-Host; throw 'ma
     MB        = [math]::Round((Get-Item $msix).Length / 1MB, 1)
     SHA256    = (Get-FileHash $msix -Algorithm SHA256).Hash.ToLowerInvariant()
     Pictures  = "$($pictures.Count) manifest pictures resolved in resources.pri"
+    Windows   = "$($pages.Count) compiled XAML files and WinUI's Polish texts in resources.pri"
     Listing   = Join-Path $out 'listing'
 } | Format-List

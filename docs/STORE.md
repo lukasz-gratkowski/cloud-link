@@ -65,13 +65,17 @@ Commit first, then:
 .\build-msix.ps1
 ```
 
-It runs the tests, publishes CloudLink as an ordinary self-contained folder, draws the 72 icon and tile
-pictures, fills in [`store/AppxManifest.xml`](../store/AppxManifest.xml), builds the picture index
-(`resources.pri`) and packs `publish-store\CloudLink_<version>.0_x64.msix`. The package is not signed; the
-Store signs it. The build stops if a picture named in the manifest cannot be found through the index, which
-`makeappx` itself would not notice.
+It runs the tests, publishes CloudLink as an ordinary self-contained folder (with .NET and the Windows App SDK
+in it, so the package depends on no framework package), draws the 72 icon and tile pictures, fills in
+[`store/AppxManifest.xml`](../store/AppxManifest.xml), builds the package's resource index (`resources.pri`)
+and packs `publish-store\CloudLink_<version>.0_x64.msix`. The index holds the pictures and, merged in from the
+`CloudLink.pri` that the publish writes, the compiled windows and WinUI's own texts in every language. The
+package is not signed; the Store signs it. The build stops if the index lacks a picture named in the manifest,
+one of the windows or WinUI's Polish texts, none of which `makeappx` itself would notice.
 
 - It needs `makeappx.exe` and `makepri.exe` from the Windows SDK (found automatically, or `-SdkBin <folder>`).
+  Without the Windows SDK it uses the copies in the `Microsoft.Windows.SDK.BuildTools` NuGet package that the
+  build brings (in the `NUGET_PACKAGES` folder when that environment variable is set).
 - The package's version line shows the commit it was built from, so the build stops while there are
   uncommitted changes. `-Uncommitted` builds anyway, for a test on this PC; that package must not be uploaded.
 - `-DryRun` builds with a made-up identity into a folder of its own. That package cannot be uploaded either.
