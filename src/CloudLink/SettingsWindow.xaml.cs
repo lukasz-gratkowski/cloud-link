@@ -1,25 +1,32 @@
 using System.Diagnostics;
-using System.IO;
-using System.Windows;
 using CloudLink.Core;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Input;
 
 namespace CloudLink;
 
-public partial class SettingsWindow : Window
+public sealed partial class SettingsWindow : Window
 {
     readonly Settings _settings;
+    // Language codes in the order LanguageBox lists them: as Windows, English, Polish.
+    readonly string[] _languages = ["", "en", "pl"];
+    bool _measured;
 
     public SettingsWindow(Settings settings, string? reason)
     {
         InitializeComponent();
         _settings = settings;
+        Title = L.T("Dlg_Settings_Title");
+        WindowPlacement.SetIcon(this);
         if (reason is not null)
         {
             ReasonText.Text = reason;
             ReasonCard.Visibility = Visibility.Visible;
         }
         VersionText.Text = "CloudLink " + AppInfo.Display;
-        MaxHeight = SystemParameters.WorkArea.Height - 24;
         GoogleApiKeyBox.Password = settings.GoogleApiKey;
         GoogleClientIdBox.Text = settings.GoogleClientId;
         GoogleClientSecretBox.Password = settings.GoogleClientSecret;
@@ -34,17 +41,30 @@ public partial class SettingsWindow : Window
             MicrosoftSetupButtons.Visibility = Visibility.Visible;
             MicrosoftCaption.Text = L.T("Dlg_Settings_MicrosoftIdCaption");
         }
-        ParallelBox.ItemsSource = Enumerable.Range(1, 8).ToList();
-        ParallelBox.SelectedItem = Math.Clamp(settings.ParallelDownloads, 1, 8);
+        ParallelBox.ItemsSource = Enumerable.Range(1, 8).Select(n => n.ToString(L.Culture)).ToList();
+        ParallelBox.SelectedIndex = Math.Clamp(settings.ParallelDownloads, 1, 8) - 1;
         // Language names in their own language, as Windows lists them.
-        var languages = new List<LanguageChoice> { new("", L.T("Dlg_Settings_LanguageWindows")), new("en", "English"), new("pl", "Polski") };
-        LanguageBox.ItemsSource = languages;
-        LanguageBox.SelectedItem = languages.FirstOrDefault(x => x.Code == settings.Language) ?? languages[0];
+        LanguageBox.ItemsSource = new List<string> { L.T("Dlg_Settings_LanguageWindows"), "English", "Polski" };
+        LanguageBox.SelectedIndex = Math.Max(0, Array.IndexOf(_languages, settings.Language));
+        Theme.Follow(this);
     }
 
-    sealed record LanguageChoice(string Code, string Name)
+    /// <summary>
+    /// Opens Settings over <paramref name="owner"/>: modal, as WPF's ShowDialog, or beside it (demo pictures).
+    /// Completes when it closes, saved or not.
+    /// </summary>
+    public Task ShowAsync(Window owner, bool modal)
     {
-        public override string ToString() => Name;
+        _measured = FitHeight(owner);
+        // Measuring before the window is on screen should work; if it did not, it is done once it is.
+        if (!_measured) Root.Loaded += (_, _) => Guard.Run(() => _measured = FitHeight(owner));
+        return WindowPlacement.ShowOwnedAsync(this, owner, modal, resizable: false);
+    }
+
+    bool FitHeight(Window owner)
+    {
+        WindowPlacement.FitHeight(this, owner, 660);
+        return ((FrameworkElement)Content).DesiredSize.Height > 0;
     }
 
     void Save_Click(object sender, RoutedEventArgs e)
@@ -54,24 +74,49 @@ public partial class SettingsWindow : Window
         {
             MicrosoftError.Text = L.T("Dlg_Settings_NotAnApplicationId");
             MicrosoftError.Visibility = Visibility.Visible;
-            MicrosoftClientIdBox.Focus();
+            MicrosoftClientIdBox.Focus(FocusState.Programmatic);
             return;
         }
         _settings.GoogleApiKey = GoogleApiKeyBox.Password.Trim();
         _settings.GoogleClientId = GoogleClientIdBox.Text.Trim();
         _settings.GoogleClientSecret = GoogleClientSecretBox.Password.Trim();
         _settings.MicrosoftClientId = Settings.CanonicalId(microsoftId);
-        _settings.ParallelDownloads = ParallelBox.SelectedItem is int n ? n : 4;
-        string language = (LanguageBox.SelectedItem as LanguageChoice)?.Code ?? "";
+        _settings.ParallelDownloads = ParallelBox.SelectedIndex >= 0 ? ParallelBox.SelectedIndex + 1 : 4;
+        string language = LanguageBox.SelectedIndex >= 0 ? _languages[LanguageBox.SelectedIndex] : "";
         // Only a choice that changes the language CloudLink speaks needs a new start; "Same as Windows" and
         // the Windows language itself are the same thing.
         bool languageChanged = L.Pick(language).Name != L.Culture.Name;
         _settings.Language = language;
         _settings.Save();
         // The texts are read once, when CloudLink starts.
-        if (languageChanged)
-            MessageBox.Show(this, L.T("Dlg_Settings_LanguageRestart"), "CloudLink", MessageBoxButton.OK, MessageBoxImage.Information);
-        DialogResult = true;
+        if (languageChanged) Native.Inform(WindowPlacement.Handle(this), L.T("Dlg_Settings_LanguageRestart"));
+        Close();
+    }
+
+    void Cancel_Click(object sender, RoutedEventArgs e) => Close();
+
+    /// <summary>Whether a key belongs to the focused control: a button presses itself, an open list takes Enter and Esc.</summary>
+    bool FocusTakesKey(bool escape) => FocusManager.GetFocusedElement(Root.XamlRoot) switch
+    {
+        ComboBoxItem => true,
+        ComboBox box => !escape || box.IsDropDownOpen,
+        ButtonBase or Hyperlink => !escape,
+        _ => false,
+    };
+
+    // Esc is WPF's IsCancel (Cancel), Enter its IsDefault (Save).
+    void Escape_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        if (FocusTakesKey(escape: true)) return;
+        args.Handled = true;
+        Close();
+    }
+
+    void Enter_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        if (FocusTakesKey(escape: false)) return;
+        args.Handled = true;
+        Save_Click(SaveButton, new RoutedEventArgs());
     }
 
     void OpenGuide_Click(object sender, RoutedEventArgs e) =>

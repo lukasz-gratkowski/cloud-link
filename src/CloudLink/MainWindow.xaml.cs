@@ -18,6 +18,7 @@ public sealed partial class MainWindow : Window
         Root.Loaded += async (_, _) => await Guard.RunAsync(async () =>
         {
             if (Program.Args.Contains("--help")) await new HelpWindow().ShowAsync(this, modal: !App.Demo);
+            if (Program.Args.Contains("--settings")) await new SettingsWindow(new Settings(), Program.Args.Contains("--google-private") ? L.T("Main_Settings_GoogleSignInReason") : null).ShowAsync(this, modal: !App.Demo);
         });
     }
 

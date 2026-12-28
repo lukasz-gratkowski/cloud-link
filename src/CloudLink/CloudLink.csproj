@@ -61,13 +61,6 @@
     <ProjectReference Include="..\CloudLink.Core\CloudLink.Core.csproj" />
   </ItemGroup>
 
-  <!-- PORT IN PROGRESS: the WPF Settings window, until its WinUI version replaces it. -->
-  <ItemGroup>
-    <Page Remove="SettingsWindow.xaml" />
-    <None Include="SettingsWindow.xaml" />
-    <Compile Remove="SettingsWindow.xaml.cs" />
-  </ItemGroup>
-
   <!--
     WinUI ships its own texts (Microsoft.ui.xaml.dll.mui, Microsoft.UI.Xaml.Phone.dll.mui) in 86 language
     folders. CloudLink speaks English and Polish, so only those are kept (about 3 MB less).
