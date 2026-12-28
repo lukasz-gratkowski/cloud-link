@@ -42,13 +42,12 @@ static partial class WindowPlacement
     }
 
     /// <summary>WPF's CenterOwner: the given size (outer, in DIPs) centred on the owner, inside the owner's screen.</summary>
-    public static void CenterOnOwner(Window window, Window owner, double width, double height, double minWidth = 0, double minHeight = 0)
+    public static void CenterOnOwner(Window window, Window owner, double width, double height)
     {
         double scale = Native.Scale(Handle(owner));
         var size = new SizeInt32(Px(width, scale), Px(height, scale));
         window.AppWindow.Resize(size);
         Center(window, owner);
-        if (minWidth > 0) KeepMinimum(window, minWidth, minHeight, scale);
     }
 
     /// <summary>Puts the window's middle on the owner's middle, kept inside the owner's work area.</summary>
@@ -104,8 +103,10 @@ static partial class WindowPlacement
     /// has no taskbar button, and closes with it) and, when <paramref name="modal"/>, keeps the owner disabled
     /// until it closes, as WPF's ShowDialog did. The task completes when the dialog has closed.
     /// The order matters: the owner first, then the presenter, then IsModal, then Show (critique 1.10).
+    /// <paramref name="minWidth"/> and <paramref name="minHeight"/> (outer, in DIPs) belong to the new presenter,
+    /// so they are set here: a minimum given to the window's first presenter goes with it.
     /// </summary>
-    public static Task ShowOwnedAsync(Window dialog, Window owner, bool modal, bool resizable)
+    public static Task ShowOwnedAsync(Window dialog, Window owner, bool modal, bool resizable, double minWidth = 0, double minHeight = 0)
     {
         IntPtr ownerHandle = Handle(owner);
         Native.SetOwner(Handle(dialog), ownerHandle);
@@ -114,6 +115,7 @@ static partial class WindowPlacement
         presenter.IsResizable = presenter.IsMaximizable = presenter.IsMinimizable = resizable;
         dialog.AppWindow.SetPresenter(presenter);
         if (modal) ((OverlappedPresenter)dialog.AppWindow.Presenter).IsModal = true;
+        if (minWidth > 0) KeepMinimum(dialog, minWidth, minHeight, Native.Scale(ownerHandle));
         dialog.AppWindow.IsShownInSwitchers = false;
 
         var closed = new TaskCompletionSource();

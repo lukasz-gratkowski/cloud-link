@@ -87,8 +87,8 @@ public sealed partial class HelpWindow : Window
     /// <summary>Opens Help over <paramref name="owner"/>: modal, as WPF's ShowDialog, or beside it (demo pictures).</summary>
     public Task ShowAsync(Window owner, bool modal)
     {
-        WindowPlacement.CenterOnOwner(this, owner, 620, 700, 600, 420);
-        return WindowPlacement.ShowOwnedAsync(this, owner, modal, resizable: true);
+        WindowPlacement.CenterOnOwner(this, owner, 620, 700);
+        return WindowPlacement.ShowOwnedAsync(this, owner, modal, resizable: true, minWidth: 600, minHeight: 420);
     }
 
     void GotIt_Click(object sender, RoutedEventArgs e) => Close();
