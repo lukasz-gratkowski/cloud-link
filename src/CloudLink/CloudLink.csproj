@@ -89,4 +89,21 @@
            Text="The publish should carry WinUI's own texts for en-us, en-GB and pl-PL only, but has: '$(_CloudLinkMuiFolders)'. Check the KeepEnglishAndPolishWinUIMui target against this Windows App SDK version." />
   </Target>
 
+  <!--
+    The compiled windows (.xbf) and WinUI's texts are in the program's PRI file. Unpackaged, WinUI looks for
+    <exe name>.pri, then resources.pri, so a single file renamed by a browser ("CloudLink (1).exe") only finds
+    its windows when the PRI inside it is called resources.pri. The MSIX build tools above name it so; this
+    stops the single-file publish if a later version does not.
+  -->
+  <Target Name="CheckSingleFilePriName" AfterTargets="PrepareForBundle" Condition="'$(PublishSingleFile)' == 'true'">
+    <ItemGroup>
+      <_CloudLinkPri Include="@(FilesToBundle)" Condition="'%(FilesToBundle.Extension)' == '.pri'" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_CloudLinkPriNames>;@(_CloudLinkPri->'%(RelativePath)'->ToLowerInvariant());</_CloudLinkPriNames>
+    </PropertyGroup>
+    <Error Condition="!$(_CloudLinkPriNames.Contains(';resources.pri;')) or $(_CloudLinkPriNames.Contains(';$(TargetName.ToLowerInvariant()).pri;'))"
+           Text="The single file should carry the program's PRI as resources.pri (a renamed exe finds no other), but has: '$(_CloudLinkPriNames)'. Check Microsoft.Windows.SDK.BuildTools.MSIX." />
+  </Target>
+
 </Project>

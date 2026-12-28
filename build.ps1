@@ -1,6 +1,11 @@
 <#
 .SYNOPSIS
-    Tests, publishes and signs CloudLink. Output goes to .\publish.
+    Tests, publishes and signs CloudLink. Output goes to .\publish: one file, CloudLink.exe, with .NET and the
+    Windows App SDK inside it. On its first start the exe unpacks itself to %TEMP%\.net\CloudLink (about 150 MB,
+    once for each build), and removes the folders that other builds left there.
+
+    The first build downloads the Windows App SDK's NuGet packages (about 500 MB). They go where NuGet puts them:
+    the folder in the NUGET_PACKAGES environment variable when it is set, otherwise %USERPROFILE%\.nuget\packages.
 
 .PARAMETER CertThumbprint
     Thumbprint of the code-signing certificate to use (CurrentUser\My or LocalMachine\My).
@@ -94,11 +99,19 @@ dotnet test -c Release -nologo -v q @idArgs
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 
 if (Test-Path publish) { Remove-Item publish -Recurse -Force }
+# One self-contained file. The Windows App SDK needs every file unpacked beside the program at start
+# (IncludeAllContentForSelfExtract), not only the native DLLs. WindowsAppSDKSelfContained and the other WinUI
+# settings live in the project file: given here they would also reach CloudLink.Core, which refuses them.
 dotnet publish src\CloudLink\CloudLink.csproj -c Release -r win-x64 --self-contained `
-    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
-    -p:DebugType=none -o publish -nologo -v q @idArgs
+    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true `
+    -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish -nologo -v q @idArgs
 if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
 $exe = Join-Path $PSScriptRoot 'publish\CloudLink.exe'
+# The release is that one file: anything beside it would be missing from a download of the exe alone.
+$made = @(Get-ChildItem publish -Recurse -File)
+if ($made.Count -ne 1 -or $made[0].FullName -ne $exe) {
+    throw "The publish should be CloudLink.exe alone, but holds: $(($made | ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1) }) -join ', ')"
+}
 
 if ($cert) {
     try {
