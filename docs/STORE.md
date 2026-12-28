@@ -247,7 +247,9 @@ tools\screenshots.ps1 -Out publish-store\listing\screenshots -Only downloading-d
 ```
 
 The window is 980 × 800 units, so the pictures reach the minimum only on a display set to 150 % scaling or
-more (1470 × 1200). The tool needs a connected desktop session.
+more (the picture of the window's visible frame is then 1452 × 1163). The tool needs a connected desktop
+session, and the PowerShell window it runs in should be in front: Windows lets the windows it opens come to the
+front only then, and a window left behind has a grey caption in its picture (the tool warns).
 
 | Picture | Caption |
 |---|---|

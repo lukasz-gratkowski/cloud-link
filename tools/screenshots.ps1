@@ -1,13 +1,15 @@
 # Renders the app's main states to docs\images (English) or docs\pl\images (-Language pl), without touching any
 # real account or download. A shot may name controls to point at, by their x:Name in the XAML; they are outlined
 # and numbered in the order given.
+# Build first:  dotnet build src\CloudLink -c Release
 # -Only takes one or more names or wildcards, for example -Only downloading-*, done-dark. Type such a list in a
 # PowerShell window; "pwsh -File" passes it on as loose words, not as a list.
-param([string]$Exe = (Join-Path $PSScriptRoot '..\src\CloudLink\bin\Release\net10.0-windows\CloudLink.exe'),
+param([string]$Exe = (Join-Path $PSScriptRoot '..\src\CloudLink\bin\Release\net10.0-windows10.0.19041.0\win-x64\CloudLink.exe'),
       [ValidateSet('en', 'pl')][string]$Language = 'en',
       [string]$Out = (Join-Path $PSScriptRoot $(if ($Language -eq 'pl') { '..\docs\pl\images' } else { '..\docs\images' })),
       [string[]]$Only)
 $ErrorActionPreference = 'Stop'
+if (-not (Test-Path -LiteralPath $Exe)) { throw "No CloudLink at $Exe. Build it first: dotnet build src\CloudLink -c Release" }
 Add-Type -AssemblyName System.Drawing, UIAutomationClient, UIAutomationTypes
 Add-Type @"
 using System; using System.Runtime.InteropServices; using System.Text;
@@ -17,10 +19,37 @@ public static class Shot {
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
     [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr h, StringBuilder s, int n);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+    [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int attribute, out RECT r, int size);
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint flags);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr h);
+    [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint from, uint to, bool attach);
+    [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
     public struct RECT { public int L, T, R, B; }
+
+    // The window's visible frame. GetWindowRect also takes in the invisible resize border, which PrintWindow
+    // paints black (DWMWA_EXTENDED_FRAME_BOUNDS = 9).
+    public static RECT Frame(IntPtr h) {
+        RECT r;
+        if (DwmGetWindowAttribute(h, 9, out r, Marshal.SizeOf(typeof(RECT))) != 0) GetWindowRect(h, out r);
+        return r;
+    }
+
+    // A window started by a program in the background opens behind, with a grey caption. A program may only
+    // bring a window to the front while it shares the input of the window in front.
+    public static bool ToFront(IntPtr h) {
+        if (SetForegroundWindow(h) && GetForegroundWindow() == h) return true;
+        uint pid;
+        uint front = GetWindowThreadProcessId(GetForegroundWindow(), out pid), me = GetCurrentThreadId();
+        bool attached = front != 0 && front != me && AttachThreadInput(me, front, true);
+        try { BringWindowToTop(h); SetForegroundWindow(h); }
+        finally { if (attached) AttachThreadInput(me, front, false); }
+        return GetForegroundWindow() == h;
+    }
 }
 "@
 [Shot]::SetProcessDPIAware() | Out-Null
@@ -49,10 +78,24 @@ function Add-Mark([Drawing.Graphics]$g, [int]$number, [single]$x, [single]$y, [s
         (New-Object Drawing.RectangleF ($x + $w - $radius), ($y - $radius), (2 * $radius), (2 * $radius)), $format)
 }
 
-function Save-Window([IntPtr]$handle, [string]$path, [string[]]$highlight) {
+# The window as PrintWindow draws it (PW_RENDERFULLCONTENT, which WinUI needs), cut to its visible frame.
+function Get-Picture([IntPtr]$handle) {
     $r = New-Object Shot+RECT
     [Shot]::GetWindowRect($handle, [ref]$r) | Out-Null
+    $f = [Shot]::Frame($handle)
+    $whole = New-Object Drawing.Bitmap ($r.R - $r.L), ($r.B - $r.T)
+    $g = [Drawing.Graphics]::FromImage($whole)
+    $dc = $g.GetHdc()
+    [Shot]::PrintWindow($handle, $dc, 2) | Out-Null
+    $g.ReleaseHdc($dc); $g.Dispose()
+    $frame = [Drawing.Rectangle]::Intersect((New-Object Drawing.Rectangle ($f.L - $r.L), ($f.T - $r.T), ($f.R - $f.L), ($f.B - $f.T)),
+                                            (New-Object Drawing.Rectangle 0, 0, $whole.Width, $whole.Height))
+    $picture = $whole.Clone($frame, $whole.PixelFormat)
+    $whole.Dispose()
+    [pscustomobject]@{ Bitmap = $picture; Left = $r.L + $frame.X; Top = $r.T + $frame.Y }
+}
 
+function Save-Window([IntPtr]$handle, [string]$path, [string[]]$highlight) {
     # Where the named controls are, read through UI Automation before the picture is taken.
     $boxes = @()
     if ($highlight) {
@@ -67,48 +110,45 @@ function Save-Window([IntPtr]$handle, [string]$path, [string[]]$highlight) {
         }
     }
 
-    $bmp = New-Object Drawing.Bitmap ($r.R - $r.L), ($r.B - $r.T)
-    $g = [Drawing.Graphics]::FromImage($bmp)
-    $dc = $g.GetHdc()
-    [Shot]::PrintWindow($handle, $dc, 2) | Out-Null
-    $g.ReleaseHdc($dc)
-
+    $shot = Get-Picture $handle
+    $g = [Drawing.Graphics]::FromImage($shot.Bitmap)
     $g.SmoothingMode = 'AntiAlias'
     $g.TextRenderingHint = 'AntiAliasGridFit'
     $pad = 7
     for ($i = 0; $i -lt $boxes.Count; $i++) {
         $b = $boxes[$i]
-        Add-Mark $g ($i + 1) ($b.X - $r.L - $pad) ($b.Y - $r.T - $pad) ($b.Width + 2 * $pad) ($b.Height + 2 * $pad)
+        Add-Mark $g ($i + 1) ($b.X - $shot.Left - $pad) ($b.Y - $shot.Top - $pad) ($b.Width + 2 * $pad) ($b.Height + 2 * $pad)
     }
     $g.Dispose()
-    $bmp.Save($path); $bmp.Dispose()
+    $shot.Bitmap.Save($path); $shot.Bitmap.Dispose()
 }
 
 # True once the window shows more than its bare background: a busy PC can take several seconds to draw it.
 function Test-Rendered([IntPtr]$handle) {
-    $r = New-Object Shot+RECT
-    [Shot]::GetWindowRect($handle, [ref]$r) | Out-Null
-    $w = $r.R - $r.L; $h = $r.B - $r.T
-    if ($w -lt 200 -or $h -lt 200) { return $false }
-    $bmp = New-Object Drawing.Bitmap $w, $h
-    $g = [Drawing.Graphics]::FromImage($bmp)
-    $dc = $g.GetHdc()
-    [Shot]::PrintWindow($handle, $dc, 2) | Out-Null
-    $g.ReleaseHdc($dc); $g.Dispose()
+    $f = [Shot]::Frame($handle)
+    if ($f.R - $f.L -lt 200 -or $f.B - $f.T -lt 200) { return $false }
+    $shot = Get-Picture $handle
+    $bmp = $shot.Bitmap
     $colours = New-Object Collections.Generic.HashSet[int]
-    for ($y = 60; $y -lt $h - 10; $y += 24) { for ($x = 10; $x -lt $w - 10; $x += 24) { [void]$colours.Add($bmp.GetPixel($x, $y).ToArgb()) } }
+    for ($y = 60; $y -lt $bmp.Height - 10; $y += 24) { for ($x = 10; $x -lt $bmp.Width - 10; $x += 24) { [void]$colours.Add($bmp.GetPixel($x, $y).ToArgb()) } }
     $bmp.Dispose()
     $colours.Count -gt 12
 }
 
+# The process's visible, titled WinUI windows. A WinUI process has other top-level windows too (input and
+# IME windows; the folder picker), which are not CloudLink's.
 function Get-Windows([int]$processId) {
     $found = New-Object Collections.Generic.List[object]
     [Shot]::EnumWindows({ param($h, $l)
         $p = 0; [Shot]::GetWindowThreadProcessId($h, [ref]$p) | Out-Null
         if ($p -eq $processId -and [Shot]::IsWindowVisible($h)) {
             $sb = New-Object Text.StringBuilder 256
-            [Shot]::GetWindowText($h, $sb, 256) | Out-Null
-            if ($sb.Length -gt 0) { $found.Add([pscustomobject]@{ Handle = $h; Title = $sb.ToString() }) }
+            [Shot]::GetClassName($h, $sb, 256) | Out-Null
+            if ($sb.ToString() -eq 'WinUIDesktopWin32WindowClass') {
+                $sb.Clear() | Out-Null
+                [Shot]::GetWindowText($h, $sb, 256) | Out-Null
+                if ($sb.Length -gt 0) { $found.Add([pscustomobject]@{ Handle = $h; Title = $sb.ToString() }) }
+            }
         }
         $true }, [IntPtr]::Zero) | Out-Null
     $found
@@ -141,7 +181,7 @@ if ($Only) {
 }
 
 foreach ($s in $shots) {
-    $p = Start-Process $Exe -ArgumentList (@('--demo', '--software', '--lang', $Language) + $s.Flags) -PassThru
+    $p = Start-Process $Exe -ArgumentList (@('--demo', '--lang', $Language) + $s.Flags) -PassThru
     try {
         $w = $null
         for ($waited = 0; $waited -lt 40; $waited++) {
@@ -152,12 +192,14 @@ foreach ($s in $shots) {
         if (-not $w) { Write-Warning "$($s.Name): no $($s.Window) window" }
         elseif (-not (Test-Rendered $w.Handle)) { Write-Warning "$($s.Name): the window never finished drawing; no picture written" }
         else {
-            Start-Sleep -Milliseconds 500
+            # In front, so that its caption is drawn as active, as a person sees it.
+            if (-not [Shot]::ToFront($w.Handle)) { Write-Warning "$($s.Name): the window could not be brought to the front; its caption is grey" }
+            Start-Sleep -Milliseconds 700
             Save-Window $w.Handle (Join-Path $Out "$($s.Name).png") $s.Highlight
         }
     }
     finally {
-        if (-not $p.HasExited) { $p.Kill() }
+        if (-not $p.HasExited) { $p.Kill(); $p.WaitForExit(10000) | Out-Null }
     }
 }
 Get-ChildItem $Out | Select-Object Name, Length
