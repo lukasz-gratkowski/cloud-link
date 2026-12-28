@@ -1,318 +1,413 @@
 <Application x:Class="CloudLink.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
-             ThemeMode="System">
+             xmlns:l="using:CloudLink">
     <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
 
-        <!-- ===== Brand ===== -->
-        <Color x:Key="BrandAzure">#2E7BFF</Color>
-        <Color x:Key="BrandViolet">#7B4DFF</Color>
-        <LinearGradientBrush x:Key="BrandGradient" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0" Color="{StaticResource BrandAzure}" />
-            <GradientStop Offset="1" Color="{StaticResource BrandViolet}" />
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="BrandGradientH" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Offset="0" Color="{StaticResource BrandAzure}" />
-            <GradientStop Offset="1" Color="{StaticResource BrandViolet}" />
-        </LinearGradientBrush>
-        <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+            <!--
+                Theme-dependent values. Default is the dark theme. WinUI picks the dictionary from the window's
+                theme (Theme.cs: Windows' app mode, or the light and dark switches) and switches to HighContrast
+                by itself.
+            -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="TextBrush" Color="#F5FFFFFF" />
+                    <SolidColorBrush x:Key="CardBrush" Color="#12FFFFFF" />
+                    <SolidColorBrush x:Key="CardStrokeBrush" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="TrackBrush" Color="#24FFFFFF" />
+                    <SolidColorBrush x:Key="HoverBrush" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="OkBrush" Color="#3DD68C" />
+                    <SolidColorBrush x:Key="WarnBrush" Color="#FFB84D" />
+                    <SolidColorBrush x:Key="ErrorBrush" Color="#FF6B6B" />
+                    <SolidColorBrush x:Key="ActiveBrush" Color="#6AA5FF" />
+                    <SolidColorBrush x:Key="IdleBrush" Color="#7F8794" />
+                    <x:Double x:Key="AuroraOpacity">0.38</x:Double>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="TextBrush" Color="#E6101828" />
+                    <SolidColorBrush x:Key="CardBrush" Color="#D9FFFFFF" />
+                    <SolidColorBrush x:Key="CardStrokeBrush" Color="#17000000" />
+                    <SolidColorBrush x:Key="TrackBrush" Color="#1C000000" />
+                    <SolidColorBrush x:Key="HoverBrush" Color="#0F000000" />
+                    <SolidColorBrush x:Key="OkBrush" Color="#1A9F53" />
+                    <SolidColorBrush x:Key="WarnBrush" Color="#B86E00" />
+                    <SolidColorBrush x:Key="ErrorBrush" Color="#D13438" />
+                    <SolidColorBrush x:Key="ActiveBrush" Color="#2E6BE6" />
+                    <SolidColorBrush x:Key="IdleBrush" Color="#8A8F98" />
+                    <x:Double x:Key="AuroraOpacity">0.24</x:Double>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="TextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="CardBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CardStrokeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="TrackBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <SolidColorBrush x:Key="HoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="OkBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="WarnBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ErrorBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="ActiveBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="IdleBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <x:Double x:Key="AuroraOpacity">0</x:Double>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
 
-        <!-- Theme-dependent values. These are the dark ones; Theme.Apply replaces them to match Windows. -->
-        <SolidColorBrush x:Key="TextBrush" Color="#F5FFFFFF" />
-        <SolidColorBrush x:Key="CardBrush" Color="#12FFFFFF" />
-        <SolidColorBrush x:Key="CardStrokeBrush" Color="#1FFFFFFF" />
-        <SolidColorBrush x:Key="TrackBrush" Color="#24FFFFFF" />
-        <SolidColorBrush x:Key="HoverBrush" Color="#14FFFFFF" />
-        <SolidColorBrush x:Key="OkBrush" Color="#3DD68C" />
-        <SolidColorBrush x:Key="WarnBrush" Color="#FFB84D" />
-        <SolidColorBrush x:Key="ErrorBrush" Color="#FF6B6B" />
-        <SolidColorBrush x:Key="ActiveBrush" Color="#6AA5FF" />
-        <SolidColorBrush x:Key="IdleBrush" Color="#7F8794" />
-        <sys:Double x:Key="AuroraOpacity">0.38</sys:Double>
+            <!-- ===== Brand ===== -->
+            <Color x:Key="BrandAzure">#2E7BFF</Color>
+            <Color x:Key="BrandViolet">#7B4DFF</Color>
+            <LinearGradientBrush x:Key="BrandGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="{StaticResource BrandAzure}" />
+                <GradientStop Offset="1" Color="{StaticResource BrandViolet}" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="BrandGradientH" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Offset="0" Color="{StaticResource BrandAzure}" />
+                <GradientStop Offset="1" Color="{StaticResource BrandViolet}" />
+            </LinearGradientBrush>
+            <!-- The travelling highlight on the main progress bar. -->
+            <LinearGradientBrush x:Key="ShimmerBrush" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Offset="0.30" Color="#00FFFFFF" />
+                <GradientStop Offset="0.50" Color="#8CFFFFFF" />
+                <GradientStop Offset="0.70" Color="#00FFFFFF" />
+            </LinearGradientBrush>
+            <FontFamily x:Key="IconFont">Segoe Fluent Icons,Segoe MDL2 Assets</FontFamily>
 
-        <!-- The mark: gradient tile, white cloud, arrow. tools\make-icon.ps1 draws the same shapes for the .ico. -->
-        <DrawingImage x:Key="LogoImage">
-            <DrawingImage.Drawing>
-                <DrawingGroup>
-                    <GeometryDrawing Brush="{StaticResource BrandGradient}">
-                        <GeometryDrawing.Geometry>
-                            <RectangleGeometry Rect="2,2,60,60" RadiusX="15" RadiusY="15" />
-                        </GeometryDrawing.Geometry>
-                    </GeometryDrawing>
-                    <GeometryDrawing Brush="White">
-                        <GeometryDrawing.Geometry>
-                            <GeometryGroup FillRule="Nonzero">
-                                <EllipseGeometry Center="24,31" RadiusX="10" RadiusY="10" />
-                                <EllipseGeometry Center="38,27" RadiusX="14" RadiusY="14" />
-                                <RectangleGeometry Rect="10,31,44,20" RadiusX="10" RadiusY="10" />
-                            </GeometryGroup>
-                        </GeometryDrawing.Geometry>
-                    </GeometryDrawing>
-                    <GeometryDrawing Geometry="M32,27 L32,44 M25,37 L32,44 L39,37">
-                        <GeometryDrawing.Pen>
-                            <Pen Brush="#3D6BFA" Thickness="4.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
-                        </GeometryDrawing.Pen>
-                    </GeometryDrawing>
-                </DrawingGroup>
-            </DrawingImage.Drawing>
-        </DrawingImage>
+            <!-- ===== Surfaces ===== -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="Padding" Value="20" />
+            </Style>
 
-        <!-- ===== Surfaces ===== -->
-        <Style x:Key="Card" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="16" />
-            <Setter Property="Padding" Value="20" />
-        </Style>
+            <Style x:Key="Caption" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Opacity" Value="0.72" />
+            </Style>
 
-        <Style x:Key="Caption" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Opacity" Value="0.72" />
-        </Style>
+            <!-- ===== Buttons ===== -->
+            <!--
+                The one main action. WPF blurred a copy of the gradient into a glow; WinUI has no blur in XAML, so
+                the glow is a few soft, widening layers of the same gradient. The focus ring is the system's (shown
+                for the keyboard only), drawn in the text colour as WPF's ring was.
+            -->
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Height" Value="44" />
+                <Setter Property="Padding" Value="26,0" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="FocusVisualMargin" Value="-3" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource TextBrush}" />
+                <Setter Property="FocusVisualPrimaryThickness" Value="2" />
+                <Setter Property="FocusVisualSecondaryThickness" Value="0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="Transparent">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="Scale" />
+                                </Grid.RenderTransform>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Shine" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                                <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.2" />
+                                                <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.2" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOver">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Shine" Storyboard.TargetProperty="Opacity" To="0.14" Duration="0:0:0.15" />
+                                                <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="1.03" Duration="0:0:0.15" />
+                                                <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="1.03" Duration="0:0:0.15" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Shine" Storyboard.TargetProperty="Opacity" To="0.14" Duration="0:0:0.08" />
+                                                <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.08" />
+                                                <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.08" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Root.Opacity" Value="0.4" />
+                                                <Setter Target="Glow.Visibility" Value="Collapsed" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Grid x:Name="Glow" Opacity="0.55">
+                                    <Border Margin="-8,-6,-8,-19" CornerRadius="30" Opacity="0.05" Background="{StaticResource BrandGradient}" />
+                                    <Border Margin="-4,-2,-4,-15" CornerRadius="26" Opacity="0.08" Background="{StaticResource BrandGradient}" />
+                                    <Border Margin="0,2,0,-11" CornerRadius="22" Opacity="0.12" Background="{StaticResource BrandGradient}" />
+                                    <Border Margin="4,6,4,-7" CornerRadius="18" Opacity="0.2" Background="{StaticResource BrandGradient}" />
+                                    <Border Margin="8,10,8,-3" CornerRadius="14" Opacity="0.3" Background="{StaticResource BrandGradient}" />
+                                </Grid>
+                                <Border CornerRadius="{TemplateBinding CornerRadius}" Background="{StaticResource BrandGradient}" />
+                                <Border x:Name="Shine" CornerRadius="{TemplateBinding CornerRadius}" Background="White" Opacity="0" />
+                                <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
-        <!-- ===== Buttons ===== -->
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Foreground" Value="White" />
-            <Setter Property="FontSize" Value="15" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Height" Value="44" />
-            <Setter Property="Padding" Value="26,0" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Grid RenderTransformOrigin="0.5,0.5">
-                            <Grid.RenderTransform>
-                                <ScaleTransform x:Name="Scale" />
-                            </Grid.RenderTransform>
-                            <Border x:Name="Glow" CornerRadius="14" Margin="8,10,8,-3" Opacity="0.55"
-                                    Background="{StaticResource BrandGradient}">
-                                <Border.Effect>
-                                    <BlurEffect Radius="16" />
-                                </Border.Effect>
-                            </Border>
-                            <Border CornerRadius="14" Background="{StaticResource BrandGradient}" />
-                            <Border x:Name="Shine" CornerRadius="14" Background="White" Opacity="0" />
-                            <Border x:Name="Ring" CornerRadius="17" Margin="-3" BorderThickness="2"
-                                    BorderBrush="{DynamicResource TextBrush}" Visibility="Collapsed" />
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                                              Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" />
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Trigger.EnterActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Shine" Storyboard.TargetProperty="Opacity" To="0.14" Duration="0:0:0.15" />
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="1.03" Duration="0:0:0.15" />
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="1.03" Duration="0:0:0.15" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.EnterActions>
-                                <Trigger.ExitActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Shine" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.2" />
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.2" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.ExitActions>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Trigger.EnterActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.08" />
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.08" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.EnterActions>
-                                <Trigger.ExitActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.15" />
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.15" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.ExitActions>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.4" />
-                                <Setter TargetName="Glow" Property="Visibility" Value="Collapsed" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            <Style x:Key="GhostButton" TargetType="Button">
+                <Setter Property="Foreground" Value="{ThemeResource TextBrush}" />
+                <Setter Property="Height" Value="36" />
+                <Setter Property="Padding" Value="14,0" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="FocusVisualMargin" Value="-2" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource BrandGradient}" />
+                <Setter Property="FocusVisualPrimaryThickness" Value="2" />
+                <Setter Property="FocusVisualSecondaryThickness" Value="0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid x:Name="Root" Background="Transparent">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOver">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Root.Opacity" Value="0.4" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border CornerRadius="{TemplateBinding CornerRadius}" Background="{ThemeResource CardBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeBrush}" BorderThickness="1" />
+                                <Border x:Name="Hover" CornerRadius="{TemplateBinding CornerRadius}" Background="{ThemeResource HoverBrush}" Opacity="0" />
+                                <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
-        <Style x:Key="GhostButton" TargetType="Button">
-            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-            <Setter Property="Height" Value="36" />
-            <Setter Property="Padding" Value="14,0" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Grid>
-                            <Border CornerRadius="10" Background="{DynamicResource CardBrush}"
-                                    BorderBrush="{DynamicResource CardStrokeBrush}" BorderThickness="1" />
-                            <Border x:Name="Hover" CornerRadius="10" Background="{DynamicResource HoverBrush}" Opacity="0" />
-                            <Border x:Name="Ring" CornerRadius="12" Margin="-2" BorderThickness="2"
-                                    BorderBrush="{StaticResource BrandGradient}" Visibility="Collapsed" />
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                                              Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" />
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Trigger.EnterActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.EnterActions>
-                                <Trigger.ExitActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.ExitActions>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter Property="Opacity" Value="0.4" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+                <Setter Property="Width" Value="36" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
 
-        <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
-            <Setter Property="Width" Value="36" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
-            <Setter Property="FontSize" Value="16" />
-        </Style>
+            <!-- One segment of the All / In progress / Problems switch. -->
+            <Style x:Key="Segment" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{ThemeResource TextBrush}" />
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="Padding" Value="12,5" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="FocusVisualMargin" Value="-1" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource TextBrush}" />
+                <Setter Property="FocusVisualPrimaryThickness" Value="2" />
+                <Setter Property="FocusVisualSecondaryThickness" Value="0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid Background="Transparent">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Hover.Opacity" Value="1" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Hover.Opacity" Value="1" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled" />
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="On.Opacity" Value="1" />
+                                                <Setter Target="ContentPresenter.Foreground" Value="White" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unchecked" />
+                                        <VisualState x:Name="Indeterminate" />
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="Hover" CornerRadius="{TemplateBinding CornerRadius}" Background="{ThemeResource HoverBrush}" Opacity="0" />
+                                <Border x:Name="On" CornerRadius="{TemplateBinding CornerRadius}" Background="{StaticResource BrandGradientH}" Opacity="0" />
+                                <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
-        <!-- One segment of the All / In progress / Problems switch. -->
-        <Style x:Key="Segment" TargetType="RadioButton">
-            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
-            <Setter Property="FontSize" Value="12.5" />
-            <Setter Property="Padding" Value="12,5" />
-            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="RadioButton">
-                        <Grid>
-                            <Border x:Name="Hover" CornerRadius="8" Background="{DynamicResource HoverBrush}" Opacity="0" />
-                            <Border x:Name="On" CornerRadius="8" Background="{StaticResource BrandGradientH}" Opacity="0" />
-                            <Border x:Name="Ring" CornerRadius="9" Margin="-1" BorderThickness="2"
-                                    BorderBrush="{DynamicResource TextBrush}" Visibility="Collapsed" />
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" />
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Hover" Property="Opacity" Value="1" />
-                            </Trigger>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="On" Property="Opacity" Value="1" />
-                                <Setter Property="Foreground" Value="White" />
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Ring" Property="Visibility" Value="Visible" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            <!-- ===== Progress ===== -->
+            <!--
+                The main bar. WinUI's ProgressBar sets the width of the Rectangle named DeterminateProgressBarIndicator
+                inside the Grid named LayoutRoot; the states switch between that and the busy look. IsShimmering runs
+                the travelling highlight (BrandProgressBar.cs); nothing animates while idle.
+            -->
+            <Style x:Key="BrandProgress" TargetType="l:BrandProgressBar">
+                <Setter Property="Height" Value="10" />
+                <Setter Property="MinHeight" Value="10" />
+                <Setter Property="Minimum" Value="0" />
+                <Setter Property="Maximum" Value="100" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="l:BrandProgressBar">
+                            <Grid x:Name="LayoutRoot">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Determinate" />
+                                        <VisualState x:Name="Updating" />
+                                        <VisualState x:Name="UpdatingError" />
+                                        <VisualState x:Name="Error" />
+                                        <VisualState x:Name="Paused" />
+                                        <VisualState x:Name="Indeterminate">
+                                            <VisualState.Setters>
+                                                <Setter Target="DeterminateProgressBarIndicator.Visibility" Value="Collapsed" />
+                                                <Setter Target="Busy.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminateError">
+                                            <VisualState.Setters>
+                                                <Setter Target="DeterminateProgressBarIndicator.Visibility" Value="Collapsed" />
+                                                <Setter Target="Busy.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminatePaused">
+                                            <VisualState.Setters>
+                                                <Setter Target="DeterminateProgressBarIndicator.Visibility" Value="Collapsed" />
+                                                <Setter Target="Busy.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border CornerRadius="5" Background="{ThemeResource TrackBrush}" />
+                                <Border x:Name="Busy" CornerRadius="5" Background="{StaticResource BrandGradientH}" Opacity="0.45" Visibility="Collapsed" />
+                                <Rectangle x:Name="DeterminateProgressBarIndicator" RadiusX="5" RadiusY="5" HorizontalAlignment="Left"
+                                           Fill="{StaticResource BrandGradientH}" />
+                                <Grid x:Name="FillShimmerHost" HorizontalAlignment="Left"
+                                      Width="{Binding Width, ElementName=DeterminateProgressBarIndicator}">
+                                    <Rectangle x:Name="FillShine" Fill="{StaticResource ShimmerBrush}" Visibility="Collapsed" />
+                                </Grid>
+                                <Grid x:Name="BusyShimmerHost">
+                                    <Rectangle x:Name="BusyShine" Fill="{StaticResource ShimmerBrush}" Visibility="Collapsed" />
+                                </Grid>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
-        <!-- ===== Progress ===== -->
-        <!-- The main bar. Tag="active" runs the travelling highlight; nothing animates while idle. -->
-        <Style x:Key="BrandProgress" TargetType="ProgressBar">
-            <Setter Property="Height" Value="10" />
-            <Setter Property="Minimum" Value="0" />
-            <Setter Property="Maximum" Value="100" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ProgressBar">
-                        <Grid>
-                            <Border x:Name="PART_Track" CornerRadius="5" Background="{DynamicResource TrackBrush}" />
-                            <Border x:Name="Busy" CornerRadius="5" Background="{StaticResource BrandGradientH}" Opacity="0.45" Visibility="Collapsed" />
-                            <Border x:Name="PART_Indicator" CornerRadius="5" HorizontalAlignment="Left"
-                                    Background="{StaticResource BrandGradientH}" />
-                            <Border x:Name="Shimmer" CornerRadius="5" Visibility="Collapsed"
-                                    Width="{Binding ActualWidth, ElementName=PART_Indicator}" HorizontalAlignment="Left">
-                                <Border.Background>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                        <LinearGradientBrush.RelativeTransform>
-                                            <TranslateTransform X="-1" />
-                                        </LinearGradientBrush.RelativeTransform>
-                                        <GradientStop Offset="0.30" Color="#00FFFFFF" />
-                                        <GradientStop Offset="0.50" Color="#8CFFFFFF" />
-                                        <GradientStop Offset="0.70" Color="#00FFFFFF" />
-                                    </LinearGradientBrush>
-                                </Border.Background>
-                            </Border>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsIndeterminate" Value="True">
-                                <Setter TargetName="PART_Indicator" Property="Visibility" Value="Hidden" />
-                                <Setter TargetName="Busy" Property="Visibility" Value="Visible" />
-                                <Setter TargetName="Shimmer" Property="Width" Value="NaN" />
-                                <Setter TargetName="Shimmer" Property="HorizontalAlignment" Value="Stretch" />
-                            </Trigger>
-                            <Trigger Property="Tag" Value="active">
-                                <Setter TargetName="Shimmer" Property="Visibility" Value="Visible" />
-                                <Trigger.EnterActions>
-                                    <BeginStoryboard x:Name="ShimmerRun">
-                                        <Storyboard RepeatBehavior="Forever" Timeline.DesiredFrameRate="24">
-                                            <DoubleAnimation Storyboard.TargetName="Shimmer"
-                                                             Storyboard.TargetProperty="(Border.Background).(Brush.RelativeTransform).(TranslateTransform.X)"
-                                                             From="-1" To="1" Duration="0:0:1.8" />
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.EnterActions>
-                                <Trigger.ExitActions>
-                                    <StopStoryboard BeginStoryboardName="ShimmerRun" />
-                                </Trigger.ExitActions>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            <!-- The per-file bar: same colours, no animation, cheap enough for thousands of rows. -->
+            <Style x:Key="RowProgress" TargetType="ProgressBar">
+                <Setter Property="Height" Value="5" />
+                <Setter Property="MinHeight" Value="5" />
+                <Setter Property="Minimum" Value="0" />
+                <Setter Property="Maximum" Value="100" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ProgressBar">
+                            <Grid x:Name="LayoutRoot">
+                                <Border CornerRadius="2.5" Background="{ThemeResource TrackBrush}" />
+                                <Rectangle x:Name="DeterminateProgressBarIndicator" RadiusX="2.5" RadiusY="2.5" HorizontalAlignment="Left"
+                                           Fill="{StaticResource BrandGradientH}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
-        <!-- The per-file bar: same colours, no animation, cheap enough for thousands of rows. -->
-        <Style x:Key="RowProgress" TargetType="ProgressBar">
-            <Setter Property="Height" Value="5" />
-            <Setter Property="Minimum" Value="0" />
-            <Setter Property="Maximum" Value="100" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ProgressBar">
-                        <Grid>
-                            <Border x:Name="PART_Track" CornerRadius="2.5" Background="{DynamicResource TrackBrush}" />
-                            <Border x:Name="PART_Indicator" CornerRadius="2.5" HorizontalAlignment="Left"
-                                    Background="{StaticResource BrandGradientH}" />
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+            <!-- A status colour (StatusDot.cs). The states pick the brush, so a theme change recolours it. -->
+            <Style TargetType="l:StatusDot">
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="l:StatusDot">
+                            <Grid>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="KindStates">
+                                        <VisualState x:Name="idle" />
+                                        <VisualState x:Name="ok">
+                                            <VisualState.Setters>
+                                                <Setter Target="Mark.Fill" Value="{ThemeResource OkBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="active">
+                                            <VisualState.Setters>
+                                                <Setter Target="Mark.Fill" Value="{ThemeResource ActiveBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="warn">
+                                            <VisualState.Setters>
+                                                <Setter Target="Mark.Fill" Value="{ThemeResource WarnBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="error">
+                                            <VisualState.Setters>
+                                                <Setter Target="Mark.Fill" Value="{ThemeResource ErrorBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="track">
+                                            <VisualState.Setters>
+                                                <Setter Target="Mark.Fill" Value="{ThemeResource TrackBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Ellipse x:Name="Mark" Fill="{ThemeResource IdleBrush}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

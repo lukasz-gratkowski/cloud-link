@@ -1,66 +1,58 @@
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Windows;
 using CloudLink.Core;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
 
 namespace CloudLink;
 
 public partial class App : Application
 {
-    protected override void OnStartup(StartupEventArgs e)
+    readonly EventWaitHandle? _wake;
+
+    /// <param name="wake">Signalled by a second copy of CloudLink; null in demo mode, which nothing wakes.</param>
+    public App(EventWaitHandle? wake)
     {
-        DispatcherUnhandledException += (_, args) =>
+        _wake = wake;
+        // The theme flags are read here because the application's theme can only be set before the first window.
+        string[] args = Program.Args;
+        if (args.Contains("--light")) Theme.Forced = false;
+        if (args.Contains("--dark")) Theme.Forced = true;   // both given: dark wins, as in WPF
+        if (Theme.Forced is bool dark) RequestedTheme = dark ? ApplicationTheme.Dark : ApplicationTheme.Light;
+        // "--software" asked WPF to draw without the graphics card. WinUI has no such switch; it is accepted and ignored.
+
+        InitializeComponent();
+
+        // WPF showed any unexpected fault in a message box and carried on. WinUI raises this event for faults
+        // in its own event handlers only; Guard covers async methods and queued work.
+        UnhandledException += (_, e) =>
         {
-            Log.Write("Unhandled: " + args.Exception);
-            MessageBox.Show(args.Exception.Message, "CloudLink", MessageBoxButton.OK, MessageBoxImage.Error);
-            args.Handled = true;
+            e.Handled = true;
+            Guard.Report(e.Exception);
         };
-        base.OnStartup(e);
-
-        // The language is settled before any window opens; "--lang pl" or "--lang en" overrides the
-        // setting, for documentation pictures.
-        int lang = Array.IndexOf(e.Args, "--lang");
-        L.Apply(lang >= 0 && lang + 1 < e.Args.Length ? e.Args[lang + 1] : Settings.Load().Language);
-
-        // Two copies writing the same .part files would only get in each other's way.
-        _single = new Mutex(true, @"Local\CloudLink.SingleInstance", out bool first);
-        var wake = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\CloudLink.Wake");
-        bool demo = Demo;
-        AppInfo.ShowCommit = !demo;   // documentation pictures should not carry a commit
-        Theme.Still = demo;           // nor be caught half-way through an animation
-        if (!first && !demo)
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => Log.Write("Unhandled (ending): " + e.ExceptionObject);
+        TaskScheduler.UnobservedTaskException += (_, e) =>
         {
-            AllowSetForegroundWindow(-1);   // let the running copy come to the front
-            wake.Set();
-            Shutdown();
-            return;
-        }
-
-        if (e.Args.Contains("--software"))
-            System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
-        if (e.Args.Contains("--light")) (ThemeMode, Theme.Forced) = (ThemeMode.Light, false);
-        if (e.Args.Contains("--dark")) (ThemeMode, Theme.Forced) = (ThemeMode.Dark, true);
-        Theme.Apply();
-        Theme.Watch();
-        var window = new MainWindow();
-        window.Show();
-        if (demo) return;
-        new Thread(() =>
-        {
-            while (wake.WaitOne())
-                Dispatcher.BeginInvoke(() =>
-                {
-                    if (window.WindowState == WindowState.Minimized) window.WindowState = WindowState.Normal;
-                    window.Activate();
-                });
-        }) { IsBackground = true, Name = "Wake" }.Start();
+            Log.Write("Unobserved task fault: " + e.Exception);
+            e.SetObserved();
+        };
     }
-
-    Mutex? _single;
 
     /// <summary>The sample window for documentation pictures ("--demo"); never in an installed package.</summary>
     public static bool Demo { get; } = !AppPackage.IsPackaged && Environment.GetCommandLineArgs().Contains("--demo");
 
-    [DllImport("user32.dll")]
-    static extern bool AllowSetForegroundWindow(int processId);
+    public static MainWindow? Window { get; private set; }
+
+    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    {
+        Theme.Watch();
+        var window = Window = new MainWindow();
+        window.Activate();
+        if (_wake is null) return;
+
+        // A second copy started: bring this one forward instead.
+        new Thread(() =>
+        {
+            while (_wake.WaitOne())
+                Guard.Enqueue(window.DispatcherQueue, window.Wake);
+        }) { IsBackground = true, Name = "Wake" }.Start();
+    }
 }

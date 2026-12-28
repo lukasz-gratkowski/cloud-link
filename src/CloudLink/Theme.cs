@@ -1,69 +1,78 @@
-using System.Windows;
-using System.Windows.Media;
 using CloudLink.Core;
-using Microsoft.Win32;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media;
+using Windows.UI.ViewManagement;
 
 namespace CloudLink;
 
 /// <summary>
-/// The brand's theme-dependent colours. Windows' own controls follow the system theme through
-/// ThemeMode; this keeps CloudLink's surfaces, text and status colours in step with it.
+/// Light or dark, as Windows has it (Settings, Personalisation, Colours) unless --light or --dark says
+/// otherwise. The brand's colours for each live in App.xaml's theme dictionaries (Default is the dark one);
+/// high contrast uses the HighContrast dictionary, which Windows' contrast colours fill in.
 /// </summary>
 public static class Theme
 {
+    static readonly UISettings Settings = new();
+    static readonly AccessibilitySettings Accessibility = new();
+    static readonly List<WeakReference<Window>> Windows = [];
+
     public static bool IsDark => WindowsTheme.IsDark;
 
     /// <summary>False when the user has turned animations off in Windows, or over a remote session.</summary>
-    public static bool Motion => !Still && SystemParameters.ClientAreaAnimation && !SystemParameters.IsRemoteSession;
+    public static bool Motion => !Still && Settings.AnimationsEnabled && !Native.IsRemoteSession;
 
     /// <summary>Set for documentation pictures (--demo): nothing fades in or moves, so a capture shows the final state.</summary>
     public static bool Still { get; set; }
 
-    /// <summary>Set by the --light and --dark development flags; otherwise Windows decides.</summary>
+    /// <summary>Set by the --light (false) and --dark (true) development flags; otherwise Windows decides.</summary>
     public static bool? Forced { get; set; }
 
-    public static void Apply()
-    {
-        if (SystemParameters.HighContrast && Forced is null)
-        {
-            var r = Application.Current.Resources;
-            r["TextBrush"] = SystemColors.WindowTextBrush;
-            r["CardBrush"] = SystemColors.WindowBrush;
-            r["CardStrokeBrush"] = SystemColors.WindowTextBrush;
-            r["TrackBrush"] = SystemColors.GrayTextBrush;
-            r["HoverBrush"] = SystemColors.HighlightBrush;
-            r["OkBrush"] = r["WarnBrush"] = r["ErrorBrush"] = r["ActiveBrush"] = SystemColors.HighlightBrush;
-            r["IdleBrush"] = SystemColors.GrayTextBrush;
-            r["AuroraOpacity"] = 0.0;
-            return;
-        }
-        bool dark = Forced ?? IsDark;
-        Set("TextBrush", dark ? "#F5FFFFFF" : "#E6101828");
-        Set("CardBrush", dark ? "#12FFFFFF" : "#D9FFFFFF");
-        Set("CardStrokeBrush", dark ? "#1FFFFFFF" : "#17000000");
-        Set("TrackBrush", dark ? "#24FFFFFF" : "#1C000000");
-        Set("HoverBrush", dark ? "#14FFFFFF" : "#0F000000");
-        Set("OkBrush", dark ? "#3DD68C" : "#1A9F53");
-        Set("WarnBrush", dark ? "#FFB84D" : "#B86E00");
-        Set("ErrorBrush", dark ? "#FF6B6B" : "#D13438");
-        Set("ActiveBrush", dark ? "#6AA5FF" : "#2E6BE6");
-        Set("IdleBrush", dark ? "#7F8794" : "#8A8F98");
-        Application.Current.Resources["AuroraOpacity"] = dark ? 0.38 : 0.24;
-    }
+    public static bool HighContrast => Accessibility.HighContrast;
 
-    public static void Watch()
+    /// <summary>The theme the windows show now.</summary>
+    public static ElementTheme Current => (Forced ?? IsDark) ? ElementTheme.Dark : ElementTheme.Light;
+
+    /// <summary>Gives the window the current theme, caption included, and keeps it in step from now on.</summary>
+    public static void Follow(Window window)
     {
-        SystemEvents.UserPreferenceChanged += (_, e) =>
+        lock (Windows) Windows.Add(new WeakReference<Window>(window));
+        Apply(window);
+        window.Closed += (_, _) =>
         {
-            if (e.Category is UserPreferenceCategory.General or UserPreferenceCategory.Color or UserPreferenceCategory.Accessibility)
-                Application.Current?.Dispatcher.BeginInvoke(Apply);
+            lock (Windows) Windows.RemoveAll(w => !w.TryGetTarget(out var open) || open == window);
         };
     }
 
-    static void Set(string key, string color)
+    static void Apply(Window window)
     {
-        var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
-        brush.Freeze();
-        Application.Current.Resources[key] = brush;
+        var theme = Current;
+        if (window.Content is FrameworkElement root) root.RequestedTheme = theme;
+        window.AppWindow.TitleBar.PreferredTheme = theme == ElementTheme.Dark ? TitleBarTheme.Dark : TitleBarTheme.Light;
+    }
+
+    /// <summary>Starts listening for Windows' colour settings (app mode, contrast). Once, at start.</summary>
+    public static void Watch()
+    {
+        // Raised on a background thread; each window is updated on its own.
+        Settings.ColorValuesChanged += (_, _) =>
+        {
+            if (Forced is not null) return;
+            Window[] open;
+            lock (Windows) open = [.. Windows.Select(w => w.TryGetTarget(out var x) ? x : null).OfType<Window>()];
+            foreach (var window in open)
+                Guard.Enqueue(window.DispatcherQueue, () => Apply(window));
+        };
+    }
+
+    /// <summary>
+    /// A theme brush for code that sets colours itself (the dots, the badge, the help link), as the theme
+    /// of <paramref name="scope"/> has it now. Such code re-applies it when the theme changes.
+    /// </summary>
+    public static Brush Brush(string key, FrameworkElement scope)
+    {
+        string name = HighContrast ? "HighContrast" : scope.ActualTheme == ElementTheme.Light ? "Light" : "Default";
+        var dictionary = (ResourceDictionary)Application.Current.Resources.ThemeDictionaries[name];
+        return (Brush)dictionary[key];
     }
 }

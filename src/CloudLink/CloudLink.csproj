@@ -1,31 +1,99 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <!--
+    CloudLink's windows, on WinUI 3 (Windows App SDK). Everything that is not window code lives in
+    CloudLink.Core. The program is unpackaged and self-contained: .NET and the Windows App SDK travel with it,
+    so nothing has to be installed first. build-msix.ps1 packs the same folder publish for the Store.
+  -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWPF>true</UseWPF>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>CloudLink</RootNamespace>
     <AssemblyName>CloudLink</AssemblyName>
     <ApplicationIcon>Assets\CloudLink.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <Company>AMG Cloud Engineering</Company>
     <Authors>AMG Cloud Engineering</Authors>
     <Description>Downloads shared OneDrive and Google Drive folders and files</Description>
     <Copyright>Copyright (c) 2026 AMG Cloud Engineering</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Product>CloudLink</Product>
-    <NoWarn>$(NoWarn);WPF0001</NoWarn>
-    <!-- CloudLink's own texts are in CloudLink.Core; this keeps .NET's and WPF's own Polish texts beside them. -->
+    <!-- Source-generated COM for the taskbar progress (Taskbar.cs) and LibraryImport. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <!--
+      Unpackaged, and everything travels with the program. These stay here, never on the command line or in
+      Directory.Build.props: the test project must not become self-contained through them.
+    -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <WindowsAppSdkDeploymentManagerInitialize>false</WindowsAppSdkDeploymentManagerInitialize>
+
+    <!-- Program.cs is the entry point: language, single copy, then Application.Start. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <!-- CloudLink's own texts are in CloudLink.Core; this keeps .NET's own Polish texts beside them. -->
     <SatelliteResourceLanguages>en;pl</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\CloudLink.ico" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
+    <!-- 1.7.261201100 or later: earlier build tools made a renamed exe ("CloudLink (1).exe") fail to start. -->
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.261201100" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The window and taskbar icon (AppWindow.SetIcon reads it from the program's folder). -->
+    <Content Include="Assets\CloudLink.ico" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\CloudLink.Core\CloudLink.Core.csproj" />
   </ItemGroup>
+
+  <!-- PORT IN PROGRESS: the WPF Help and Settings windows, until their WinUI versions replace them. -->
+  <ItemGroup>
+    <Page Remove="HelpWindow.xaml;SettingsWindow.xaml" />
+    <None Include="HelpWindow.xaml;SettingsWindow.xaml" />
+    <Compile Remove="HelpWindow.xaml.cs;SettingsWindow.xaml.cs" />
+  </ItemGroup>
+
+  <!--
+    WinUI ships its own texts (Microsoft.ui.xaml.dll.mui, Microsoft.UI.Xaml.Phone.dll.mui) in 86 language
+    folders. CloudLink speaks English and Polish, so only those are kept (about 3 MB less).
+  -->
+  <Target Name="KeepEnglishAndPolishWinUIMui" AfterTargets="AddMicrosoftWindowsAppSDKPayloadFilesFromComponents">
+    <ItemGroup>
+      <None Remove="@(None)" Condition="'%(None.Extension)' == '.mui' and !$([System.Text.RegularExpressions.Regex]::IsMatch('%(None.Link)', '^(en-us|en-GB|pl-PL)\\', RegexOptions.IgnoreCase))" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    The target above hooks a target inside the Windows App SDK, whose name a later version may change. This
+    check hooks .NET's own publish list instead, so the publish stops rather than quietly carrying every
+    language (or none): exactly the en-us, en-GB and pl-PL folders must be there.
+  -->
+  <Target Name="CheckWinUIMuiLanguages" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <_CloudLinkMui Include="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.mui'" />
+      <_CloudLinkMuiFolder Include="$([System.IO.Path]::GetDirectoryName('%(_CloudLinkMui.RelativePath)').ToLowerInvariant())" Condition="'@(_CloudLinkMui)' != ''" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_CloudLinkMuiFolders>;@(_CloudLinkMuiFolder->Distinct());</_CloudLinkMuiFolders>
+      <_CloudLinkMuiCount>@(_CloudLinkMuiFolder->Distinct()->Count())</_CloudLinkMuiCount>
+    </PropertyGroup>
+    <Error Condition="'$(_CloudLinkMuiCount)' != '3' or !$(_CloudLinkMuiFolders.Contains(';en-us;')) or !$(_CloudLinkMuiFolders.Contains(';en-gb;')) or !$(_CloudLinkMuiFolders.Contains(';pl-pl;'))"
+           Text="The publish should carry WinUI's own texts for en-us, en-GB and pl-PL only, but has: '$(_CloudLinkMuiFolders)'. Check the KeepEnglishAndPolishWinUIMui target against this Windows App SDK version." />
+  </Target>
 
 </Project>

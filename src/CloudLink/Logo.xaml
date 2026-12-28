@@ -1,0 +1,17 @@
+<UserControl x:Class="CloudLink.Logo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsTabStop="False">
+    <!-- The mark: gradient tile, white cloud, arrow, on a 64 x 64 grid. tools\make-icon.ps1 draws the same shapes for the .ico. -->
+    <Viewbox>
+        <Canvas Width="64" Height="64">
+            <Rectangle Canvas.Left="2" Canvas.Top="2" Width="60" Height="60" RadiusX="15" RadiusY="15"
+                       Fill="{StaticResource BrandGradient}" />
+            <Ellipse Canvas.Left="14" Canvas.Top="21" Width="20" Height="20" Fill="White" />
+            <Ellipse Canvas.Left="24" Canvas.Top="13" Width="28" Height="28" Fill="White" />
+            <Rectangle Canvas.Left="10" Canvas.Top="31" Width="44" Height="20" RadiusX="10" RadiusY="10" Fill="White" />
+            <Path Data="M32,27 L32,44 M25,37 L32,44 L39,37" Stroke="#3D6BFA" StrokeThickness="4.5"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+        </Canvas>
+    </Viewbox>
+</UserControl>
