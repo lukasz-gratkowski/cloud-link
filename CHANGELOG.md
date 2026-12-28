@@ -24,6 +24,18 @@ Work towards moving the window from WPF to WinUI 3 (Windows App SDK 2.7.2). Noth
   be dragged wider or moved; tooltips do not show on buttons that are turned off; `--software` is accepted
   but has no effect; `--light` and `--dark` no longer override a high-contrast theme.
 - WinUI's own texts, such as the menu of a text box, follow the language CloudLink speaks.
+- `CloudLink.exe` from `build.ps1` is still one file, now 65 MB instead of 59 MB. On its first start it
+  unpacks itself to `%TEMP%\.net\CloudLink` (about 150 MB, once for each version), which makes that start
+  take 3 to 5 seconds; later starts take about 1 second. It also removes the folders that other versions
+  left there, unless one of them is in use. A copy renamed by a browser, such as `CloudLink (1).exe`, starts
+  normally.
+- The Store package carries the windows and WinUI's texts in its resource index, and `build-msix.ps1` checks
+  that the index holds every window and WinUI's Polish texts before it packs anything. When the
+  `NUGET_PACKAGES` environment variable is set, the script looks there for the Windows SDK tools.
+- `tools\screenshots.ps1` takes the pictures from the WinUI build, cut to the window's visible frame (1452 by
+  1163 pixels at 150 % instead of 1470 by 1172), and no longer passes `--software`.
+- In demo mode CloudLink no longer takes a link from the clipboard, so a real link cannot end up in a
+  documentation picture.
 
 ## [1.5.1] - 2026-12-17
 
