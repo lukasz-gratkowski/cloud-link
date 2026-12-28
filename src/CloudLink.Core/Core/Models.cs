@@ -50,13 +50,20 @@ public interface ITokenSource
 
 public enum FileState { Waiting, Downloading, Verifying, Retrying, Done, Skipped, Failed, Canceled }
 
-/// <summary>One file of a download run. Workers update it; the window refreshes it on a timer.</summary>
+/// <summary>
+/// One file of a download run. Workers update it from their own threads and never raise PropertyChanged:
+/// each change only adds to a count. The window calls <see cref="Publish"/> on its own thread (its 250 ms
+/// timer), which raises PropertyChanged once for whatever changed since the last call. WinUI accepts change
+/// notifications on the UI thread only, and a row needs no more than four updates a second.
+/// </summary>
 public sealed class FileItem : INotifyPropertyChanged
 {
     long _received;
     long _size = -1;
     volatile FileState _state;
     volatile string _message = "";
+    int _changes;     // counted up by every change, on any thread
+    int _published;   // the count when the window last heard; read and written on the window's thread only
 
     public required ICloudProvider Provider { get; init; }
     public required RemoteEntry Entry { get; init; }
@@ -75,26 +82,33 @@ public sealed class FileItem : INotifyPropertyChanged
     public long? Size
     {
         get { long s = Interlocked.Read(ref _size); return s < 0 ? null : s; }
-        set => Interlocked.Exchange(ref _size, value ?? -1);
+        set { Interlocked.Exchange(ref _size, value ?? -1); Changed(); }
     }
 
     public long Received
     {
         get => Interlocked.Read(ref _received);
-        set => Interlocked.Exchange(ref _received, value);
+        set { Interlocked.Exchange(ref _received, value); Changed(); }
     }
 
-    public void AddReceived(long n) => Interlocked.Add(ref _received, n);
+    public void AddReceived(long n)
+    {
+        Interlocked.Add(ref _received, n);
+        Changed();
+    }
 
     public FileState State => _state;
     public string Message => _message;
 
+    /// <summary>Safe on any thread; the window hears of it at its next <see cref="Publish"/>.</summary>
     public void Set(FileState state, string message = "")
     {
         _state = state;
         _message = message;
-        Refresh();
+        Changed();
     }
+
+    void Changed() => Interlocked.Increment(ref _changes);
 
     /// <summary>Set when the last failure was of a kind that another try might get past.</summary>
     public bool RetryableFailure { get; set; }
@@ -139,7 +153,18 @@ public sealed class FileItem : INotifyPropertyChanged
         _ => "",
     };
 
-    public void Refresh() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
+    /// <summary>
+    /// Raises PropertyChanged (for all properties) if anything changed since the last call, and says whether
+    /// it did. For the window's thread only: the one that shows the row.
+    /// </summary>
+    public bool Publish()
+    {
+        int changes = Volatile.Read(ref _changes);
+        if (changes == _published) return false;
+        _published = changes;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
+        return true;
+    }
 }
 
 public static class Format

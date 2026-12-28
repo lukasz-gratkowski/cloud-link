@@ -142,10 +142,11 @@ Access tokens live in memory and are refreshed shortly before they expire or whe
 
 ## User interface
 
-`FileItem` is the only object shared between worker threads and the window. Workers update its fields
-without raising change notifications for every chunk; a 250 ms timer on the UI thread refreshes the rows
-that are active and recomputes the totals. The list is virtualised, so the cost depends on the number of
-files in progress, not the number of files.
+`FileItem` is the only object shared between worker threads and the window. Workers update its fields and
+count each change, and never raise change notifications themselves. A 250 ms timer on the UI thread calls
+`FileItem.Publish`, which raises one notification for each row that changed since the last tick, and
+recomputes the totals. Notifications therefore come only from the UI thread, which WinUI requires. The
+list is virtualised, so the cost depends on the number of files in progress, not the number of files.
 
 Animations (progress shimmer, the drifting light behind the header) run only while work is in progress, and
 not at all when Windows animations are off or over a remote session.

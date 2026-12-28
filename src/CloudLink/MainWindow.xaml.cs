@@ -536,6 +536,8 @@ public partial class MainWindow : Window
         finally
         {
             _downloading = false;
+            // The last changes of the run, however it ended; the timer that shows them stops below.
+            foreach (var item in _items) item.Publish();
             PreventSleep(false);
             UpdateAccountButtons();
             SetBusy(false);
@@ -627,7 +629,9 @@ public partial class MainWindow : Window
         int finished = 0, done = 0, problems = 0, active = 0;
         foreach (var item in _items)
         {
-            if (item.IsActive) { item.Refresh(); active++; }
+            // The workers only note their changes; the row hears of them here, on the window's thread.
+            item.Publish();
+            if (item.IsActive) active++;
             if (item.IsFinished) finished++;
             if (item.State == FileState.Done) done++;
             if (item.IsProblem) problems++;
@@ -992,7 +996,7 @@ public partial class MainWindow : Window
         }
         if (args.Contains("--done"))
         {
-            foreach (var item in _items) { item.Received = item.Size ?? 0; item.Set(FileState.Done); }
+            foreach (var item in _items) { item.Received = item.Size ?? 0; item.Set(FileState.Done); item.Publish(); }
             ShowCounts(6, 0, 0);
             SetProgress(100, animate: false);
             Say(Stage.Success, L.P("Main_Outcome_Done", 6), L.F("Main_Demo_DoneDetail", Amount(1.69, "GB")));

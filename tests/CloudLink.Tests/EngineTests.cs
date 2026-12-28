@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using CloudLink.Core;
 
@@ -402,5 +403,84 @@ public sealed class EngineTests : IDisposable
         _engine.Parallelism = 6;
         await _engine.DownloadAllAsync(items, default);
         Assert.All(items, AssertDownloaded);
+    }
+
+    // WinUI accepts change notifications on the UI thread only. The engine's threads therefore only note their
+    // changes on a FileItem, and the window's timer raises PropertyChanged for them through Publish, on the
+    // window's own thread. In these tests the test's thread stands in for the window's.
+
+    /// <summary>A shared folder whose four files go through every state: downloaded at once, downloaded after
+    /// two cut connections, missing (404, given up), and one with nothing to download.</summary>
+    void ShareOfFourFiles()
+    {
+        RemoteEntry Entry(string id, string? skip = null) => new()
+        {
+            Id = id, Name = id + ".bin", Size = _content.Length, HashKind = HashKind.Md5, Hash = MD5.HashData(_content), SkipReason = skip,
+        };
+        _server.File("/f/ok", _content);
+        _server.File("/f/cut", _content, n => n <= 2 ? new Fault(CutAfter: 300_000) : null);
+        _provider.Root = new RemoteEntry { Id = "root", Name = "Share", IsFolder = true };
+        _provider.Folders["root"] = [Entry("ok"), Entry("cut"), Entry("gone"), Entry("form", skip: "a form")];
+    }
+
+    /// <summary>Finds and downloads the files on the thread pool, as the window does, noting which thread
+    /// raises each PropertyChanged.</summary>
+    Task ScanAndDownloadOnWorkers(List<FileItem> items, ConcurrentQueue<(object? Row, int Thread)> raised) => Task.Run(async () =>
+    {
+        await _engine.ScanAsync(_provider, new Uri("https://example.test/x"), _dir, item =>
+        {
+            item.PropertyChanged += (sender, _) => raised.Enqueue((sender, Environment.CurrentManagedThreadId));
+            lock (items) items.Add(item);
+        }, default);
+        await _engine.DownloadAllAsync(items, default);
+    });
+
+    /// <summary>Waits without leaving this thread, which an await could: the thread stands in for the window's.</summary>
+    static void WaitHere(Task run) => run.GetAwaiter().GetResult();
+
+    [Fact]
+    public void Download_threads_never_raise_PropertyChanged()
+    {
+        ShareOfFourFiles();
+        var items = new List<FileItem>();
+        var raised = new ConcurrentQueue<(object? Row, int Thread)>();
+        WaitHere(ScanAndDownloadOnWorkers(items, raised));
+
+        Assert.Equal(["Done", "Skipped", "Failed", "Done"],
+            items.OrderBy(i => i.DisplayPath, StringComparer.Ordinal).Select(i => i.State.ToString()).ToArray());
+        // Every change on the way (downloading, retrying, checking, done, failed, skipped, bytes received) went unannounced.
+        Assert.Empty(raised);
+
+        // The window's thread announces each changed row once, and nothing more until the row changes again.
+        int window = Environment.CurrentManagedThreadId;
+        Assert.All(items, item => Assert.True(item.Publish()));
+        Assert.Equal(items.Cast<object?>(), raised.Select(r => r.Row));
+        Assert.All(raised, r => Assert.Equal(window, r.Thread));
+        Assert.All(items, item => Assert.False(item.Publish()));
+        Assert.Equal(items.Count, raised.Count);
+    }
+
+    [Fact]
+    public void While_files_download_only_the_window_thread_raises_PropertyChanged()
+    {
+        ShareOfFourFiles();
+        var items = new List<FileItem>();
+        var raised = new ConcurrentQueue<(object? Row, int Thread)>();
+        int window = Environment.CurrentManagedThreadId;
+        var run = ScanAndDownloadOnWorkers(items, raised);
+        // The window's timer, run far more often than its 250 ms to meet the workers in the middle of their changes.
+        while (!run.IsCompleted)
+        {
+            FileItem[] rows;
+            lock (items) rows = [.. items];
+            foreach (var row in rows) row.Publish();
+            Thread.Sleep(2);
+        }
+        WaitHere(run);
+        foreach (var row in items) row.Publish();
+
+        Assert.Equal(4, items.Count);
+        Assert.All(items, item => Assert.Contains(raised, r => ReferenceEquals(r.Row, item)));
+        Assert.All(raised, r => Assert.Equal(window, r.Thread));
     }
 }
