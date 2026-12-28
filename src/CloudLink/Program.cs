@@ -41,6 +41,10 @@ static class Program
             return 0;
         }
 
+        // The single-file exe runs from a folder .NET unpacked it to under %TEMP%\.net, one for each build. With
+        // no other CloudLink running, the folders older builds left there can go (a background thread does it).
+        if (first) UnpackedCopies.RemoveOthersSoon();
+
         Application.Start(_start =>
         {
             SynchronizationContext.SetSynchronizationContext(
