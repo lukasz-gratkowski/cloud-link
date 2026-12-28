@@ -21,6 +21,17 @@ public static class Shot {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr h, StringBuilder s, int n);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+    [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
+    public struct POINT { public int X, Y; }
+
+    // The client area in screen pixels.
+    public static RECT Client(IntPtr h) {
+        RECT c; GetClientRect(h, out c);
+        var p = new POINT(); ClientToScreen(h, ref p);
+        c.L += p.X; c.R += p.X; c.T += p.Y; c.B += p.Y;
+        return c;
+    }
     [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int attribute, out RECT r, int size);
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint flags);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
@@ -92,7 +103,32 @@ function Get-Picture([IntPtr]$handle) {
                                             (New-Object Drawing.Rectangle 0, 0, $whole.Width, $whole.Height))
     $picture = $whole.Clone($frame, $whole.PixelFormat)
     $whole.Dispose()
+    Repair-Border $picture ([Shot]::Client($handle)) ($r.L + $frame.X) ($r.T + $frame.Y)
     [pscustomobject]@{ Bitmap = $picture; Left = $r.L + $frame.X; Top = $r.T + $frame.Y }
+}
+
+# Below the caption, the frame has a thin border (2 pixels at 150 %) left, right and at the bottom, outside the
+# client area. On screen Windows draws it; PrintWindow leaves it black for a WinUI window. Where it came out black
+# it gets the colour of the window's edge next to it, as on screen and in the WPF pictures.
+function Repair-Border([Drawing.Bitmap]$bitmap, $client, [int]$left, [int]$top) {
+    $cl = $client.L - $left; $ct = $client.T - $top; $cr = $client.R - $left; $cb = $client.B - $top
+    if ($cl -lt 1 -or $ct -lt 0 -or $cr -gt $bitmap.Width -or $cb -gt $bitmap.Height -or $cr - $cl -lt 10 -or $cb - $ct -lt 10) { return }
+    function Test-Black([int]$x, [int]$y) { $p = $bitmap.GetPixel($x, $y); $p.R -eq 0 -and $p.G -eq 0 -and $p.B -eq 0 }
+    # Each band, if black, and the strip of the client area beside it that is stretched over it.
+    $bands = @(
+        @{ Dest = (New-Object Drawing.Rectangle 0, $ct, $cl, ($cb - $ct)); Src = (New-Object Drawing.Rectangle $cl, $ct, 1, ($cb - $ct)); Probe = @(0, [int](($ct + $cb) / 2)) },
+        @{ Dest = (New-Object Drawing.Rectangle $cr, $ct, ($bitmap.Width - $cr), ($cb - $ct)); Src = (New-Object Drawing.Rectangle ($cr - 1), $ct, 1, ($cb - $ct)); Probe = @(($bitmap.Width - 1), [int](($ct + $cb) / 2)) },
+        @{ Dest = (New-Object Drawing.Rectangle 0, $cb, $bitmap.Width, ($bitmap.Height - $cb)); Src = (New-Object Drawing.Rectangle 0, ($cb - 1), $bitmap.Width, 1); Probe = @([int]($bitmap.Width / 2), ($bitmap.Height - 1)) }
+    )
+    $g = [Drawing.Graphics]::FromImage($bitmap)
+    $g.InterpolationMode = 'NearestNeighbor'; $g.PixelOffsetMode = 'Half'
+    foreach ($b in $bands) {
+        if ($b.Dest.Width -le 0 -or $b.Dest.Height -le 0 -or -not (Test-Black $b.Probe[0] $b.Probe[1])) { continue }
+        $strip = $bitmap.Clone($b.Src, $bitmap.PixelFormat)
+        $g.DrawImage($strip, $b.Dest, (New-Object Drawing.Rectangle 0, 0, $strip.Width, $strip.Height), [Drawing.GraphicsUnit]::Pixel)
+        $strip.Dispose()
+    }
+    $g.Dispose()
 }
 
 function Save-Window([IntPtr]$handle, [string]$path, [string[]]$highlight) {
