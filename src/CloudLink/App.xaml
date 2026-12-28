@@ -6,6 +6,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <l:FileRows />
             </ResourceDictionary.MergedDictionaries>
 
             <!--
@@ -25,6 +26,8 @@
                     <SolidColorBrush x:Key="ErrorBrush" Color="#FF6B6B" />
                     <SolidColorBrush x:Key="ActiveBrush" Color="#6AA5FF" />
                     <SolidColorBrush x:Key="IdleBrush" Color="#7F8794" />
+                    <!-- The lines between the file list's column headers (WPF's GridView drew them). -->
+                    <SolidColorBrush x:Key="ColumnLineBrush" Color="#18FFFFFF" />
                     <x:Double x:Key="AuroraOpacity">0.38</x:Double>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Light">
@@ -38,6 +41,7 @@
                     <SolidColorBrush x:Key="ErrorBrush" Color="#D13438" />
                     <SolidColorBrush x:Key="ActiveBrush" Color="#2E6BE6" />
                     <SolidColorBrush x:Key="IdleBrush" Color="#8A8F98" />
+                    <SolidColorBrush x:Key="ColumnLineBrush" Color="#29000000" />
                     <x:Double x:Key="AuroraOpacity">0.24</x:Double>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="HighContrast">
@@ -51,6 +55,7 @@
                     <SolidColorBrush x:Key="ErrorBrush" Color="{ThemeResource SystemColorHighlightColor}" />
                     <SolidColorBrush x:Key="ActiveBrush" Color="{ThemeResource SystemColorHighlightColor}" />
                     <SolidColorBrush x:Key="IdleBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <SolidColorBrush x:Key="ColumnLineBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <x:Double x:Key="AuroraOpacity">0</x:Double>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>

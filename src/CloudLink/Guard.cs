@@ -14,10 +14,14 @@ static class Guard
     /// <summary>The window message boxes belong to; zero until the main window exists.</summary>
     public static IntPtr Owner { get; set; }
 
+    /// <summary>Set once the main window has closed: work still finishing then is logged, never shown.</summary>
+    public static bool Quiet { get; set; }
+
     /// <summary>Logs the fault and tells the user, in the words WPF used: the exception's message.</summary>
     public static void Report(Exception ex)
     {
         Log.Write("Unhandled: " + ex);
+        if (Quiet) return;
         try { Native.ShowError(Owner, ex.Message); }
         catch (Exception inner) { Log.Write("Could not show the fault: " + inner.Message); }
     }

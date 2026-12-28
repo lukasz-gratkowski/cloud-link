@@ -1,0 +1,36 @@
+<ResourceDictionary x:Class="CloudLink.FileRows"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:l="using:CloudLink"
+                    xmlns:core="using:CloudLink.Core">
+    <!--
+        One row of the file list, with the column widths of MainWindow's header row: the file name takes what is
+        left (at least 180), then 90, 110 and 280, and 56 at the right where WPF kept its scroll bar.
+        It lives here rather than in MainWindow.xaml because the main window has an element named StatusText,
+        and the WinUI 2.7.2 XAML compiler fails (WMC9999) when a compiled binding's row type has a member of the
+        same name as an element in scope.
+    -->
+    <DataTemplate x:Key="FileRowTemplate" x:DataType="core:FileItem">
+        <Grid Height="42">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="180" />
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="280" />
+                <ColumnDefinition Width="56" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Margin="12,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       ToolTipService.ToolTip="{x:Bind DisplayPath}">
+                <Run Text="{x:Bind FileName}" /><Run Text="{x:Bind FolderText}" Foreground="{ThemeResource IdleBrush}" />
+            </TextBlock>
+            <TextBlock Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Text="{x:Bind SizeText, Mode=OneWay}" />
+            <ProgressBar Grid.Column="2" Style="{StaticResource RowProgress}" Width="88" Margin="18,0,0,0"
+                         HorizontalAlignment="Left" VerticalAlignment="Center" Value="{x:Bind Percent, Mode=OneWay}" />
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center"
+                        ToolTipService.ToolTip="{x:Bind StatusText, Mode=OneWay}">
+                <l:StatusDot Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" Kind="{x:Bind Kind, Mode=OneWay}" />
+                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" TextTrimming="CharacterEllipsis" MaxWidth="240" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

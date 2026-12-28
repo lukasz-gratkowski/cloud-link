@@ -1,13 +1,295 @@
 <Window x:Class="CloudLink.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:l="using:CloudLink">
-    <Grid x:Name="Root" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
-        <UserControl Foreground="{ThemeResource TextBrush}">
-            <StackPanel Margin="24" Spacing="12">
-                <l:Logo Width="40" Height="40" HorizontalAlignment="Left" />
-                <TextBlock x:Name="VersionText" Text="{l:Loc Key=Main_Status_Ready}" />
-            </StackPanel>
+        xmlns:l="using:CloudLink"
+       >
+    <!--
+        Title ("CloudLink", or "NN% - CloudLink" while downloading), size (980 x 800, at least 760 x 600, centred on
+        the screen) and icon are set in code. Links and text can be dropped anywhere on the window.
+    -->
+    <Grid x:Name="Root" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" KeyboardAcceleratorPlacementMode="Hidden"
+          AllowDrop="True" DragOver="Root_DragOver" Drop="Root_Drop">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="F1" Invoked="Help_Invoked" />
+            <KeyboardAccelerator Key="Escape" Invoked="Stop_Invoked" />
+            <KeyboardAccelerator Key="Enter" Invoked="Enter_Invoked" />
+        </Grid.KeyboardAccelerators>
+
+        <!-- Passes the text colour down to every text, as WPF's TextElement.Foreground on the panel did. -->
+        <UserControl Foreground="{ThemeResource TextBrush}" IsTabStop="False">
+            <Grid>
+                <!-- Soft brand light behind the header. It only moves while a download is running. -->
+                <Grid IsHitTestVisible="False" Opacity="{ThemeResource AuroraOpacity}">
+                    <Ellipse Width="640" Height="640" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-200,-330,0,0">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Offset="0" Color="#B32E7BFF" />
+                                <GradientStop Offset="1" Color="#002E7BFF" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="AuroraA" />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <Ellipse Width="600" Height="600" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-300,-180,0">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Offset="0" Color="#B37B4DFF" />
+                                <GradientStop Offset="1" Color="#007B4DFF" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="AuroraB" />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Grid>
+
+                <Grid x:Name="Body" Margin="24,18,24,24">
+                    <Grid.RenderTransform>
+                        <TranslateTransform x:Name="BodyShift" />
+                    </Grid.RenderTransform>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- 1. Identity on the left, accounts and help on the right -->
+                    <Grid Grid.Row="0" Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="MicrosoftButton" Style="{StaticResource GhostButton}" Click="Microsoft_Click" Margin="0,0,8,0" TabIndex="20">
+                                <StackPanel Orientation="Horizontal">
+                                    <l:StatusDot x:Name="MicrosoftDot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="MicrosoftText" Text="{l:Loc Key=Main_Account_MicrosoftSignIn}" MaxWidth="220" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="GoogleButton" Style="{StaticResource GhostButton}" Click="Google_Click" Margin="0,0,8,0" TabIndex="21">
+                                <StackPanel Orientation="Horizontal">
+                                    <l:StatusDot x:Name="GoogleDot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="GoogleText" Text="{l:Loc Key=Main_Account_GoogleSetUp}" MaxWidth="220" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="HelpButton" Style="{StaticResource IconButton}" Click="Help_Click" Margin="0,0,8,0" Content="&#xE897;"
+                                    ToolTipService.ToolTip="{l:Loc Key=Main_Help_ToolTip}" AutomationProperties.Name="{l:Loc Key=Main_Help}" TabIndex="22" />
+                            <Button x:Name="SettingsButton" Style="{StaticResource IconButton}" Click="Settings_Click" Content="&#xE713;"
+                                    ToolTipService.ToolTip="{l:Loc Key=Main_Settings}" AutomationProperties.Name="{l:Loc Key=Main_Settings}" TabIndex="23" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <l:Logo Width="40" Height="40" Margin="0,0,12,0" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="CloudLink" FontSize="21" FontWeight="SemiBold" />
+                                <TextBlock x:Name="VersionText" FontSize="11.5" Opacity="0.7" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 2. What to download, where to, and the one main action -->
+                    <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.ColumnSpan="2" Style="{StaticResource Caption}" Text="{l:Loc Key=Main_SharedLink_Caption}" Margin="2,0,0,6" />
+                            <TextBox x:Name="LinksBox" Grid.Row="1" AcceptsReturn="True" TextWrapping="NoWrap" Height="62"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto" TextChanged="LinksBox_TextChanged" TabIndex="1"
+                                     AutomationProperties.Name="{l:Loc Key=Main_SharedLinks_Name}" />
+                            <TextBlock x:Name="LinksHint" Grid.Row="1" IsHitTestVisible="False" Opacity="0.65" Margin="11,6,0,0"
+                                       Text="{l:Loc Key=Main_Links_Hint}" />
+                            <Button x:Name="PasteButton" Grid.Row="1" Grid.Column="1" Style="{StaticResource GhostButton}" Click="Paste_Click"
+                                    Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Top" ToolTipService.ToolTip="{l:Loc Key=Main_Paste_ToolTip}"
+                                    TabIndex="2" AutomationProperties.Name="{l:Loc Key=Main_Paste_Name}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE77F;" Margin="0,2,8,0" />
+                                    <TextBlock Text="{l:Loc Key=Main_Paste}" />
+                                </StackPanel>
+                            </Button>
+
+                            <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,14,0,0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Caption}" Text="{l:Loc Key=Main_SaveTo_Caption}" Margin="2,0,0,6" />
+                                <TextBox x:Name="DestinationBox" Grid.Row="1" VerticalAlignment="Center"
+                                         AutomationProperties.Name="{l:Loc Key=Main_Destination_Name}" TabIndex="3" />
+                                <Button x:Name="BrowseButton" Grid.Row="1" Grid.Column="1" Style="{StaticResource GhostButton}" Click="Browse_Click"
+                                        Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Center" ToolTipService.ToolTip="{l:Loc Key=Main_Browse_ToolTip}"
+                                        TabIndex="4" AutomationProperties.Name="{l:Loc Key=Main_Browse_Name}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE8B7;" Margin="0,2,8,0" />
+                                        <TextBlock Text="{l:Loc Key=Main_Browse}" />
+                                    </StackPanel>
+                                </Button>
+                                <Grid Grid.Row="1" Grid.Column="2" Margin="18,0,0,0" MinWidth="168">
+                                    <!-- Enter presses it from anywhere but the link box (WPF's IsDefault); see Enter_Invoked. -->
+                                    <Button x:Name="StartButton" Style="{StaticResource PrimaryButton}" Click="Start_Click" TabIndex="5"
+                                            AutomationProperties.Name="{Binding Text, ElementName=StartText}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE896;" Margin="0,3,10,0" />
+                                            <TextBlock x:Name="StartText" Text="{l:Loc Key=Main_Download}" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="CancelButton" Style="{StaticResource GhostButton}" Click="Cancel_Click" Height="44"
+                                            Visibility="Collapsed" ToolTipService.ToolTip="{l:Loc Key=Main_Stop_ToolTip}"
+                                            TabIndex="5" AutomationProperties.Name="{l:Loc Key=Main_Stop}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE71A;" Margin="0,2,10,0" />
+                                            <TextBlock Text="{l:Loc Key=Main_Stop}" FontSize="15" FontWeight="SemiBold" />
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- 3. What is happening right now -->
+                    <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,0,0,14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid x:Name="Badge" Width="68" Height="68" Margin="0,0,18,0" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <ScaleTransform x:Name="BadgeScale" />
+                                </Grid.RenderTransform>
+                                <l:StatusDot x:Name="BadgeFill" Kind="track" />
+                                <TextBlock x:Name="BadgeGlyph" FontFamily="{StaticResource IconFont}" FontSize="26" Text="&#xE896;"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <TextBlock x:Name="PercentText" FontSize="20" FontWeight="SemiBold" Visibility="Collapsed"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Text="0%" />
+                                <Path x:Name="CheckMark" Data="M20,35 L30,45 L49,24" Stroke="White" StrokeThickness="5" Visibility="Collapsed"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeDashArray="10 10" StrokeDashOffset="0" />
+                            </Grid>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="StatusText" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"
+                                           Text="{l:Loc Key=Main_Status_Ready}" AutomationProperties.LiveSetting="Polite" />
+                                <TextBlock x:Name="DetailText" Margin="0,3,0,0" Opacity="0.78" TextWrapping="Wrap"
+                                           Text="{l:Loc Key=Main_Status_PasteHint}" />
+                                <l:BrandProgressBar x:Name="OverallBar" Style="{StaticResource BrandProgress}" Margin="0,12,0,0"
+                                                    AutomationProperties.Name="{l:Loc Key=Main_OverallProgress_Name}" />
+                                <StackPanel x:Name="StatsPanel" Orientation="Horizontal" Margin="0,10,0,0" Visibility="Collapsed">
+                                    <Ellipse Width="8" Height="8" Fill="{ThemeResource OkBrush}" VerticalAlignment="Center" Margin="0,1,6,0" />
+                                    <TextBlock x:Name="StatDone" Margin="0,0,18,0" />
+                                    <Ellipse Width="8" Height="8" Fill="{ThemeResource ActiveBrush}" VerticalAlignment="Center" Margin="0,1,6,0" />
+                                    <TextBlock x:Name="StatLeft" Margin="0,0,18,0" />
+                                    <Ellipse Width="8" Height="8" Fill="{ThemeResource ErrorBrush}" VerticalAlignment="Center" Margin="0,1,6,0" />
+                                    <TextBlock x:Name="StatProblems" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Button x:Name="OpenFolderButton" Grid.Column="2" Style="{StaticResource GhostButton}" Click="OpenFolder_Click"
+                                    Margin="18,0,0,0" VerticalAlignment="Center" ToolTipService.ToolTip="{l:Loc Key=Main_OpenFolder_ToolTip}"
+                                    TabIndex="6" AutomationProperties.Name="{l:Loc Key=Main_OpenFolder_Name}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE838;" Margin="0,2,8,0" />
+                                    <TextBlock Text="{l:Loc Key=Main_OpenFolder}" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- 4. Every file, with a way to see only what needs attention -->
+                    <Border Grid.Row="3" Style="{StaticResource Card}" Padding="8,12,8,8">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid Margin="12,0,8,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="1" CornerRadius="10" Padding="3" Background="{ThemeResource TrackBrush}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton x:Name="FilterAll" Style="{StaticResource Segment}" GroupName="Filter" IsChecked="True" Click="Filter_Click"
+                                                     Content="{l:Loc Key=Main_Filter_All}" TabIndex="7" />
+                                        <RadioButton x:Name="FilterActive" Style="{StaticResource Segment}" GroupName="Filter" Click="Filter_Click"
+                                                     Content="{l:Loc Key=Main_Filter_InProgress}" TabIndex="8" />
+                                        <RadioButton x:Name="FilterProblems" Style="{StaticResource Segment}" GroupName="Filter" Click="Filter_Click"
+                                                     Content="{l:Loc Key=Main_Filter_Problems}" TabIndex="9" />
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock x:Name="CountText" Style="{StaticResource Caption}" Text="{l:Loc Key=Main_Files_Caption}" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <!--
+                                WPF's GridView had the column headers inside the list; WinUI has no column view, so a header row
+                                with the same widths sits above a plain ListView whose rows use them too: the file name takes
+                                what is left (at least 180), then 90, 110 and 280, and 56 at the right where WPF kept its
+                                scroll bar (the rows: FileRows.xaml). Columns cannot be dragged wider or moved in this version.
+                            -->
+                            <Grid Grid.Row="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid x:Name="ColumnHeaders" Height="34">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition x:Name="FileColumn" Width="*" MinWidth="180" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="280" />
+                                        <ColumnDefinition Width="56" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{l:Loc Key=Main_Column_File}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                    <Rectangle Grid.Column="1" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
+                                    <TextBlock Grid.Column="1" Text="{l:Loc Key=Main_Column_Size}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                    <Rectangle Grid.Column="2" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{l:Loc Key=Main_Column_Progress}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                    <Rectangle Grid.Column="3" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
+                                    <TextBlock Grid.Column="3" Text="{l:Loc Key=Main_Column_Status}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                    <Rectangle Grid.Column="4" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
+                                </Grid>
+
+                                <ListView x:Name="FilesList" Grid.Row="1" Background="Transparent" BorderThickness="0" SelectionMode="Single"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollMode="Disabled"
+                                          AutomationProperties.Name="{l:Loc Key=Main_Files_Name}" TabIndex="10"
+                                          ItemTemplate="{StaticResource FileRowTemplate}">
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                            <Setter Property="Padding" Value="0" />
+                                            <Setter Property="Margin" Value="0" />
+                                            <Setter Property="MinHeight" Value="42" />
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                </ListView>
+                            </Grid>
+
+                            <!-- Shown until a link has been looked through -->
+                            <StackPanel x:Name="EmptyState" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
+                                <l:Logo Width="56" Height="56" Opacity="0.85" />
+                                <TextBlock Text="{l:Loc Key=Main_Empty_Title}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,4" />
+                                <TextBlock Opacity="0.75" TextAlignment="Center" LineHeight="20" Text="{l:Loc Key=Main_Empty_Detail}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
         </UserControl>
     </Grid>
 </Window>
