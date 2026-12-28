@@ -176,8 +176,12 @@ public sealed partial class MainWindow : Window
 
     async void Browse_Click(object sender, RoutedEventArgs e) => await Guard.RunAsync(async () =>
     {
+        // The dialog runs a message loop of its own; it opens once the click has been dealt with.
+        await Task.Yield();
         var picker = new FolderPicker(AppWindow.Id) { Title = L.T("Main_Browse_DialogTitle") };
+        // Where WPF's dialog started: the folder in the box, or (as the prototype did) Downloads.
         if (Directory.Exists(DestinationBox.Text)) picker.SuggestedFolder = DestinationBox.Text;
+        else picker.SuggestedStartLocation = PickerLocationId.Downloads;
         if (await picker.PickSingleFolderAsync() is { } chosen) DestinationBox.Text = chosen.Path;
     });
 
