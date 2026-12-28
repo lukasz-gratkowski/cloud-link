@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Media;
+using CloudLink.Core;
 using Microsoft.Win32;
 
 namespace CloudLink;
@@ -10,9 +11,7 @@ namespace CloudLink;
 /// </summary>
 public static class Theme
 {
-    const string PersonalizeKey = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
-
-    public static bool IsDark => Equals(Registry.GetValue(PersonalizeKey, "AppsUseLightTheme", 1), 0);
+    public static bool IsDark => WindowsTheme.IsDark;
 
     /// <summary>False when the user has turned animations off in Windows, or over a remote session.</summary>
     public static bool Motion => !Still && SystemParameters.ClientAreaAnimation && !SystemParameters.IsRemoteSession;

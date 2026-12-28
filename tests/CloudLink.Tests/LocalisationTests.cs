@@ -23,21 +23,49 @@ public sealed class LocalisationTests
         throw new InvalidOperationException("CloudLink.sln not found above " + AppContext.BaseDirectory);
     }
 
+    /// <summary>
+    /// A text asked for in XAML: <c>{l:Loc Main_Download}</c> (WPF) or <c>{l:Loc Key=Main_Download}</c>, the
+    /// only form the WinUI XAML compiler accepts.
+    /// </summary>
+    static readonly Regex XamlUse = new(@"\{l:Loc\s+(?:Key\s*=\s*)?([A-Za-z0-9_]+)\s*\}");
+
+    /// <summary>Source files of every project under src, without build output.</summary>
+    static IEnumerable<string> Sources(string pattern) =>
+        Directory.EnumerateFiles(Path.Combine(Root, "src"), pattern, SearchOption.AllDirectories)
+            .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)
+                     && !f.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar));
+
     /// <summary>Each key the source asks for, and how: T (as it is), F (with values), P (by a count) or X (XAML).</summary>
     static List<(string Key, char How, string File)> Uses()
     {
         var uses = new List<(string, char, string)>();
-        string src = Path.Combine(Root, "src", "CloudLink");
-        foreach (string file in Directory.EnumerateFiles(src, "*.cs", SearchOption.AllDirectories)
-                     .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)
-                              && !f.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar)))
+        foreach (string file in Sources("*.cs"))
             foreach (Match m in Regex.Matches(File.ReadAllText(file), @"\bL\.(T|F|P)\(\s*""([A-Za-z0-9_]+)"""))
                 uses.Add((m.Groups[2].Value, m.Groups[1].Value[0], Path.GetFileName(file)));
-        foreach (string file in Directory.EnumerateFiles(src, "*.xaml", SearchOption.AllDirectories)
-                     .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)))
-            foreach (Match m in Regex.Matches(File.ReadAllText(file), @"\{l:Loc\s+([A-Za-z0-9_]+)\s*\}"))
+        foreach (string file in Sources("*.xaml"))
+            foreach (Match m in XamlUse.Matches(File.ReadAllText(file)))
                 uses.Add((m.Groups[1].Value, 'X', Path.GetFileName(file)));
         return uses;
+    }
+
+    [Theory]
+    [InlineData("""<TextBlock Text="{l:Loc Main_Download}"/>""")]
+    [InlineData("""<TextBlock Text="{l:Loc Key=Main_Download}"/>""")]
+    [InlineData("""<TextBlock Text="{l:Loc  Key = Main_Download }"/>""")]
+    public void A_text_asked_for_in_XAML_is_found_in_either_form(string xaml)
+    {
+        Assert.Equal("Main_Download", Assert.Single(XamlUse.Matches(xaml)).Groups[1].Value);
+    }
+
+    [Fact]
+    public void The_texts_are_in_the_core_library_under_their_usual_names()
+    {
+        var core = typeof(L).Assembly;
+        Assert.Equal("CloudLink.Core", core.GetName().Name);
+        string[] files = ["Core", "Dialogs", "Main", "Providers"];
+        Assert.Equal(files.Select(f => $"CloudLink.Resources.{f}.resources"), core.GetManifestResourceNames().Order(StringComparer.Ordinal));
+        var polish = core.GetSatelliteAssembly(System.Globalization.CultureInfo.GetCultureInfo("pl"));
+        Assert.Equal(files.Select(f => $"CloudLink.Resources.{f}.pl.resources"), polish.GetManifestResourceNames().Order(StringComparer.Ordinal));
     }
 
     static readonly List<(string File, string Key, string English, string? Polish)> Texts = L.All().ToList();

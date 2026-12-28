@@ -11,6 +11,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudLink.Tests", "tests\CloudLink.Tests\CloudLink.Tests.csproj", "{FC9F7AB5-D298-4FB1-9D11-DB0F48915E45}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudLink.Core", "src\CloudLink.Core\CloudLink.Core.csproj", "{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,18 @@ Global
 		{FC9F7AB5-D298-4FB1-9D11-DB0F48915E45}.Release|x64.Build.0 = Release|Any CPU
 		{FC9F7AB5-D298-4FB1-9D11-DB0F48915E45}.Release|x86.ActiveCfg = Release|Any CPU
 		{FC9F7AB5-D298-4FB1-9D11-DB0F48915E45}.Release|x86.Build.0 = Release|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Debug|x64.Build.0 = Debug|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Debug|x86.Build.0 = Debug|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Release|x64.ActiveCfg = Release|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Release|x64.Build.0 = Release|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Release|x86.ActiveCfg = Release|Any CPU
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -52,5 +66,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{79D97038-AAC8-4EFA-8C7F-7D6B1D065CDC} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{FC9F7AB5-D298-4FB1-9D11-DB0F48915E45} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{B7DBE1D2-1724-45CA-8B0F-4CB3AD100CCB} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

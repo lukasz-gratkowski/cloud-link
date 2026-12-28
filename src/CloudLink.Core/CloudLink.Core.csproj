@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Everything in CloudLink that is not window code: the download engine, the cloud services, sign-in,
+    settings, the log and the texts in both languages. No UI framework, so the window project on top of it
+    can change without touching any of this, and the tests need nothing but this library.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Keeps the texts' resource names CloudLink.Resources.Main and so on, which Core\Loc.cs asks for. -->
+    <RootNamespace>CloudLink</RootNamespace>
+    <AssemblyName>CloudLink.Core</AssemblyName>
+    <Company>AMG Cloud Engineering</Company>
+    <Authors>AMG Cloud Engineering</Authors>
+    <Description>The download engine, cloud services, sign-in and texts of CloudLink</Description>
+    <Copyright>Copyright (c) 2026 AMG Cloud Engineering</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Product>CloudLink</Product>
+    <IsPackable>false</IsPackable>
+    <!-- English is built in; Polish comes as the satellite assembly pl\CloudLink.Core.resources.dll. -->
+    <SatelliteResourceLanguages>en;pl</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- DPAPI for the stored sign-ins and Google secrets; outside WPF it is not part of the shared framework. -->
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Read back by Settings.BuiltInMicrosoftClientId. -->
+    <AssemblyMetadata Include="MicrosoftClientId" Value="$(CloudLinkMicrosoftClientId)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CloudLink.Tests" />
+    <InternalsVisibleTo Include="CloudLink" />
+  </ItemGroup>
+
+</Project>

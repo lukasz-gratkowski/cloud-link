@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\CloudLink\CloudLink.csproj" />
+    <ProjectReference Include="..\..\src\CloudLink.Core\CloudLink.Core.csproj" />
     <Using Include="Xunit" />
   </ItemGroup>
 

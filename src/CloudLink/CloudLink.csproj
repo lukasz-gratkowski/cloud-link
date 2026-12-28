@@ -16,7 +16,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Product>CloudLink</Product>
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
-    <!-- English is built in; Polish comes as a satellite assembly, with .NET's and WPF's own Polish texts. -->
+    <!-- CloudLink's own texts are in CloudLink.Core; this keeps .NET's and WPF's own Polish texts beside them. -->
     <SatelliteResourceLanguages>en;pl</SatelliteResourceLanguages>
   </PropertyGroup>
 
@@ -25,12 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Read back by Settings.BuiltInMicrosoftClientId. -->
-    <AssemblyMetadata Include="MicrosoftClientId" Value="$(CloudLinkMicrosoftClientId)" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <InternalsVisibleTo Include="CloudLink.Tests" />
+    <ProjectReference Include="..\CloudLink.Core\CloudLink.Core.csproj" />
   </ItemGroup>
 
 </Project>
