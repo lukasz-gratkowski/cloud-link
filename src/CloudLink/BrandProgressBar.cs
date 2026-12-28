@@ -1,6 +1,8 @@
 using System.Numerics;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
 
@@ -24,6 +26,18 @@ public sealed partial class BrandProgressBar : ProgressBar
     public BrandProgressBar()
     {
         RegisterPropertyChangedCallback(IsIndeterminateProperty, (_, _) => Update());
+    }
+
+    /// <summary>
+    /// While the bar is indeterminate, WinUI's own peer puts an English "Busy" in front of the name, with no space
+    /// ("BusyOverall progress", "BusyPostęp ogólny"). Screen readers get the name alone, as WPF gave it.
+    /// </summary>
+    protected override AutomationPeer OnCreateAutomationPeer() => new NamePeer(this);
+
+    sealed partial class NamePeer(BrandProgressBar owner) : ProgressBarAutomationPeer(owner)
+    {
+        protected override string GetNameCore() =>
+            AutomationProperties.GetName(Owner) is { Length: > 0 } name ? name : base.GetNameCore();
     }
 
     /// <summary>Whether the highlight travels (WPF's Tag="active").</summary>
