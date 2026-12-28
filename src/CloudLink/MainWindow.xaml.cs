@@ -127,7 +127,8 @@ public sealed partial class MainWindow : Window
 
     async void OfferClipboardLink() => await Guard.RunAsync(async () =>
     {
-        if (_busy || LinksBox.Text.Trim().Length > 0) return;
+        // The demo shows sample data only: a real link on the clipboard must never reach a documentation picture.
+        if (App.Demo || _busy || LinksBox.Text.Trim().Length > 0) return;
         string? text = (await ClipboardTextAsync())?.Trim();
         if (text is null || _busy || LinksBox.Text.Trim().Length > 0) return;
         if (text.Length is 0 or > 4000 || text.GetHashCode() == _lastClipboardOffer) return;
