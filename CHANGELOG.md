@@ -14,6 +14,16 @@ Work towards moving the window from WPF to WinUI 3 (Windows App SDK 2.7.2). Noth
 - The rows of the file list are now updated only by the window's 250 ms timer, for every row that changed
   since the last tick; the download threads no longer send change notifications of their own, which WinUI
   does not allow.
+- The main window, Help and Settings are now WinUI 3 windows. Texts, sizes, switches, the single running copy
+  (which still finds and wakes an older CloudLink or the Store one), the questions, the keyboard keys and the
+  documentation pictures' demo states are as before. Help and Settings are still windows of their own, modal
+  over the main window.
+- Small differences that come with WinUI: the focus ring shows when moving with the keyboard, not after a
+  click; a list's scroll bar shows when the pointer is over the list; the overall progress bar steps four
+  times a second instead of gliding; buttons keep the usual pointer; columns of the file list can no longer
+  be dragged wider or moved; tooltips do not show on buttons that are turned off; `--software` is accepted
+  but has no effect; `--light` and `--dark` no longer override a high-contrast theme.
+- WinUI's own texts, such as the menu of a text box, follow the language CloudLink speaks.
 
 ## [1.5.1] - 2026-12-17
 
