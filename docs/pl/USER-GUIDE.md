@@ -23,7 +23,10 @@ English: [CloudLink user guide](../USER-GUIDE.md)
   podpisuje i sam ją aktualizuje.
 - **GitHub**: pobierz plik `CloudLink.exe` z
   [najnowszego wydania](https://github.com/lukasz-gratkowski/cloud-link/releases/latest). To jeden plik, którego
-  nie trzeba instalować; zobacz też [Sprawdzanie pobranego pliku](#sprawdzanie-pobranego-pliku).
+  nie trzeba instalować; zobacz też [Sprawdzanie pobranego pliku](#sprawdzanie-pobranego-pliku). Przy pierwszym
+  uruchomieniu nowej wersji program rozpakowuje się do folderu plików tymczasowych (około 150 MB), dlatego to
+  uruchomienie trwa około 5 sekund, a każde kolejne około sekundy. Zobacz
+  [Gdzie CloudLink przechowuje dane](#gdzie-cloudlink-przechowuje-dane).
 
 ## Okno programu
 
@@ -38,6 +41,10 @@ Od góry do dołu:
 3. **Stan**: co się teraz dzieje, czyli postęp ogólny, szybkość, pozostały czas oraz liczba plików gotowych,
    pozostałych do pobrania i z problemami.
 4. **Pliki**: wszystkie pliki, każdy z własnym postępem i stanem. Filtry **W toku** i **Problemy** zawężają listę.
+
+Tekst w oknie ma rozmiar ustawiony w systemie Windows (Ustawienia → Ułatwienia dostępu → Rozmiar tekstu). Przy
+większym tekście kolumny Rozmiar i Postęp stają się szersze, a pole na link powiększa się tak, żeby tekst się
+w nim zmieścił.
 
 ## Język
 
@@ -352,6 +359,7 @@ a w pliku jest zapisana małymi. Więcej o podpisie przeczytasz w dokumencie
 | **Google hasn't verified this app** w przeglądarce | To normalne przy własnym projekcie w stanie *Testing*. Kliknij **Continue**. |
 | Przeglądarka otwiera logowanie do Google, choć CloudLink był już zalogowany | W stanie *Testing* logowanie w Google jest ważne siedem dni. Zaloguj się ponownie. |
 | Pobieranie dokumentu Google kończy się błędem *too large to be exported* (za duży do wyeksportowania) | Dokumenty większe niż 10 MB da się wyeksportować tylko po zalogowaniu, a nie z kluczem API. |
+| `CloudLink.exe` pokazuje okno dopiero po kilku sekundach | To normalne przy pierwszym uruchomieniu nowej wersji: program najpierw się rozpakowuje (zobacz [Gdzie CloudLink przechowuje dane](#gdzie-cloudlink-przechowuje-dane)). Każde kolejne uruchomienie trwa około sekundy. |
 | Przy uruchamianiu CloudLink Windows pokazuje *Nieznany wydawca* (*Unknown publisher*) | Zobacz [Sprawdzanie pobranego pliku](#sprawdzanie-pobranego-pliku). |
 | Windows blokuje CloudLink i nie proponuje opcji **Uruchom mimo to** | W systemie Windows 11 jest włączona Inteligentna kontrola aplikacji (Smart App Control). Zobacz [Sprawdzanie pobranego pliku](#sprawdzanie-pobranego-pliku). |
 | Coś innego | Kliknij **Pomoc → Otwórz dziennik**. Dziennik pokazuje, co się stało, razem z treścią błędu zwróconą przez usługę. |
@@ -379,3 +387,20 @@ W folderze są:
 Usunięcie folderu przywraca CloudLink do stanu początkowego. CloudLink oznacza pobrane pliki jako pochodzące
 z internetu, tak samo jak robią to przeglądarki, więc Windows i Office stosują przy ich otwieraniu zwykłe środki
 ostrożności.
+
+### Rozpakowany program (`CloudLink.exe` z serwisu GitHub)
+
+Plik `CloudLink.exe` zawiera cały program. Przy pierwszym uruchomieniu danej wersji rozpakowuje się do folderu
+`%TEMP%\.net\CloudLink`, a dokładniej do jego podfolderu o nazwie złożonej z 12 znaków, i stamtąd działa. Każda
+wersja ma osobny podfolder (około 150 MB). Kopia, której nazwę zmieniła przeglądarka, na przykład
+`CloudLink (1).exe`, rozpakowuje się zamiast tego do folderu `%TEMP%\.net\CloudLink (1)`. W tych folderach nie
+ma ustawień ani sesji logowania.
+
+Kilka sekund po uruchomieniu CloudLink usuwa foldery, które zostawiły tam inne wersje. Folder, który jest
+w użyciu albo w którym coś zapisano w ciągu ostatnich dziesięciu minut, zostaje do któregoś z kolejnych
+uruchomień.
+
+Aby samodzielnie usunąć rozpakowany program, zamknij CloudLink i usuń folder `%TEMP%\.net\CloudLink` (oraz
+folder `CloudLink (1)` obok niego, jeśli taki jest). Przy następnym uruchomieniu program rozpakuje się ponownie.
+Wersja ze sklepu Microsoft Store niczego nie rozpakowuje: instaluje ją Windows, a gdy odinstalujesz CloudLink,
+Windows ją usuwa.

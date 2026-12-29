@@ -41,7 +41,9 @@ po drugim, wznawia wszystko, co zostało przerwane, i sprawdza każdy plik, zani
    Microsoft Store podpisuje program i dba o jego aktualizacje. Możesz też pobrać plik `CloudLink.exe`
    z [najnowszego wydania](../../releases/latest) albo [skompilować go samodzielnie](#kompilowanie). To jeden
    plik, którego nie trzeba instalować; o jego podpisie i sumie kontrolnej przeczytasz w dokumencie
-   [Weryfikacja i podpisywanie](docs/SIGNING.md) (po angielsku).
+   [Weryfikacja i podpisywanie](docs/SIGNING.md) (po angielsku). Przy pierwszym uruchomieniu każdej wersji plik
+   exe rozpakowuje się do folderu `%TEMP%\.net\CloudLink` (około 150 MB), co zajmuje około 5 sekund; każde kolejne
+   uruchomienie trwa około sekundy.
 2. Uruchom program i wklej link udostępniania.
 3. Wybierz folder, w którym chcesz zapisać pliki, i kliknij **Pobierz**.
 
@@ -101,20 +103,31 @@ dokument [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (po angielsku).
 
 ## Kompilowanie
 
-Potrzebujesz systemu Windows i zestawu .NET 10 SDK.
+Potrzebujesz systemu Windows i zestawu .NET 10 SDK. Wystarczy narzędzie wiersza polecenia `dotnet`; program
+Visual Studio nie jest potrzebny.
+
+Pierwsza kompilacja pobiera pakiety NuGet zestawu Windows App SDK. Mają one około 124 MB, a po rozpakowaniu
+zajmują około 500 MB. NuGet przechowuje je w folderze `%USERPROFILE%\.nuget\packages`, a jeśli ustawiono
+zmienną środowiskową `NUGET_PACKAGES`, w folderze, który ona wskazuje. Tak można na przykład umieścić je na
+innym dysku, gdy na dysku C: brakuje miejsca.
 
 ```powershell
 .\build.ps1
 ```
 
 Ten skrypt uruchamia testy i tworzy jeden samodzielny (self-contained) plik `publish\CloudLink.exe` podpisany
-Twoim certyfikatem podpisywania kodu, a obok niego plik `SHA256SUMS.txt`. Konkretny certyfikat wskazuje
-parametr `-CertThumbprint`. Bez certyfikatu skrypt zatrzymuje się, zanim cokolwiek skompiluje: pierwszą
-kompilację podpisaną certyfikatem z podpisem własnym utworzysz poleceniem `.\build.ps1 -CreateSelfSignedCert`,
-a kompilację niepodpisaną parametrem `-NoSign`. Zobacz [docs/SIGNING.md](docs/SIGNING.md) (po angielsku).
+Twoim certyfikatem podpisywania kodu, a obok niego plik `SHA256SUMS.txt`. Plik exe ma około 65 MB i zawiera
+platformę .NET oraz zestaw Windows App SDK. Konkretny certyfikat wskazuje parametr `-CertThumbprint`. Bez
+certyfikatu skrypt zatrzymuje się, zanim cokolwiek skompiluje: pierwszą kompilację podpisaną certyfikatem
+z podpisem własnym utworzysz poleceniem `.\build.ps1 -CreateSelfSignedCert`, a kompilację niepodpisaną
+parametrem `-NoSign`. Zobacz [docs/SIGNING.md](docs/SIGNING.md) (po angielsku).
 
 Testy uruchamiają prawdziwy mechanizm pobierania i moduły obu usług, łącząc je z lokalnym serwerem, który
-zrywa połączenia, wstrzymuje transfer, ogranicza przepustowość i uszkadza dane.
+zrywa połączenia, wstrzymuje transfer, ogranicza przepustowość i uszkadza dane. Same testy uruchomisz
+poleceniem `dotnet test -c Release`. Aby wypróbować zmianę bez pakowania programu w jeden plik, skompiluj go
+poleceniem `dotnet build src\CloudLink -c Release`. Program trafi do folderu
+`src\CloudLink\bin\Release\net10.0-windows10.0.19041.0\win-x64\`; uruchom stamtąd plik `CloudLink.exe`, nie
+zmieniając jego nazwy ([dlaczego](docs/ARCHITECTURE.md#the-exe-and-the-store-package), po angielsku).
 
 ```powershell
 .\build-msix.ps1
@@ -122,9 +135,10 @@ zrywa połączenia, wstrzymuje transfer, ogranicza przepustowość i uszkadza da
 
 Ten skrypt tworzy zamiast tego pakiet dla sklepu Microsoft Store
 (`publish-store\CloudLink_<version>.0_x64.msix`, niepodpisany: podpisuje go Microsoft Store). Potrzebuje
-plików `makeappx.exe` i `makepri.exe` z zestawu Windows SDK, tożsamości pakietu z Partner Center zapisanej
-w pliku `store\identity.json` oraz drzewa roboczego, w którym wszystkie zmiany są zatwierdzone (commit).
-Parametr `-DryRun` pozwala wypróbować kompilację z wymyśloną tożsamością. Zobacz
+plików `makeappx.exe` i `makepri.exe` z zestawu Windows SDK albo ich kopii z pakietu NuGet
+`Microsoft.Windows.SDK.BuildTools`, pobieranego podczas kompilacji. Potrzebuje też tożsamości pakietu z Partner
+Center zapisanej w pliku `store\identity.json` oraz drzewa roboczego, w którym wszystkie zmiany są
+zatwierdzone (commit). Parametr `-DryRun` pozwala wypróbować kompilację z wymyśloną tożsamością. Zobacz
 [docs/STORE.md](docs/STORE.md) (po angielsku).
 
 ## Licencja
