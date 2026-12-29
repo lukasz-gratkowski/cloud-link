@@ -1,4 +1,4 @@
-# The CloudLink mark, drawn as vectors (the same geometry as LogoImage in App.xaml).
+# The CloudLink mark, drawn as vectors (the same geometry as src\CloudLink\Logo.xaml).
 # Dot-sourced by make-icon.ps1 and make-store-assets.ps1 so every size is drawn, never resampled.
 Add-Type -AssemblyName System.Drawing
 

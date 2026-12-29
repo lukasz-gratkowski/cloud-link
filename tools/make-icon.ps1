@@ -1,4 +1,4 @@
-# Draws the CloudLink mark (the same geometry as LogoImage in App.xaml) and writes
+# Draws the CloudLink mark (the same geometry as src\CloudLink\Logo.xaml) and writes
 # src\CloudLink\Assets\CloudLink.ico with every size Windows asks for, plus a 256 px PNG.
 $ErrorActionPreference = 'Stop'
 
