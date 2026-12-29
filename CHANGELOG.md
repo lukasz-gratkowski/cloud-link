@@ -5,41 +5,56 @@ and versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
-Work towards moving the window from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing here is released yet.
+CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing here is released yet.
 
 ### Changed
-- Everything that is not window code (the download engine, the cloud services, sign-in, settings, the log and
-  the texts in both languages) moved into a library of its own, `src/CloudLink.Core`, which uses no UI
-  framework. The tests now build against it alone. The window, its texts and its behaviour are unchanged.
-- The rows of the file list are now updated only by the window's 250 ms timer, for every row that changed
-  since the last tick; the download threads no longer send change notifications of their own, which WinUI
-  does not allow.
 - The main window, Help and Settings are now WinUI 3 windows. Texts, sizes, switches, the single running copy
   (which still finds and wakes an older CloudLink or the Store one), the questions, the keyboard keys and the
   documentation pictures' demo states are as before. Help and Settings are still windows of their own, modal
   over the main window.
 - Small differences that come with WinUI: the focus ring shows when moving with the keyboard, not after a
-  click; a list's scroll bar shows when the pointer is over the list; the overall progress bar steps four
-  times a second instead of gliding; buttons keep the usual pointer; columns of the file list can no longer
-  be dragged wider or moved; tooltips do not show on buttons that are turned off; `--software` is accepted
-  but has no effect; `--light` and `--dark` no longer override a high-contrast theme.
+  click; scroll bars show when the pointer is over them; the overall progress bar steps four times a second
+  instead of gliding; the glow round the main button is drawn a little differently; buttons keep the usual
+  pointer; tooltips do not show on buttons that are turned off; `--software` (drawing without the graphics
+  card, which only WPF had) is accepted but has no effect; `--light` and `--dark` no longer override a
+  high-contrast theme.
+- For now, the columns of the file list can no longer be dragged wider or moved.
+- For screen readers the file list is now a list of rows, not a table. Each row is still read as its path and
+  its status, but Narrator can no longer move through the list column by column or read a column heading with
+  each cell.
 - WinUI's own texts, such as the menu of a text box, follow the language CloudLink speaks.
 - Text follows the Windows text size (Settings, Accessibility, Text size), which 1.5.1 ignored. With larger
   text, the Size and Progress columns of the file list widen to fit, and the link box grows to keep room for
   two lines, so its hint can wrap instead of being cut off; at the usual size nothing moves.
-- `CloudLink.exe` from `build.ps1` is still one file, now 65 MB instead of 59 MB. On its first start it
-  unpacks itself to `%TEMP%\.net\CloudLink` (about 150 MB, once for each version), which makes that start
-  take 3 to 5 seconds; later starts take about 1 second. It also removes the folders that other versions
-  left there, unless one of them is in use; when `DOTNET_BUNDLE_EXTRACT_BASE_DIR` makes .NET unpack it
-  somewhere else, nothing is removed. A copy renamed by a browser, such as `CloudLink (1).exe`, starts
-  normally.
-- The Store package carries the windows and WinUI's texts in its resource index, and `build-msix.ps1` checks
-  that the index holds every window and WinUI's Polish texts before it packs anything. When the
-  `NUGET_PACKAGES` environment variable is set, the script looks there for the Windows SDK tools.
-- `tools\screenshots.ps1` takes the pictures from the WinUI build, cut to the window's visible frame (1452 by
-  1163 pixels at 150 % instead of 1470 by 1172), and no longer passes `--software`.
+- `CloudLink.exe` from `build.ps1` is still one file that needs nothing installed, now 65 MB instead of 59 MB.
+  The first time a version starts, it unpacks itself to `%TEMP%\.net\CloudLink` (about 150 MB, once for each
+  version), which makes that start take about 5 seconds; later starts take about 1 second. A few seconds after
+  it starts, it removes the folders that other versions left there, those of 1.x included, except one that is
+  in use or was written in the last ten minutes. It removes only folders that hold a CloudLink build's files,
+  and when `DOTNET_BUNDLE_EXTRACT_BASE_DIR` makes .NET unpack it somewhere else, it removes nothing. A copy
+  renamed by a browser, such as `CloudLink (1).exe`, starts normally. The user guide says where the folder is
+  and how to remove it.
+- The Store package carries .NET and the Windows App SDK runtime inside it, as it carried .NET before, so
+  Windows installs nothing else for it. It holds the windows and WinUI's texts in its resource index, and
+  `build-msix.ps1` checks that the index holds every window and WinUI's Polish texts before it packs anything.
+  When the `NUGET_PACKAGES` environment variable is set, the script looks there for the Windows SDK tools. The
+  Store justification for `runFullTrust` names WinUI 3.
 - In demo mode CloudLink no longer takes a link from the clipboard, so a real link cannot end up in a
   documentation picture.
+- Building from source: the first build downloads the Windows App SDK's NuGet packages (about 124 MB, about
+  500 MB once unpacked). The `dotnet` command line is still all it takes.
+- `tools\screenshots.ps1` takes the pictures from the WinUI build, cut to the window's visible frame (1452 by
+  1163 pixels at 150 % instead of 1470 by 1172), and no longer passes `--software`.
+- Everything that is not window code (the download engine, the cloud services, sign-in, settings, the log and
+  the texts in both languages) moved into a library of its own, `src/CloudLink.Core`, which uses no UI
+  framework. The tests now build against it alone.
+- The rows of the file list are now updated only by the window's 250 ms timer, for every row that changed
+  since the last tick; the download threads no longer send change notifications of their own, which WinUI
+  does not allow.
+
+### Fixed
+- Asking CloudLink to close again while its question *CloudLink is still working. Stop and close?* is open no
+  longer opens a second question on top of the first.
 
 ## [1.5.1] - 2026-12-17
 
