@@ -242,51 +242,24 @@
                             </Grid>
 
                             <!--
-                                WPF's GridView had the column headers inside the list; WinUI has no column view, so a header row
-                                with the same widths sits above a plain ListView whose rows use them too: the file name takes
-                                what is left (at least 180), then 90, 110 and 280, and 56 at the right where WPF kept its
-                                scroll bar (the rows: FileRows.xaml). Columns cannot be dragged wider or moved in this version.
-                                Size and Progress grow when Windows' text size is raised (FitColumns).
+                                The file list as a table, as 1.5.1's GridView was: headings that can be dragged wider, narrower
+                                or to another place, and rows whose cells follow them (FileTable.cs, FileRows.xaml). The columns
+                                and their widths are set in code (MainWindow constructor, FitColumns).
                             -->
-                            <Grid Grid.Row="1">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
-                                <Grid x:Name="ColumnHeaders" Height="32">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition x:Name="FileColumn" Width="*" MinWidth="180" />
-                                        <ColumnDefinition Width="90" />
-                                        <ColumnDefinition Width="110" />
-                                        <ColumnDefinition Width="280" />
-                                        <ColumnDefinition Width="56" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{l:Loc Key=Main_Column_File}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                    <Rectangle Grid.Column="1" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
-                                    <TextBlock Grid.Column="1" Text="{l:Loc Key=Main_Column_Size}" Margin="12,0,0,0" VerticalAlignment="Center"
-                                               SizeChanged="SizeHeading_SizeChanged" />
-                                    <Rectangle Grid.Column="2" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
-                                    <TextBlock Grid.Column="2" Text="{l:Loc Key=Main_Column_Progress}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                    <Rectangle Grid.Column="3" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
-                                    <TextBlock Grid.Column="3" Text="{l:Loc Key=Main_Column_Status}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                                    <Rectangle Grid.Column="4" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
-                                </Grid>
-
-                                <ListView x:Name="FilesList" Grid.Row="1" Background="Transparent" BorderThickness="0" SelectionMode="Single"
-                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollMode="Disabled"
-                                          AutomationProperties.Name="{l:Loc Key=Main_Files_Name}" TabIndex="10"
-                                          ItemTemplate="{StaticResource FileRowTemplate}">
-                                    <ListView.ItemContainerStyle>
-                                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
-                                            <Setter Property="Padding" Value="0" />
-                                            <Setter Property="Margin" Value="0" />
-                                            <Setter Property="MinHeight" Value="42" />
-                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                            <Setter Property="VerticalContentAlignment" Value="Stretch" />
-                                        </Style>
-                                    </ListView.ItemContainerStyle>
-                                </ListView>
-                            </Grid>
+                            <l:FileTable x:Name="FilesList" Grid.Row="1" Style="{StaticResource FileTableStyle}" Background="Transparent" BorderThickness="0" SelectionMode="Single"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollMode="Disabled"
+                                         AutomationProperties.Name="{l:Loc Key=Main_Files_Name}" TabIndex="10"
+                                         ItemTemplate="{StaticResource FileRowTemplate}">
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                        <Setter Property="Padding" Value="0" />
+                                        <Setter Property="Margin" Value="0" />
+                                        <Setter Property="MinHeight" Value="42" />
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                            </l:FileTable>
 
                             <!-- Shown until a link has been looked through -->
                             <StackPanel x:Name="EmptyState" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">

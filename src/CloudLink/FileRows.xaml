@@ -4,36 +4,100 @@
                     xmlns:l="using:CloudLink"
                     xmlns:core="using:CloudLink.Core">
     <!--
-        One row of the file list, with the column widths of MainWindow's header row: the file name takes what is
-        left (at least 180), then 90, 110 and 280, and 56 at the right where WPF kept its scroll bar. When Windows'
-        text size is raised, the main window widens the Size and Progress columns of the header and of every row
-        alike (MainWindow.FitColumns).
+        The file list (FileTable.cs): a ListView with the column headings in its template, above the rows, and
+        one row per file whose cells FileTable lays out in the columns' order and widths. The file name takes
+        what is left (at least 180) until someone drags its edge; then 90, 110 and 280, and 56 at the right where
+        WPF kept its scroll bar. The headings can be dragged wider, narrower or to another place. Windows' text
+        size widens Size and Progress (MainWindow.FitColumns).
         It lives here rather than in MainWindow.xaml because the main window has an element named StatusText,
         and the WinUI 2.7.2 XAML compiler fails (WMC9999) when a compiled binding's row type has a member of the
         same name as an element in scope.
     -->
+    <Style x:Key="FileTableStyle" TargetType="l:FileTable">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="l:FileTable">
+                    <Border BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <l:ColumnHeaderRow x:Name="ColumnHeaders" Height="32" />
+                            <ScrollViewer x:Name="ScrollViewer" Grid.Row="1"
+                                          TabNavigation="{TemplateBinding TabNavigation}"
+                                          HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}"
+                                          HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                          IsHorizontalScrollChainingEnabled="{TemplateBinding ScrollViewer.IsHorizontalScrollChainingEnabled}"
+                                          VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}"
+                                          VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"
+                                          IsVerticalScrollChainingEnabled="{TemplateBinding ScrollViewer.IsVerticalScrollChainingEnabled}"
+                                          IsHorizontalRailEnabled="{TemplateBinding ScrollViewer.IsHorizontalRailEnabled}"
+                                          IsVerticalRailEnabled="{TemplateBinding ScrollViewer.IsVerticalRailEnabled}"
+                                          ZoomMode="{TemplateBinding ScrollViewer.ZoomMode}"
+                                          IsDeferredScrollingEnabled="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"
+                                          BringIntoViewOnFocusChange="{TemplateBinding ScrollViewer.BringIntoViewOnFocusChange}"
+                                          AutomationProperties.AccessibilityView="Raw">
+                                <ItemsPresenter Header="{TemplateBinding Header}" HeaderTemplate="{TemplateBinding HeaderTemplate}"
+                                                HeaderTransitions="{TemplateBinding HeaderTransitions}" Footer="{TemplateBinding Footer}"
+                                                FooterTemplate="{TemplateBinding FooterTemplate}" FooterTransitions="{TemplateBinding FooterTransitions}"
+                                                Padding="{TemplateBinding Padding}" />
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- The line at a column's right edge, as 1.5.1's GridView drew it; the edge can be dragged. -->
+    <Style x:Key="ColumnLineStyle" TargetType="Rectangle">
+        <Setter Property="Fill" Value="{ThemeResource ColumnLineBrush}" />
+    </Style>
+    <!-- While a heading is dragged: a copy of it under the pointer, and a line where it will go. -->
+    <Style x:Key="ColumnGhostStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource HoverBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style x:Key="ColumnDropStyle" TargetType="Rectangle">
+        <Setter Property="Fill" Value="{ThemeResource ActiveBrush}" />
+    </Style>
+
     <DataTemplate x:Key="FileRowTemplate" x:DataType="core:FileItem">
-        <Grid Height="42">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MinWidth="180" />
-                <ColumnDefinition Width="90" />
-                <ColumnDefinition Width="110" />
-                <ColumnDefinition Width="280" />
-                <ColumnDefinition Width="56" />
-            </Grid.ColumnDefinitions>
-            <TextBlock Margin="13,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                       ToolTipService.ToolTip="{x:Bind DisplayPath}" AutomationProperties.HelpText="{x:Bind DisplayPath}">
-                <Run Text="{x:Bind FileName}" /><Run Text="{x:Bind FolderText}" Foreground="{ThemeResource IdleBrush}" />
-            </TextBlock>
-            <TextBlock Grid.Column="1" Margin="13,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                       Text="{x:Bind SizeText, Mode=OneWay}" />
-            <ProgressBar Grid.Column="2" Style="{StaticResource RowProgress}" Width="88" Margin="19,0,0,0"
-                         HorizontalAlignment="Left" VerticalAlignment="Center" Value="{x:Bind Percent, Mode=OneWay}" />
-            <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="13,0,0,0" VerticalAlignment="Center"
-                        ToolTipService.ToolTip="{x:Bind StatusText, Mode=OneWay}">
-                <l:StatusDot Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" Kind="{x:Bind Kind, Mode=OneWay}" />
-                <TextBlock Text="{x:Bind StatusText, Mode=OneWay}" TextTrimming="CharacterEllipsis" MaxWidth="240" />
-            </StackPanel>
-        </Grid>
+        <l:RowCells Height="42">
+            <l:TableCell Column="0" ToolTipService.ToolTip="{x:Bind DisplayPath}" AutomationProperties.HelpText="{x:Bind DisplayPath}">
+                <TextBlock Margin="13,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" AutomationProperties.AccessibilityView="Raw">
+                    <Run Text="{x:Bind FileName}" /><Run Text="{x:Bind FolderText}" Foreground="{ThemeResource IdleBrush}" />
+                </TextBlock>
+            </l:TableCell>
+            <l:TableCell Column="1">
+                <TextBlock Margin="13,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Text="{x:Bind SizeText, Mode=OneWay}" AutomationProperties.AccessibilityView="Raw" />
+            </l:TableCell>
+            <l:TableCell Column="2">
+                <!-- 88 wide at 19 from the column's start, as in 1.5.1; narrower only if the column is. -->
+                <Grid Margin="19,0,3,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MaxWidth="88" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ProgressBar Style="{StaticResource RowProgress}" VerticalAlignment="Center" Value="{x:Bind Percent, Mode=OneWay}" />
+                </Grid>
+            </l:TableCell>
+            <l:TableCell Column="3" ToolTipService.ToolTip="{x:Bind StatusText, Mode=OneWay}">
+                <!-- The text gets 240 at the usual width (280 less the margins and the dot), less or more with the column. -->
+                <Grid Margin="13,0,11,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <l:StatusDot Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" Kind="{x:Bind Kind, Mode=OneWay}" />
+                    <TextBlock Grid.Column="1" Text="{x:Bind StatusText, Mode=OneWay}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left"
+                               AutomationProperties.AccessibilityView="Raw" />
+                </Grid>
+            </l:TableCell>
+        </l:RowCells>
     </DataTemplate>
 </ResourceDictionary>

@@ -30,7 +30,6 @@ public sealed partial class MainWindow : Window
     List<FileItem> _items = [];
     List<FileItem>? _listed;   // what the list shows before the All / In progress / Problems filter; null when empty
     ObservableCollection<FileItem>? _filtered;   // what In progress or Problems shows; null for All
-    GridLength _sizeColumn = new(90), _progressColumn = new(110);   // wider when Windows' text size is raised
     DownloadEngine? _engine;
     CancellationTokenSource? _cts;
     bool _busy, _downloading, _looking, _moving, _closed, _dialogOpen;
@@ -75,10 +74,18 @@ public sealed partial class MainWindow : Window
             _timer.Stop();
         };
         Root.Loaded += OnLoaded;
-        // Each row the list makes, or makes again for another file, gets the header's column widths.
-        FilesList.ContainerContentChanging += (_, e) =>
+        // The columns as in 1.5.1: the file name takes what is left (at least 180) until someone drags its edge,
+        // then Size, Progress and Status at 90, 110 and 280. Each can be dragged wider or narrower, or to another
+        // place; every start begins with these. The minimums are set by FitColumns once the headings are laid out.
+        FilesList.Columns = new TableColumns(
+            new TableColumn(0, L.T("Main_Column_File"), 180, 180, fills: true) { Id = "FileColumn" },
+            new TableColumn(1, L.T("Main_Column_Size"), 90, 40, fills: false) { Id = "SizeColumn" },
+            new TableColumn(2, L.T("Main_Column_Progress"), 110, 40, fills: false) { Id = "ProgressColumn" },
+            new TableColumn(3, L.T("Main_Column_Status"), 280, 40, fills: false) { Id = "StatusColumn" });
+        FilesList.HeadingsResized += (_, _) =>
         {
-            if (e.ItemContainer.ContentTemplateRoot is Grid row) FitRow(row);
+            FitColumns();
+            FitLinkBox();
         };
         UpdateAccountButtons();
     }
@@ -836,18 +843,6 @@ public sealed partial class MainWindow : Window
         : null;
 
     /// <summary>
-    /// The Size heading is laid out first and again whenever its text grows or shrinks, which is when Windows'
-    /// text size changes (Settings, Accessibility, Text size): then the columns and the link box are fitted to
-    /// the new size. Its width changes only because of <see cref="FitColumns"/>, so that alone is not a reason.
-    /// </summary>
-    void SizeHeading_SizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        if (e.NewSize.Height == e.PreviousSize.Height) return;
-        FitColumns();
-        FitLinkBox();
-    }
-
-    /// <summary>
     /// The link box is 62 DIPs high, as in 1.5.1: room for two lines of links, or of its hint, at Windows' usual
     /// text size. With a larger text size it grows to keep two lines, and the hint may take both.
     /// </summary>
@@ -862,36 +857,29 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// The Size and Progress columns are 90 and 110 DIPs wide, as in 1.5.1, which is enough at Windows' usual
-    /// text size. WinUI draws text larger when the text size is raised (WPF did not), so these two grow to fit
-    /// their headings and the widest size there can be, in the header and in every row alike; the file name
-    /// gives up the room. They never get narrower than in 1.5.1.
+    /// Runs when the headings are first laid out and whenever their text grows or shrinks, which is when
+    /// Windows' text size changes (Settings, Accessibility, Text size). The Size and Progress columns are 90 and
+    /// 110 DIPs wide, as in 1.5.1, which is enough at Windows' usual text size. WinUI draws text larger when the
+    /// text size is raised (WPF did not), so these two grow to fit their headings and the widest size there can
+    /// be, in the header and in every row alike; the file name gives up the room. They never get narrower than
+    /// in 1.5.1 unless someone drags them narrower, and no column can be dragged narrower than its heading.
+    /// A width someone chose is kept (TableColumns.Fit).
     /// </summary>
     void FitColumns()
     {
-        if (_closed) return;
-        TextBlock size = Heading(1), progress = Heading(2);
+        if (_closed || FilesList.HeaderRow is not { } header) return;
+        if (header.HeadingText(0) is not { } file || header.HeadingText(1) is not { } size
+            || header.HeadingText(2) is not { } progress || header.HeadingText(3) is not { } status) return;
         // 1023.99 MB is as wide as a size gets: Format.Bytes moves on to the next unit at 1024.
         double sizeWidth = Math.Max(TextWidth(size, size.Text) + 12, TextWidth(size, Format.Bytes(1_073_731_011)) + 13);
         double progressWidth = TextWidth(progress, progress.Text) + 12;
         const double gap = 4;   // between the text and the next column's line
-        _sizeColumn = new GridLength(Math.Max(90, Math.Ceiling(sizeWidth + gap)));
-        _progressColumn = new GridLength(Math.Max(110, Math.Ceiling(progressWidth + gap)));
-        FitRow(ColumnHeaders);
-        if (FilesList.ItemsPanelRoot is Panel rows)
-            foreach (var row in rows.Children)
-                if (row is SelectorItem { ContentTemplateRoot: Grid cells }) FitRow(cells);
+        double Least(TextBlock heading) => Math.Ceiling(TextWidth(heading, heading.Text) + 12 + gap);
+        FilesList.Columns.Fit(0, 180, Math.Max(180, Least(file)));
+        FilesList.Columns.Fit(1, Math.Max(90, Math.Ceiling(sizeWidth + gap)), Least(size));
+        FilesList.Columns.Fit(2, Math.Max(110, Math.Ceiling(progressWidth + gap)), Least(progress));
+        FilesList.Columns.Fit(3, 280, Least(status));
     }
-
-    /// <summary>Gives a row of the list, or the header row, the current widths of the Size and Progress columns.</summary>
-    void FitRow(Grid row)
-    {
-        row.ColumnDefinitions[1].Width = _sizeColumn;
-        row.ColumnDefinitions[2].Width = _progressColumn;
-    }
-
-    /// <summary>The header's text in a column (File 0, Size 1, Progress 2, Status 3).</summary>
-    TextBlock Heading(int column) => ColumnHeaders.Children.OfType<TextBlock>().First(t => Grid.GetColumn(t) == column);
 
     /// <summary>How wide <paramref name="text"/> is in the font of <paramref name="like"/>, at Windows' text size.</summary>
     static double TextWidth(TextBlock like, string text)
