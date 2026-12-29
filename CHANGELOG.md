@@ -27,7 +27,8 @@ Work towards moving the window from WPF to WinUI 3 (Windows App SDK 2.7.2). Noth
 - `CloudLink.exe` from `build.ps1` is still one file, now 65 MB instead of 59 MB. On its first start it
   unpacks itself to `%TEMP%\.net\CloudLink` (about 150 MB, once for each version), which makes that start
   take 3 to 5 seconds; later starts take about 1 second. It also removes the folders that other versions
-  left there, unless one of them is in use. A copy renamed by a browser, such as `CloudLink (1).exe`, starts
+  left there, unless one of them is in use; when `DOTNET_BUNDLE_EXTRACT_BASE_DIR` makes .NET unpack it
+  somewhere else, nothing is removed. A copy renamed by a browser, such as `CloudLink (1).exe`, starts
   normally.
 - The Store package carries the windows and WinUI's texts in its resource index, and `build-msix.ps1` checks
   that the index holds every window and WinUI's Polish texts before it packs anything. When the

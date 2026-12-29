@@ -28,22 +28,64 @@ public sealed class UnpackedCopiesTests : IDisposable
         return folder;
     }
 
+    /// <summary>A folder holding <paramref name="files"/>, last written at <paramref name="written"/>.</summary>
+    string Folder(string relative, DateTime written, params string[] files)
+    {
+        string folder = Path.Combine(_net, relative);
+        Directory.CreateDirectory(folder);
+        foreach (string file in files) File.WriteAllText(Path.Combine(folder, file), "x");
+        Directory.SetLastWriteTimeUtc(folder, written);
+        return folder;
+    }
+
     [Fact]
     public void Only_an_unpacked_copy_has_a_current_folder()
     {
         string unpacked = Path.Combine(_net, "CloudLink", "g2SKVx4Kq9K8");
-        Assert.Equal(unpacked, UnpackedCopies.Current(unpacked + @"\", @"D:\Downloads\CloudLink.exe"));
-        Assert.Equal(unpacked, UnpackedCopies.Current(unpacked, @"D:\Downloads\cloudlink.EXE"));
+        Assert.Equal(unpacked, UnpackedCopies.Current(unpacked + @"\", @"D:\Downloads\CloudLink.exe", _net));
+        Assert.Equal(unpacked, UnpackedCopies.Current(unpacked, @"D:\Downloads\cloudlink.EXE", _net + @"\"));
         string renamed = Path.Combine(_net, "CloudLink (1)", "qL-8nkPDysGF");
-        Assert.Equal(renamed, UnpackedCopies.Current(renamed + @"\", @"D:\Downloads\CloudLink (1).exe"));
+        Assert.Equal(renamed, UnpackedCopies.Current(renamed + @"\", @"D:\Downloads\CloudLink (1).exe", _net));
+        string usual = Path.Combine(Path.GetTempPath(), ".net", "CloudLink", "g2SKVx4Kq9K8");
+        Assert.Equal(usual, UnpackedCopies.Current(usual + @"\", @"D:\Downloads\CloudLink.exe", UnpackedCopies.DefaultBase));
 
         // A folder build or the Store package runs from the exe's own folder.
-        Assert.Null(UnpackedCopies.Current(@"D:\Apps\CloudLink\", @"D:\Apps\CloudLink\CloudLink.exe"));
+        Assert.Null(UnpackedCopies.Current(@"D:\Apps\CloudLink\", @"D:\Apps\CloudLink\CloudLink.exe", _net));
         // Anything that does not look like <base>\<exe name>\<build id> is left alone.
-        Assert.Null(UnpackedCopies.Current(unpacked + @"\", @"D:\Downloads\Other.exe"));
-        Assert.Null(UnpackedCopies.Current(Path.Combine(_net, "CloudLink", "not-a-build") + @"\", @"D:\Downloads\CloudLink.exe"));
-        Assert.Null(UnpackedCopies.Current(Path.Combine(_net, "CloudLink", "g2SKVx4Kq9K8.old") + @"\", @"D:\Downloads\CloudLink.exe"));
-        Assert.Null(UnpackedCopies.Current(unpacked + @"\", null));
+        Assert.Null(UnpackedCopies.Current(unpacked + @"\", @"D:\Downloads\Other.exe", _net));
+        Assert.Null(UnpackedCopies.Current(Path.Combine(_net, "CloudLink", "not-a-build") + @"\", @"D:\Downloads\CloudLink.exe", _net));
+        Assert.Null(UnpackedCopies.Current(Path.Combine(_net, "CloudLink", "g2SKVx4Kq9K8.old") + @"\", @"D:\Downloads\CloudLink.exe", _net));
+        Assert.Null(UnpackedCopies.Current(unpacked + @"\", null, _net));
+    }
+
+    [Fact]
+    public void A_copy_unpacked_anywhere_else_touches_nothing()
+    {
+        // DOTNET_BUNDLE_EXTRACT_BASE_DIR=D:\ makes .NET unpack to D:\CloudLink\<build id>, beside whatever the
+        // user keeps in D:\CloudLink: that is not a place to clean.
+        Assert.Null(UnpackedCopies.Current(@"D:\CloudLink\g2SKVx4Kq9K8\", @"D:\Downloads\CloudLink.exe", UnpackedCopies.DefaultBase));
+        string elsewhere = Path.Combine(_net, "CloudLink", "g2SKVx4Kq9K8");
+        Assert.Null(UnpackedCopies.Current(elsewhere + @"\", @"D:\Downloads\CloudLink.exe", UnpackedCopies.DefaultBase));
+        Assert.Null(UnpackedCopies.Current(elsewhere + @"\", @"D:\Downloads\CloudLink.exe", Path.GetDirectoryName(_net)!));
+        Assert.Null(UnpackedCopies.Current(elsewhere + @"\", @"D:\Downloads\CloudLink.exe", ""));
+    }
+
+    [Fact]
+    public void A_folder_that_is_not_an_unpacked_build_stays_whatever_its_name()
+    {
+        string current = Build(@"CloudLink\AAAAAAAAAAAA", LastWeek);
+        string photos = Folder(@"CloudLink\Holiday_2024", LastWeek, "IMG_0001.jpg", "IMG_0002.jpg");
+        string invoices = Folder(@"CloudLink (1)\Invoices2025", LastWeek, "March.pdf");
+        string empty = Folder(@"CloudLink\EmptyFolder1", LastWeek);
+        string wpfBuild = Folder(@"CloudLink\7s2c-6e5J9Tz", LastWeek, "wpfgfx_cor3.dll", "PresentationNative_cor3.dll");
+
+        var removed = UnpackedCopies.RemoveOthers(current, Now);
+
+        Assert.Equal([wpfBuild], removed);
+        Assert.True(File.Exists(Path.Combine(photos, "IMG_0001.jpg")));
+        Assert.True(File.Exists(Path.Combine(invoices, "March.pdf")));
+        Assert.True(Directory.Exists(empty));
+        Assert.False(Directory.Exists(wpfBuild));
     }
 
     [Fact]
