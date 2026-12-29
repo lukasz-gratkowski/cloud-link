@@ -28,7 +28,7 @@ static class Program
         Native.SetProcessLanguage(L.IsPolish ? "pl-PL" : "en-US");
 
         // Two copies writing the same .part files would only get in each other's way. These are the objects
-        // every CloudLink since 1.0 uses, so this copy also finds an older one, or the Store one, and wakes it.
+        // every CloudLink since 1.2 uses, so this copy also finds an older one, or the Store one, and wakes it.
         var single = new Mutex(true, @"Local\CloudLink.SingleInstance", out bool first);
         var wake = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\CloudLink.Wake");
         bool demo = App.Demo;
