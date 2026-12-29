@@ -5,7 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
-CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing here is released yet.
+Version 1.6.0 in the making: CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing
+here is released yet.
 
 ### Changed
 - The main window, Help and Settings are now WinUI 3 windows. Texts, sizes, switches, the single running copy
