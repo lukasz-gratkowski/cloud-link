@@ -97,8 +97,9 @@
             <!-- ===== Buttons ===== -->
             <!--
                 The one main action. WPF blurred a copy of the gradient into a glow; WinUI has no blur in XAML, so
-                the glow is a few soft, widening layers of the same gradient. The focus ring is the system's (shown
-                for the keyboard only), drawn in the text colour as WPF's ring was.
+                the glow is a few soft, widening layers of the same gradient. The focus ring is drawn here in the
+                text colour, as WPF's was, whenever the button has the focus: after Tab, after a click, and when
+                CloudLink moves the focus itself. (WinUI's own focus visual shows for the keyboard only.)
             -->
             <Style x:Key="PrimaryButton" TargetType="Button">
                 <Setter Property="Foreground" Value="White" />
@@ -109,11 +110,7 @@
                 <Setter Property="CornerRadius" Value="14" />
                 <Setter Property="HorizontalAlignment" Value="Stretch" />
                 <Setter Property="VerticalAlignment" Value="Stretch" />
-                <Setter Property="UseSystemFocusVisuals" Value="True" />
-                <Setter Property="FocusVisualMargin" Value="-3" />
-                <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource TextBrush}" />
-                <Setter Property="FocusVisualPrimaryThickness" Value="2" />
-                <Setter Property="FocusVisualSecondaryThickness" Value="0" />
+                <Setter Property="UseSystemFocusVisuals" Value="False" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
@@ -122,6 +119,19 @@
                                     <ScaleTransform x:Name="Scale" />
                                 </Grid.RenderTransform>
                                 <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="FocusStates">
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerFocused">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                    </VisualStateGroup>
                                     <VisualStateGroup x:Name="CommonStates">
                                         <VisualState x:Name="Normal">
                                             <Storyboard>
@@ -161,6 +171,8 @@
                                 </Grid>
                                 <Border CornerRadius="{TemplateBinding CornerRadius}" Background="{StaticResource BrandGradient}" />
                                 <Border x:Name="Shine" CornerRadius="{TemplateBinding CornerRadius}" Background="White" Opacity="0" />
+                                <Border x:Name="Ring" CornerRadius="17" Margin="-3" BorderThickness="2"
+                                        BorderBrush="{ThemeResource TextBrush}" Visibility="Collapsed" />
                                 <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding Content}"
                                                   ContentTemplate="{TemplateBinding ContentTemplate}"
                                                   Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}"
@@ -174,8 +186,9 @@
             <!--
                 The quiet buttons. Their focus ring is the brand gradient, as in WPF, and drawn here rather than by
                 the system: WinUI's own focus visual cannot take a gradient, and with one Tab sent the keyboard
-                focus out of the window instead of onto the button. The ring shows for the keyboard and when
-                CloudLink moves the focus itself (Stop while a download runs), not after a click.
+                focus out of the window instead of onto the button. As in WPF, the ring shows whenever the button
+                has the focus: after Tab, after a click, and when CloudLink moves the focus itself (Stop while a
+                download runs).
             -->
             <Style x:Key="GhostButton" TargetType="Button">
                 <Setter Property="Foreground" Value="{ThemeResource TextBrush}" />
@@ -196,8 +209,12 @@
                                                 <Setter Target="Ring.Visibility" Value="Visible" />
                                             </VisualState.Setters>
                                         </VisualState>
+                                        <VisualState x:Name="PointerFocused">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
                                         <VisualState x:Name="Unfocused" />
-                                        <VisualState x:Name="PointerFocused" />
                                     </VisualStateGroup>
                                     <VisualStateGroup x:Name="CommonStates">
                                         <VisualState x:Name="Normal">
@@ -244,7 +261,10 @@
                 <Setter Property="FontSize" Value="16" />
             </Style>
 
-            <!-- One segment of the All / In progress / Problems switch. -->
+            <!--
+                One segment of the All / In progress / Problems switch. Its ring is drawn here in the text colour,
+                as WPF's was, whenever the segment has the focus, a click included.
+            -->
             <Style x:Key="Segment" TargetType="RadioButton">
                 <Setter Property="Foreground" Value="{ThemeResource TextBrush}" />
                 <Setter Property="FontSize" Value="12.5" />
@@ -254,16 +274,25 @@
                 <Setter Property="MinHeight" Value="0" />
                 <Setter Property="HorizontalAlignment" Value="Stretch" />
                 <Setter Property="VerticalAlignment" Value="Stretch" />
-                <Setter Property="UseSystemFocusVisuals" Value="True" />
-                <Setter Property="FocusVisualMargin" Value="-1" />
-                <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource TextBrush}" />
-                <Setter Property="FocusVisualPrimaryThickness" Value="2" />
-                <Setter Property="FocusVisualSecondaryThickness" Value="0" />
+                <Setter Property="UseSystemFocusVisuals" Value="False" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="RadioButton">
                             <Grid Background="Transparent">
                                 <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="FocusStates">
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerFocused">
+                                            <VisualState.Setters>
+                                                <Setter Target="Ring.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                    </VisualStateGroup>
                                     <VisualStateGroup x:Name="CommonStates">
                                         <VisualState x:Name="Normal" />
                                         <VisualState x:Name="PointerOver">
@@ -291,6 +320,8 @@
                                 </VisualStateManager.VisualStateGroups>
                                 <Border x:Name="Hover" CornerRadius="{TemplateBinding CornerRadius}" Background="{ThemeResource HoverBrush}" Opacity="0" />
                                 <Border x:Name="On" CornerRadius="{TemplateBinding CornerRadius}" Background="{StaticResource BrandGradientH}" Opacity="0" />
+                                <Border x:Name="Ring" CornerRadius="9" Margin="-1" BorderThickness="2"
+                                        BorderBrush="{ThemeResource TextBrush}" Visibility="Collapsed" />
                                 <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding Content}"
                                                   ContentTemplate="{TemplateBinding ContentTemplate}"
                                                   Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}"

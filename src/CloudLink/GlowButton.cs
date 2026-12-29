@@ -9,10 +9,49 @@ namespace CloudLink;
 /// The button with the soft glow (the PrimaryButton style). The glow's layers reach past the button, and WinUI
 /// would count them in the rectangle it gives screen readers and other UI Automation clients, so Narrator's focus
 /// box and the screenshot tool's marks were taller and wider than the button. This one reports the button's own
-/// box, as WPF did.
+/// box, as WPF did. It can also keep its focus ring hidden for the focus a window gives it when it opens
+/// (<see cref="QuietAtOpen"/>).
 /// </summary>
 public sealed partial class GlowButton : Button
 {
+    FrameworkElement? _ring;
+    bool _focusedBefore, _quiet;
+
+    public GlowButton()
+    {
+        GettingFocus += (_, e) => _quiet = QuietAtOpen && !_focusedBefore && e.OldFocusedElement is null;
+        GotFocus += (_, _) =>
+        {
+            _focusedBefore = true;
+            ShowRing();
+        };
+        LostFocus += (_, _) =>
+        {
+            _quiet = false;
+            ShowRing();
+        };
+    }
+
+    /// <summary>
+    /// For the first button of a window (Settings' Save). WinUI gives the first control the focus when a window
+    /// opens; WPF gave it to the window itself, so 1.5.1 showed no ring there until Tab, a click or CloudLink
+    /// moved the focus. With this set, that first focus shows no ring; any later focus does.
+    /// </summary>
+    public bool QuietAtOpen { get; set; }
+
+    protected override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+        _ring = GetTemplateChild("Ring") as FrameworkElement;
+        ShowRing();
+    }
+
+    // The template's focus states show the ring; this only hides it during that first focus.
+    void ShowRing()
+    {
+        if (_ring is not null) _ring.Opacity = _quiet ? 0 : 1;
+    }
+
     protected override AutomationPeer OnCreateAutomationPeer() => new FacePeer(this);
 
     sealed partial class FacePeer(GlowButton owner) : ButtonAutomationPeer(owner)
