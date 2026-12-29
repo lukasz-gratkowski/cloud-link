@@ -1,6 +1,12 @@
 # Architecture
 
-CloudLink is a .NET 10 WPF application with no third-party runtime dependencies.
+CloudLink is a .NET 10 desktop application whose windows are built with WinUI 3, from the Windows App SDK
+2.7.2. The app takes it from one NuGet package, `Microsoft.WindowsAppSDK.WinUI`, which brings the SDK's Base,
+Foundation and InteractiveExperiences packages and `Microsoft.Web.WebView2` with it (CloudLink shows no web
+content; WebView2's two DLLs simply come along). .NET and the Windows App SDK runtime are bundled into
+`CloudLink.exe` and into the Store package, so nothing has to be installed first. The only other package the
+program runs with is Microsoft's `System.Security.Cryptography.ProtectedData`, which `CloudLink.Core` uses for
+DPAPI. `Microsoft.Windows.SDK.BuildTools.MSIX` is used when building only.
 
 ```
 src/CloudLink.Core         everything but the windows, with no UI framework (CloudLink.Core.dll)
@@ -14,6 +20,8 @@ src/CloudLink.Core         everything but the windows, with no UI framework (Clo
 │   ├── AppPackage.cs      what differs when installed as a package (the Microsoft Store version)
 │   ├── Loc.cs             the texts in English or Polish, and the amgcloud.io addresses
 │   ├── WindowsTheme.cs    the light or dark app mode chosen in Windows
+│   ├── ListUpdate.cs      the changes that bring a shown list up to date, row by row
+│   ├── UnpackedCopies.cs  removes the folders older builds of the exe unpacked to %TEMP%
 │   └── Settings.cs        settings, the data folder, version info, log
 ├── Providers/
 │   ├── OneDriveProvider.cs     Microsoft Graph shares API, and the guest route below
@@ -21,13 +29,22 @@ src/CloudLink.Core         everything but the windows, with no UI framework (Clo
 │   └── GoogleDriveProvider.cs  Google Drive v3 API
 ├── Resources/             Main, Dialogs, Core and Providers texts (.resx English, .pl.resx Polish)
 └── Services.cs            the HTTP clients, sign-ins and providers, wired together once
-src/CloudLink              the program and its windows (CloudLink.exe)
-├── App.xaml               brand resources and control styles
-├── Theme.cs               light / dark brand colours, motion preference
+src/CloudLink              the program and its WinUI 3 windows (CloudLink.exe)
+├── Program.cs             entry point: language, the single running copy, then the windows
+├── App.xaml(.cs)          brand colours for dark, light and high contrast, control styles, unexpected faults
+├── Theme.cs               light or dark as Windows has it, motion preference
 ├── MainWindow.xaml(.cs)   the window
+├── FileRows.xaml(.cs)     one row of the file list
 ├── HelpWindow.xaml(.cs)   in-app help
-└── SettingsWindow.xaml(.cs)
-tests/CloudLink.Tests      engine, provider, sign-in and text tests (against CloudLink.Core, with a scripted local HTTP server)
+├── SettingsWindow.xaml(.cs)
+├── Logo.xaml(.cs)         the mark, drawn from shapes
+├── BrandProgressBar.cs, GlowButton.cs, StatusDot.cs   the overall bar, the main button, the status dots
+├── LocExtension.cs        {l:Loc Key=...}: a text in CloudLink's language, for XAML
+├── Guard.cs               logs and shows a fault in an event handler instead of ending the program
+├── WindowPlacement.cs     sizes, centring, Help and Settings as owned windows
+├── Native.cs, Taskbar.cs  message boxes, taskbar progress and the other Windows functions WinUI lacks
+└── app.manifest           per-monitor DPI, long paths
+tests/CloudLink.Tests      engine, provider, sign-in, text, list and clean-up tests (against CloudLink.Core, with a scripted local HTTP server)
 tools/                     icon, Store asset and screenshot generators, app-registration check
 store/                     manifest, identity and listing texts of the Microsoft Store package (built by build-msix.ps1)
 branding/                  logo files for use outside the program
@@ -147,14 +164,60 @@ Access tokens live in memory and are refreshed shortly before they expire or whe
 
 ## User interface
 
+The windows are WinUI 3 windows. `Program.Main` settles the language before any window exists: CloudLink's
+own texts follow .NET's culture, and WinUI's own texts, such as the menu of a text box, follow the process's
+preferred language, which is set to match. It then takes the mutex `Local\CloudLink.SingleInstance`. A second
+copy sets the event `Local\CloudLink.Wake` instead and exits, and the running copy comes forward. Every
+CloudLink since 1.0 uses these two names, so the exe and the Store version also find each other. Only then
+does WinUI start.
+
+Help and Settings are top-level windows of their own, owned by the main window and modal over it
+(`WindowPlacement.ShowOwnedAsync`). Questions and error messages are Windows message boxes owned by the
+window, one at a time. WinUI ends the program when an exception leaves an `async void` handler or a queued
+callback, so each of those runs inside `Guard`, which logs the fault, shows its message and lets the program
+carry on.
+
+The file list is a `ListView` whose rows (`FileRows.xaml`) are grids with the same column widths as the header
+row above them. **In progress** and **Problems** show a second list, which `ListUpdate` keeps up to date in
+place: only the rows that leave are removed and only the rows that join are inserted, so the rows that stay
+keep their selection and keyboard focus. When the Windows text size is raised, the Size and Progress columns
+widen to fit their widest text, and the link box grows to keep two lines.
+
 `FileItem` is the only object shared between worker threads and the window. Workers update its fields and
 count each change, and never raise change notifications themselves. A 250 ms timer on the UI thread calls
 `FileItem.Publish`, which raises one notification for each row that changed since the last tick, and
 recomputes the totals. Notifications therefore come only from the UI thread, which WinUI requires. The
-list is virtualised, so the cost depends on the number of files in progress, not the number of files.
+list is virtualised, so the cost depends on the rows that change, not the number of files.
 
 Animations (progress shimmer, the drifting light behind the header) run only while work is in progress, and
-not at all when Windows animations are off or over a remote session.
+not at all when Windows animations are off or over a remote session. Both move on WinUI's composition
+thread, so the window's own thread does no drawing work for them.
+
+## The exe and the Store package
+
+`build.ps1` publishes one self-contained file. The Windows App SDK expects its files on disk beside the
+program, so the exe is built with `IncludeAllContentForSelfExtract`: on its first start it unpacks everything,
+about 150 MB, to `%TEMP%\.net\CloudLink\<build id>` and runs from there. That start takes about 5 seconds;
+later starts of the same build use the folder again and take about 1 second. The bundled resource index is
+named `resources.pri`, the name WinUI looks for whatever the exe is called, so a copy that a browser renamed
+`CloudLink (1).exe` still finds its windows; the build stops if the index is named otherwise.
+
+Nothing in .NET removes those folders, so the first running copy does it, a few seconds after it starts
+(`UnpackedCopies`). It removes only folders under `%TEMP%\.net` that are named like a build, hold a CloudLink
+build's files (also those of 1.x), are not its own, were not written in the last ten minutes and are not in
+use. When `DOTNET_BUNDLE_EXTRACT_BASE_DIR` makes .NET unpack somewhere else, it removes nothing.
+
+`build-msix.ps1` packs the ordinary folder publish instead, with .NET and the Windows App SDK in it, so the
+package depends on no framework package and nothing is unpacked to `%TEMP%`. Its `resources.pri` holds the
+pictures and, merged in, the compiled windows and WinUI's texts; see [STORE.md](STORE.md#3-build-the-package).
+
+WinUI brings its own texts in 86 languages. The project keeps English and Polish only, and a publish stops if
+any other language is left in or one of en-us, en-GB and pl-PL is missing.
+
+A folder build (`dotnet build src\CloudLink -c Release`) writes `CloudLink.exe` to
+`src\CloudLink\bin\Release\net10.0-windows10.0.19041.0\win-x64\`. Start it there, beside its files and under
+its own name: in a folder build the resource index is `CloudLink.pri`, named after the exe, and a renamed copy
+cannot find its windows' resources.
 
 ## Application ID
 
