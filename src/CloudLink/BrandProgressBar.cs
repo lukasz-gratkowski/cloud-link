@@ -1,4 +1,5 @@
 using System.Numerics;
+using CloudLink.Core;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
@@ -29,7 +30,8 @@ public sealed partial class BrandProgressBar : ProgressBar
     CompositionPropertySet? _clock, _fill;
     ScalarKeyFrameAnimation? _sweep;
     SpriteVisual? _glider;
-    bool _shimmering, _running, _gliding, _glideNext;
+    readonly FillGlide _glide = new();
+    bool _shimmering, _running, _gliding;
 
     public BrandProgressBar()
     {
@@ -70,11 +72,12 @@ public sealed partial class BrandProgressBar : ProgressBar
                 _fill.InsertScalar("Width", (float)_indicator.ActualWidth);
                 SetGliding(true);
             }
-            _glideNext = value != Value;
+            if (value != Value) _glide.NewValue(ActualWidth);
+            else _glide.Clear();
         }
         else
         {
-            _glideNext = false;
+            _glide.Clear();
             if (_gliding) SetGliding(false);
             if (_fill is not null && _indicator is not null)
             {
@@ -99,7 +102,8 @@ public sealed partial class BrandProgressBar : ProgressBar
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
-        _running = _gliding = _glideNext = false;
+        _running = _gliding = false;
+        _glide.Clear();
         _indicator = GetTemplateChild("DeterminateProgressBarIndicator") as FrameworkElement;
         _glider = null;
         _fill = null;
@@ -120,13 +124,15 @@ public sealed partial class BrandProgressBar : ProgressBar
         Update();
     }
 
-    /// <summary>The fill as drawn follows the indicator: gliding after a new value, at once after anything else.</summary>
+    /// <summary>
+    /// The fill as drawn follows the indicator: gliding after a new value, at once after anything else, such as
+    /// the bar itself getting wider or narrower (<see cref="FillGlide"/>).
+    /// </summary>
     void Follow(float width)
     {
         if (_fill is null) return;
-        if (_glideNext && _gliding && _glider is not null)
+        if (_glide.Take(ActualWidth) && _gliding && _glider is not null)
         {
-            _glideNext = false;
             var compositor = _glider.Compositor;
             var glide = compositor.CreateScalarKeyFrameAnimation();
             glide.InsertExpressionKeyFrame(0, "this.StartingValue");

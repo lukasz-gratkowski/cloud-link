@@ -23,6 +23,7 @@ src/CloudLink.Core         everything but the windows, with no UI framework (Clo
 │   ├── WindowsTheme.cs    the light or dark app mode chosen in Windows
 │   ├── ListUpdate.cs      the changes that bring a shown list up to date, row by row
 │   ├── TableColumns.cs    the file list's columns: their order, widths and the rules for dragging them
+│   ├── FillGlide.cs       when the overall bar's fill glides to a new value, and when it follows the bar at once
 │   ├── UnpackedCopies.cs  removes the folders older builds of the exe unpacked to %TEMP%
 │   └── Settings.cs        settings, the data folder, version info, log
 ├── Providers/
@@ -49,7 +50,7 @@ src/CloudLink              the program and its WinUI 3 windows (CloudLink.exe)
 ├── WindowPlacement.cs     sizes, centring, Help and Settings as owned windows
 ├── Native.cs, Taskbar.cs  message boxes, taskbar progress and the other Windows functions WinUI lacks
 └── app.manifest           per-monitor DPI, long paths
-tests/CloudLink.Tests      engine, provider, sign-in, text, list, column and clean-up tests (against CloudLink.Core, with a scripted local HTTP server)
+tests/CloudLink.Tests      engine, provider, sign-in, text, list, column, progress bar and clean-up tests (against CloudLink.Core, with a scripted local HTTP server)
 tools/                     icon, Store asset and screenshot generators, app-registration check
 store/                     manifest, identity and listing texts of the Microsoft Store package (built by build-msix.ps1)
 branding/                  logo files for use outside the program
@@ -206,9 +207,10 @@ list is virtualised, so the cost depends on the rows that change, not the number
 Animations (the overall bar gliding to each new value, its shimmer, the drifting light behind the header) run
 only while work is in progress, and not at all when Windows animations are off or over a remote session. All
 three move on WinUI's composition thread, so the window's own thread does no drawing work for them; while the
-bar glides, a composition sprite draws its fill. WinUI opens no tooltip over a turned-off control, so the
-buttons a download turns off sit in a `TipArea`, a panel of the button's size that shows the button's tooltip
-meanwhile.
+bar glides, a composition sprite draws its fill. The fill glides only to a new value (`FillGlide`); when the bar
+itself gets wider or narrower, the fill follows at once, as in 1.5.1. WinUI opens no tooltip over a turned-off
+control, so the buttons a download turns off sit in a `TipArea`, a panel of the button's size that shows the
+button's tooltip meanwhile.
 
 ## The exe and the Store package
 
