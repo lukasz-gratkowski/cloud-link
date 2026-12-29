@@ -162,11 +162,15 @@
                                         </VisualState>
                                     </VisualStateGroup>
                                 </VisualStateManager.VisualStateGroups>
+                                <!--
+                                    Only the innermost layer, which has the shape of WPF's glow, takes the pointer, so the
+                                    button reacts (and shows the hand) exactly where 1.5.1's did.
+                                -->
                                 <Grid x:Name="Glow" Opacity="0.55">
-                                    <Border Margin="-8,-6,-8,-19" CornerRadius="30" Opacity="0.05" Background="{StaticResource BrandGradient}" />
-                                    <Border Margin="-4,-2,-4,-15" CornerRadius="26" Opacity="0.08" Background="{StaticResource BrandGradient}" />
-                                    <Border Margin="0,2,0,-11" CornerRadius="22" Opacity="0.12" Background="{StaticResource BrandGradient}" />
-                                    <Border Margin="4,6,4,-7" CornerRadius="18" Opacity="0.2" Background="{StaticResource BrandGradient}" />
+                                    <Border Margin="-8,-6,-8,-19" CornerRadius="30" Opacity="0.05" Background="{StaticResource BrandGradient}" IsHitTestVisible="False" />
+                                    <Border Margin="-4,-2,-4,-15" CornerRadius="26" Opacity="0.08" Background="{StaticResource BrandGradient}" IsHitTestVisible="False" />
+                                    <Border Margin="0,2,0,-11" CornerRadius="22" Opacity="0.12" Background="{StaticResource BrandGradient}" IsHitTestVisible="False" />
+                                    <Border Margin="4,6,4,-7" CornerRadius="18" Opacity="0.2" Background="{StaticResource BrandGradient}" IsHitTestVisible="False" />
                                     <Border Margin="8,10,8,-3" CornerRadius="14" Opacity="0.3" Background="{StaticResource BrandGradient}" />
                                 </Grid>
                                 <Border CornerRadius="{TemplateBinding CornerRadius}" Background="{StaticResource BrandGradient}" />

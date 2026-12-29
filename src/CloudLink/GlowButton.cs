@@ -1,3 +1,4 @@
+using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
@@ -6,11 +7,11 @@ using Windows.Foundation;
 namespace CloudLink;
 
 /// <summary>
-/// The button with the soft glow (the PrimaryButton style). The glow's layers reach past the button, and WinUI
-/// would count them in the rectangle it gives screen readers and other UI Automation clients, so Narrator's focus
-/// box and the screenshot tool's marks were taller and wider than the button. This one reports the button's own
-/// box, as WPF did. It can also keep its focus ring hidden for the focus a window gives it when it opens
-/// (<see cref="QuietAtOpen"/>).
+/// The button with the soft glow (the PrimaryButton style) and the hand pointer. The glow's layers reach past the
+/// button, and WinUI would count them in the rectangle it gives screen readers and other UI Automation clients, so
+/// Narrator's focus box and the screenshot tool's marks were taller and wider than the button. This one reports
+/// the button's own box, as WPF did. It can also keep its focus ring hidden for the focus a window gives it when
+/// it opens (<see cref="QuietAtOpen"/>).
 /// </summary>
 public sealed partial class GlowButton : Button
 {
@@ -19,6 +20,9 @@ public sealed partial class GlowButton : Button
 
     public GlowButton()
     {
+        // The hand pointer, as 1.5.1's PrimaryButton style gave Download, Save and Got it (Cursor="Hand"). WinUI
+        // lets only the control itself set it.
+        ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.Hand);
         GettingFocus += (_, e) => _quiet = QuietAtOpen && !_focusedBefore && e.OldFocusedElement is null;
         GotFocus += (_, _) =>
         {
