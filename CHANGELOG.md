@@ -12,12 +12,11 @@ CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing he
   (which still finds and wakes an older CloudLink or the Store one), the questions, the keyboard keys and the
   documentation pictures' demo states are as before. Help and Settings are still windows of their own, modal
   over the main window.
-- Small differences that come with WinUI: the focus ring shows when moving with the keyboard, not after a
-  click; scroll bars show when the pointer is over them; the overall progress bar steps four times a second
-  instead of gliding; the glow round the main button is drawn a little differently; buttons keep the usual
-  pointer; tooltips do not show on buttons that are turned off; `--software` (drawing without the graphics
-  card, which only WPF had) is accepted but has no effect; `--light` and `--dark` no longer override a
-  high-contrast theme.
+- Small differences that come with WinUI: scroll bars show when the pointer is over them; the glow round the
+  main button is drawn a little differently; `--software` (drawing without the graphics card, which only WPF
+  had) is accepted but has no effect; `--light` and `--dark` no longer override a high-contrast theme.
+- The buttons that are turned off while a download runs (Paste, Browse, Settings and the account buttons) now
+  show their tooltips when the pointer rests on them; 1.5.1 showed none.
 - The columns of the file list can still be dragged wider, narrower and to another place, but no column gets
   narrower than its heading or reaches past the edge of the list (1.5.1 let a column shrink to nothing or grow
   without limit). A double click on the edge of a column fits it to its heading and the rows on screen, as

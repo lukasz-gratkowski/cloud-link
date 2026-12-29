@@ -43,6 +43,7 @@ src/CloudLink              the program and its WinUI 3 windows (CloudLink.exe)
 ├── SettingsWindow.xaml(.cs)
 ├── Logo.xaml(.cs)         the mark, drawn from shapes
 ├── BrandProgressBar.cs, GlowButton.cs, StatusDot.cs   the overall bar, the main button, the status dots
+├── TipArea.cs             the tooltip of a turned-off button
 ├── LocExtension.cs        {l:Loc Key=...}: a text in CloudLink's language, for XAML
 ├── Guard.cs               logs and shows a fault in an event handler instead of ending the program
 ├── WindowPlacement.cs     sizes, centring, Help and Settings as owned windows
@@ -201,9 +202,12 @@ count each change, and never raise change notifications themselves. A 250 ms tim
 recomputes the totals. Notifications therefore come only from the UI thread, which WinUI requires. The
 list is virtualised, so the cost depends on the rows that change, not the number of files.
 
-Animations (progress shimmer, the drifting light behind the header) run only while work is in progress, and
-not at all when Windows animations are off or over a remote session. Both move on WinUI's composition
-thread, so the window's own thread does no drawing work for them.
+Animations (the overall bar gliding to each new value, its shimmer, the drifting light behind the header) run
+only while work is in progress, and not at all when Windows animations are off or over a remote session. All
+three move on WinUI's composition thread, so the window's own thread does no drawing work for them; while the
+bar glides, a composition sprite draws its fill. WinUI opens no tooltip over a turned-off control, so the
+buttons a download turns off sit in a `TipArea`, a panel of the button's size that shows the button's tooltip
+meanwhile.
 
 ## The exe and the Store package
 
