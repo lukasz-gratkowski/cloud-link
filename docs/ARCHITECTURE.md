@@ -51,7 +51,7 @@ src/CloudLink              the program and its WinUI 3 windows (CloudLink.exe)
 ├── Native.cs, Taskbar.cs  message boxes, taskbar progress and the other Windows functions WinUI lacks
 └── app.manifest           per-monitor DPI, long paths
 tests/CloudLink.Tests      engine, provider, sign-in, text, list, column, progress bar and clean-up tests (against CloudLink.Core, with a scripted local HTTP server)
-tools/                     icon, Store asset and screenshot generators, app-registration check
+tools/                     icon, Store asset, screenshot and notices generators, app-registration check
 store/                     manifest, identity and listing texts of the Microsoft Store package (built by build-msix.ps1)
 branding/                  logo files for use outside the program
 ```
@@ -234,6 +234,13 @@ pictures and, merged in, the compiled windows and WinUI's texts; see [STORE.md](
 WinUI brings its own texts in 86 languages. All of them stay in CloudLink's resource index. Of the `.mui`
 files beside WinUI's DLLs the project keeps English and Polish only, and a publish stops if any other
 language is left in or one of en-us, en-GB and pl-PL is missing.
+
+Both scripts write `THIRD-PARTY-NOTICES.txt` with `tools\make-notices.ps1`. It matches every file of a folder
+publish to the NuGet package it came from, by name, size and SHA-256, and copies the licence and notice files
+of each package that supplied one, unchanged. A file that is not CloudLink's own and comes from no package, a
+package without a licence the script knows, or a version that `THIRD-PARTY-NOTICES.md` does not name stops the
+build. `build.ps1` makes that folder publish for this check only and leaves the file beside the exe, for the
+release page; `build-msix.ps1` checks its own layout and puts the file in the package.
 
 A folder build (`dotnet build src\CloudLink -c Release`) writes `CloudLink.exe` to
 `src\CloudLink\bin\Release\net10.0-windows10.0.19041.0\win-x64\`. Start it there, beside its files and under

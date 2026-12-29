@@ -116,9 +116,10 @@ umieścić na innym dysku, gdy na dysku C: brakuje miejsca.
 ```
 
 Ten skrypt uruchamia testy i tworzy jeden samodzielny (self-contained) plik `publish\CloudLink.exe` podpisany
-Twoim certyfikatem podpisywania kodu, a obok niego plik `SHA256SUMS.txt`. Plik exe ma około 65 MB i zawiera
-platformę .NET oraz zestaw Windows App SDK. Konkretny certyfikat wskazuje parametr `-CertThumbprint`. Bez
-certyfikatu skrypt zatrzymuje się, zanim cokolwiek skompiluje: pierwszą kompilację podpisaną certyfikatem
+Twoim certyfikatem podpisywania kodu, a obok niego pliki `SHA256SUMS.txt` i `THIRD-PARTY-NOTICES.txt` (teksty
+licencji składników firmy Microsoft, skopiowane z pakietów użytych w kompilacji). Plik exe ma około 65 MB
+i zawiera platformę .NET oraz zestaw Windows App SDK. Konkretny certyfikat wskazuje parametr `-CertThumbprint`.
+Bez certyfikatu skrypt zatrzymuje się, zanim cokolwiek skompiluje: pierwszą kompilację podpisaną certyfikatem
 z podpisem własnym utworzysz poleceniem `.\build.ps1 -CreateSelfSignedCert`, a kompilację niepodpisaną
 parametrem `-NoSign`. Zobacz [docs/SIGNING.md](docs/SIGNING.md) (po angielsku).
 

@@ -1,8 +1,9 @@
 <#
 .SYNOPSIS
-    Tests, publishes and signs CloudLink. Output goes to .\publish: one file, CloudLink.exe, with .NET and the
-    Windows App SDK inside it. On its first start the exe unpacks itself to %TEMP%\.net\CloudLink (about 150 MB,
-    once for each build), and removes the folders that other builds left there.
+    Tests, publishes and signs CloudLink. Output goes to .\publish: CloudLink.exe, one file with .NET and the
+    Windows App SDK inside it, SHA256SUMS.txt and THIRD-PARTY-NOTICES.txt (the licences of the Microsoft
+    components, taken from the packages the build used). On its first start the exe unpacks itself to
+    %TEMP%\.net\CloudLink (about 150 MB, once for each build), and removes the folders that other builds left there.
 
     The first build downloads the Windows App SDK's NuGet packages (about 500 MB). They go where NuGet puts them:
     the folder in the NUGET_PACKAGES environment variable when it is set, otherwise %USERPROFILE%\.nuget\packages.
@@ -98,6 +99,27 @@ if (-not $NoSign) {
 dotnet test -c Release -nologo -v q @idArgs
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 
+# The licences of what the exe carries. A folder publish of the same program holds the files the single file
+# bundles, and tools\make-notices.ps1 matches each of them to the NuGet package it came from. A file whose
+# licence is unknown stops the build here, before anything is in publish\.
+if (Test-Path obj\notices) { Remove-Item obj\notices -Recurse -Force }
+dotnet publish src\CloudLink\CloudLink.csproj -c Release -r win-x64 --self-contained -p:DebugType=none `
+    -o obj\notices\publish -nologo -v q @idArgs
+if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
+try {
+    $version = ([xml](Get-Content Directory.Build.props -Raw)).SelectSingleNode('/Project/PropertyGroup/Version').InnerText.Trim()
+    # The commit as the program shows it, when the build runs in a git checkout.
+    $commit = ''
+    try { $head = git rev-parse HEAD 2>$null; if ($LASTEXITCODE -eq 0 -and $head) { $commit = " ($("$head".Substring(0, 7)))" } } catch { }
+    $notices = & (Join-Path $PSScriptRoot 'tools\make-notices.ps1') -Publish obj\notices\publish `
+        -Assets src\CloudLink\obj\project.assets.json -Rid win-x64 -Out obj\notices\THIRD-PARTY-NOTICES.txt `
+        -Heading "CloudLink $version$commit"
+}
+finally {
+    # About 150 MB, made for this check only.
+    if (Test-Path obj\notices\publish) { Remove-Item obj\notices\publish -Recurse -Force }
+}
+
 if (Test-Path publish) { Remove-Item publish -Recurse -Force }
 # One self-contained file. The Windows App SDK needs every file unpacked beside the program at start
 # (IncludeAllContentForSelfExtract), not only the native DLLs. WindowsAppSDKSelfContained and the other WinUI
@@ -140,6 +162,9 @@ if ($cert) {
 $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
 # Written with a Unix line ending: older versions of sha256sum reject a file that ends in CR LF.
 [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'publish\SHA256SUMS.txt'), "$hash  CloudLink.exe`n")
+# The licences, for the release page beside the exe. SHA256SUMS.txt keeps its one line: the notices are plain
+# text, and a second line would make sha256sum -c fail for anyone who downloads the exe alone.
+Copy-Item obj\notices\THIRD-PARTY-NOTICES.txt publish\
 
 $sig = Get-AuthenticodeSignature $exe
 [pscustomobject]@{
@@ -149,4 +174,5 @@ $sig = Get-AuthenticodeSignature $exe
     Signature = if ($sig.SignerCertificate) { "$($sig.SignerCertificate.Subject) [$($sig.Status)]" } else { 'none' }
     Timestamp = if ($sig.TimeStamperCertificate) { 'yes' } else { 'no' }
     SHA256    = $hash
+    Notices   = "publish\THIRD-PARTY-NOTICES.txt ($($notices.Components) components)"
 } | Format-List

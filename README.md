@@ -106,8 +106,9 @@ environment variable if it is set, for example on another drive when C: is short
 ```
 
 This runs the tests and writes a single self-contained `publish\CloudLink.exe` (about 65 MB, with .NET and the
-Windows App SDK inside) with a `SHA256SUMS.txt`, signed with your code-signing certificate (`-CertThumbprint`
-to name one). Without a certificate the build stops before building anything: use
+Windows App SDK inside), signed with your code-signing certificate (`-CertThumbprint` to name one), and beside
+it a `SHA256SUMS.txt` and a `THIRD-PARTY-NOTICES.txt` (the licences of the Microsoft components, taken from the
+packages the build used). Without a certificate the build stops before building anything: use
 `.\build.ps1 -CreateSelfSignedCert` for a first self-signed build, or `-NoSign` for an unsigned one. See
 [docs/SIGNING.md](docs/SIGNING.md).
 

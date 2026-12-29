@@ -61,6 +61,14 @@ CloudLink now needs Windows 11. Nothing here is released yet.
   since the last tick; the download threads no longer send change notifications of their own, which WinUI
   does not allow.
 
+### Added
+- `THIRD-PARTY-NOTICES.md` lists the Microsoft components inside `CloudLink.exe` and the Store package (.NET,
+  the Windows App SDK, the WebView2 SDK and the Windows SDK projection for .NET), with their versions and
+  licences. `build.ps1` and `build-msix.ps1` write `THIRD-PARTY-NOTICES.txt` with their full licence and notice
+  texts, taken unchanged from the NuGet packages the build used; it is attached to each GitHub release and
+  included in the Store package. A build stops if a file comes from a package whose licence is not known, or
+  if `THIRD-PARTY-NOTICES.md` names another version.
+
 ### Fixed
 - Asking CloudLink to close again while its question *CloudLink is still working. Stop and close?* is open no
   longer opens a second question on top of the first.

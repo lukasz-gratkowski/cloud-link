@@ -2,7 +2,7 @@
 .SYNOPSIS
     Builds the Microsoft Store package of CloudLink. Output goes to .\publish-store.
 
-    tests -> publish (self-contained folder) -> icons -> AppxManifest.xml -> resources.pri -> .msix
+    tests -> publish (self-contained folder) -> notices -> icons -> AppxManifest.xml -> resources.pri -> .msix
 
     The package carries .NET and the Windows App SDK itself (self-contained), so it depends on no framework
     package. The package is left unsigned: the Store signs it. Nothing here installs or registers anything.
@@ -145,6 +145,12 @@ foreach ($needed in 'CloudLink.exe', 'CloudLink.Core.dll', 'Microsoft.WindowsApp
 $appPri = Join-Path $stage 'CloudLink.pri'
 if (-not (Test-Path -LiteralPath (Join-Path $layout 'CloudLink.pri'))) { throw 'The publish has no CloudLink.pri (the windows and WinUI''s texts).' }
 Move-Item -LiteralPath (Join-Path $layout 'CloudLink.pri') $appPri
+# The licences of the Microsoft components the package carries. The layout holds only what the publish wrote,
+# so tools\make-notices.ps1 checks every file in it, and a file whose licence is unknown stops the build here.
+# THIRD-PARTY-NOTICES.txt goes into the package as a plain file beside CloudLink.exe: resources.pri and the
+# manifest do not name it.
+$notices = & (Join-Path $PSScriptRoot 'tools\make-notices.ps1') -Publish $layout -Assets src\CloudLink\obj\project.assets.json `
+    -Rid "win-$Arch" -Out (Join-Path $layout 'THIRD-PARTY-NOTICES.txt') -Heading "AMG CloudLink $packageVersion"
 
 # --- 2. Icons and tiles, and the logo for the Store listing.
 & (Join-Path $PSScriptRoot 'tools\make-store-assets.ps1') -OutDir (Join-Path $layout 'Assets') -ListingDir (Join-Path $out 'listing') | Out-Null
@@ -240,5 +246,6 @@ if ($LASTEXITCODE -ne 0) { $log | Select-Object -Last 12 | Write-Host; throw 'ma
     SHA256    = (Get-FileHash $msix -Algorithm SHA256).Hash.ToLowerInvariant()
     Pictures  = "$($pictures.Count) manifest pictures resolved in resources.pri"
     Windows   = "$($pages.Count) compiled XAML files and WinUI's Polish texts in resources.pri"
+    Notices   = "THIRD-PARTY-NOTICES.txt in the package ($($notices.Components) components)"
     Listing   = Join-Path $out 'listing'
 } | Format-List
