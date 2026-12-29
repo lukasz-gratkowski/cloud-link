@@ -60,6 +60,10 @@ CloudLink now needs Windows 11. Nothing here is released yet.
 - The rows of the file list are now updated only by the window's 250 ms timer, for every row that changed
   since the last tick; the download threads no longer send change notifications of their own, which WinUI
   does not allow.
+- The README, the terms of use, the privacy statement, the security notes and the Store listing say that the
+  MIT licence covers CloudLink's own code, that the Microsoft components come under their own terms, and that
+  the Windows App SDK can send diagnostic data to Microsoft. CloudLink's own code still has no telemetry. The
+  privacy statement also says where the exe unpacks itself.
 
 ### Added
 - `THIRD-PARTY-NOTICES.md` lists the Microsoft components inside `CloudLink.exe` and the Store package (.NET,

@@ -9,6 +9,13 @@ program runs with is Microsoft's `System.Security.Cryptography.ProtectedData`, w
 DPAPI. `Microsoft.Windows.SDK.BuildTools`, which WinUI also brings, and `Microsoft.Windows.SDK.BuildTools.MSIX`
 are used when building only.
 
+Not all of that is under CloudLink's MIT licence. .NET and `System.Security.Cryptography.ProtectedData` are
+under the MIT licence and the WebView2 SDK under a BSD licence. The Windows App SDK and the Windows SDK
+projection for .NET (`Microsoft.Windows.SDK.NET.dll` and `WinRT.Runtime.dll`, which come with the Windows
+target framework) are under Microsoft's own licence terms, which allow their files to be shipped inside an app,
+a self-contained one included. [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) lists each of them with its
+version and licence.
+
 ```
 src/CloudLink.Core         everything but the windows, with no UI framework (CloudLink.Core.dll)
 ├── Core/

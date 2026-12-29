@@ -2,7 +2,7 @@ Polski: [Oświadczenie o ochronie prywatności CloudLink](pl/PRIVACY.md)
 
 # CloudLink privacy statement
 
-*Last updated: 17 December 2026*
+*Last updated: <publication date>*
 
 CloudLink is a program that runs on your own computer. AMG Cloud Engineering, its publisher, operates no
 service for it, and **CloudLink sends the publisher nothing**: no account details, no file names, no usage
@@ -23,13 +23,24 @@ Only the services you ask it to download from, and only from your computer:
 | Microsoft (sign-in, Microsoft Graph, OneDrive and SharePoint storage) | Your sign-in, made in your browser on Microsoft's own pages; the share links you paste; requests to list and download the files behind them. A work or school link (`...sharepoint.com`) is first opened without a sign-in, whether or not you are signed in: a guest visit to the organisation's SharePoint like the one a private browser window makes, which SharePoint sees as an anonymous use of the link from your internet address. If the link opens that way, its files are listed and downloaded without your account. The guest cookie SharePoint gives is kept in memory only and forgotten when CloudLink closes. |
 | Google (sign-in, Google Drive API) | The same, for Google Drive links; if you use an API key instead of signing in, that key. |
 
-Those exchanges are covered by Microsoft's and Google's own privacy statements. CloudLink contains no
-telemetry, analytics, advertising or update check, and contacts no other party. The guide and privacy buttons
-open pages on amgcloud.io, github.com, Microsoft and Google in your browser.
+Those exchanges are covered by Microsoft's and Google's own privacy statements. CloudLink's own code contains
+no telemetry, analytics, advertising or update check, and contacts no other party. The guide and privacy
+buttons open pages on amgcloud.io, github.com, Microsoft and Google in your browser.
 
 When its window comes to the front and the link box is empty, CloudLink looks at the text on the clipboard to
 see whether it is a share link, and puts it in the box if it is. Other text is ignored and not kept. Nothing
 from the clipboard is written to disk or sent anywhere.
+
+## Microsoft components inside CloudLink
+
+CloudLink's windows are built with Microsoft's Windows App SDK, whose components are included in
+`CloudLink.exe` and in the Microsoft Store package. Microsoft's licence terms for the Windows App SDK say that
+it may collect information about its use and send it to Microsoft. According to Microsoft, these components
+follow the diagnostic data setting in Windows (Settings → Privacy & security → Diagnostics & feedback), as the
+parts of Windows itself do. On Windows 11 Home and Pro that setting can limit diagnostic data to the required
+minimum but cannot turn it off. What these components send goes to Microsoft, not to the publisher, under the
+[Microsoft privacy statement](https://privacy.microsoft.com). CloudLink's own code does not use them to send
+anything.
 
 ## What CloudLink is allowed to do with your account
 
@@ -58,6 +69,11 @@ It holds:
   passwords, tokens or keys, and is never sent anywhere.
 
 The files you download are saved where you choose.
+
+`CloudLink.exe` from GitHub also unpacks the program itself, about 150 MB, to `%TEMP%\.net\CloudLink` the first
+time each version starts. That folder holds program files only, nothing about you or your downloads. CloudLink
+removes the folders that other versions left there by itself, and you can delete the folder whenever CloudLink
+is closed. The Microsoft Store version unpacks nothing.
 
 ## Removing it
 

@@ -10,8 +10,10 @@ English: [Security](../../SECURITY.md)
 - Nigdy nie uruchamia, nie otwiera ani nie rozpakowuje pobranych plików.
 - Łączy się wyłącznie z hostami logowania i hostami API firm Microsoft i Google, z hostem SharePoint, na
   który wskazuje link służbowy lub szkolny, oraz z adresami magazynu danych, które te hosty podają albo na
-  które przekierowują. Nie zawiera telemetrii i nie sprawdza aktualizacji. (Wersję ze sklepu Microsoft Store,
-  AMG CloudLink, aktualizuje Microsoft Store.)
+  które przekierowują. Własny kod CloudLink nie zawiera telemetrii i nie sprawdza aktualizacji. Składniki firmy
+  Microsoft, które zawiera CloudLink (zestaw Windows App SDK), mogą wysyłać firmie Microsoft dane
+  diagnostyczne; wyjaśnia to [oświadczenie o ochronie prywatności](PRIVACY.md). (Wersję ze sklepu Microsoft
+  Store, AMG CloudLink, aktualizuje Microsoft Store.)
 
 ## Logowanie i przechowywane dane
 

@@ -8,8 +8,10 @@ Polski: [Bezpieczeństwo](docs/pl/SECURITY.md)
   OneDrive link records the signed-in account as having opened it, as opening it in a browser does.
 - It never runs, opens or unpacks what it downloads.
 - It talks only to Microsoft's and Google's sign-in and API hosts, to the SharePoint host of a work or
-  school link, and to the storage addresses those hosts hand out or redirect to. There is no telemetry and
-  no update check. (The Microsoft Store version, AMG CloudLink, is updated by the Store.)
+  school link, and to the storage addresses those hosts hand out or redirect to. CloudLink's own code has no
+  telemetry and no update check. The Microsoft components it includes (the Windows App SDK) can send
+  diagnostic data to Microsoft, as the [privacy statement](docs/PRIVACY.md) explains. (The Microsoft Store
+  version, AMG CloudLink, is updated by the Store.)
 
 ## Sign-in and stored data
 

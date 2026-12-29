@@ -4,7 +4,7 @@ English: [CloudLink privacy statement](../PRIVACY.md)
 
 # Oświadczenie o ochronie prywatności CloudLink
 
-*Ostatnia aktualizacja: 17 grudnia 2026 r.*
+*Ostatnia aktualizacja: <data publikacji> r.*
 
 CloudLink to program, który działa na Twoim własnym komputerze. Jego wydawca, AMG Cloud Engineering, nie
 utrzymuje dla niego żadnej usługi, a **CloudLink niczego wydawcy nie wysyła**: ani danych konta, ani nazw
@@ -26,14 +26,27 @@ Tylko z usługami, z których na Twoje polecenie pobiera pliki, i tylko z Twojeg
 | Microsoft (logowanie, Microsoft Graph, magazyn danych OneDrive i SharePoint) | Twoje logowanie, które odbywa się w Twojej przeglądarce na stronach samej firmy Microsoft; wklejone przez Ciebie linki udostępniania; żądania pobrania listy plików, do których prowadzą te linki, i samych tych plików. CloudLink najpierw otwiera link służbowy lub szkolny (`...sharepoint.com`) bez logowania, niezależnie od tego, czy masz zalogowane konto. Jest to wizyta gościa w witrynie SharePoint organizacji, taka jak w oknie przeglądania prywatnego (InPrivate); SharePoint widzi ją jako anonimowe użycie linku z Twojego adresu IP. Jeśli link otworzy się w ten sposób, CloudLink odczyta listę plików i pobierze je bez użycia Twojego konta. Plik cookie gościa otrzymany od SharePoint jest przechowywany tylko w pamięci i przepada po zamknięciu CloudLink. |
 | Google (logowanie, Google Drive API) | To samo w przypadku linków Google Drive, a jeśli zamiast logowania używasz klucza API, także ten klucz. |
 
-Wymiana tych danych podlega oświadczeniom o ochronie prywatności firm Microsoft i Google. CloudLink nie
-zawiera telemetrii, narzędzi analitycznych, reklam ani funkcji sprawdzania aktualizacji i nie łączy się
+Wymiana tych danych podlega oświadczeniom o ochronie prywatności firm Microsoft i Google. Własny kod CloudLink
+nie zawiera telemetrii, narzędzi analitycznych, reklam ani funkcji sprawdzania aktualizacji i nie łączy się
 z żadnym innym podmiotem. Przyciski prowadzące do instrukcji i do informacji o prywatności otwierają
 w Twojej przeglądarce strony w witrynach amgcloud.io i github.com oraz w witrynach firm Microsoft i Google.
 
 Gdy okno CloudLink znajdzie się na pierwszym planie, a pole na link jest puste, CloudLink sprawdza, czy tekst
 w schowku jest linkiem udostępniania, i jeśli tak, wstawia go do tego pola. Inny tekst pomija i go nie zachowuje.
 Niczego ze schowka nie zapisuje na dysku ani nigdzie nie wysyła.
+
+## Składniki firmy Microsoft w CloudLink
+
+Okna CloudLink są zbudowane przy użyciu zestawu Windows App SDK firmy Microsoft, a jego składniki znajdują się
+w pliku `CloudLink.exe` i w pakiecie ze sklepu Microsoft Store. Warunki licencji, na których Microsoft
+udostępnia Windows App SDK, przewidują, że zestaw ten może zbierać informacje o tym, jak jest używany,
+i wysyłać je do firmy Microsoft. Według firmy Microsoft te składniki, tak jak części samego systemu Windows,
+stosują się do ustawienia danych diagnostycznych w systemie Windows (Ustawienia → Prywatność i zabezpieczenia
+→ Diagnostyka i opinie). W systemach Windows 11 Home i Windows 11 Pro to ustawienie pozwala ograniczyć dane
+diagnostyczne do wymaganego minimum, ale nie pozwala ich całkowicie wyłączyć. To, co wysyłają te składniki,
+trafia do firmy Microsoft, a nie do wydawcy, i podlega
+[oświadczeniu firmy Microsoft o ochronie prywatności](https://privacy.microsoft.com). Własny kod CloudLink
+niczego za ich pośrednictwem nie wysyła.
 
 ## Co CloudLink może robić z Twoim kontem
 
@@ -62,6 +75,12 @@ Znajdują się w nim:
   tokenów ani kluczy i nigdy nie jest nigdzie wysyłany.
 
 Pobrane pliki CloudLink zapisuje w miejscu, które wybierzesz.
+
+Plik `CloudLink.exe` z serwisu GitHub przy pierwszym uruchomieniu każdej wersji rozpakowuje też sam program
+(około 150 MB) do folderu `%TEMP%\.net\CloudLink`. Są tam wyłącznie pliki programu, bez żadnych informacji
+o Tobie ani o pobieranych plikach. Foldery, które zostawiły tam inne wersje, CloudLink usuwa sam, a cały
+folder możesz usunąć w dowolnej chwili, gdy CloudLink jest zamknięty. Wersja ze sklepu Microsoft Store
+niczego nie rozpakowuje.
 
 ## Usuwanie danych
 

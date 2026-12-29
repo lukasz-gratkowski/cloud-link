@@ -132,6 +132,10 @@ identity. See [docs/STORE.md](docs/STORE.md).
 
 [MIT](LICENSE). Copyright (c) 2026 AMG Cloud Engineering.
 
+The MIT licence covers CloudLink's own code. `CloudLink.exe` and the Microsoft Store package also contain
+software from Microsoft, such as .NET and the Windows App SDK, each under its own licence: see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Limits
 
 - Windows 11, 64-bit.

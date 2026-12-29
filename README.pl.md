@@ -146,6 +146,10 @@ zatwierdzone (commit). Parametr `-DryRun` pozwala wypróbować kompilację z wym
 
 [MIT](LICENSE) (po angielsku). Copyright (c) 2026 AMG Cloud Engineering.
 
+Licencja MIT obejmuje własny kod CloudLink. Plik `CloudLink.exe` i pakiet ze sklepu Microsoft Store zawierają
+też oprogramowanie firmy Microsoft, między innymi platformę .NET i zestaw Windows App SDK. Każdy z tych
+składników jest objęty własną licencją; zobacz [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (po angielsku).
+
 ## Ograniczenia
 
 - Windows 11, wersja 64-bitowa.
