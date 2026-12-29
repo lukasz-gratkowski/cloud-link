@@ -51,22 +51,58 @@ public sealed class TableColumnsTests
 
         Assert.Equal(62 / 1.5, w[Size], 9);
         foreach (double v in x.Concat(w)) Assert.Equal(Math.Round(v * 1.5), v * 1.5, 9);
-        // The file name gets what is left, in whole pixels too: 1000.5 - 41.33 - 110 - 280 - 56 = 513.17 DIPs.
-        Assert.Equal(770 / 1.5, w[File], 9);
+        // The file name gets what the others leave at their usual widths, in whole pixels too:
+        // 1000.5 - 90 - 110 - 280 - 56 = 464.5 DIPs, 696.75 pixels.
+        Assert.Equal(697 / 1.5, w[File], 9);
     }
 
     [Fact]
-    public void Dragging_an_edge_wider_takes_the_room_from_the_file_name_which_keeps_filling()
+    public void Dragging_an_edge_wider_moves_the_columns_right_of_it_and_the_file_name_keeps_filling()
     {
+        // As in 1.5.1: the file name keeps the room the other columns leave at their usual widths, so Size's
+        // edge moves with the pointer and Progress and Status move right. Before, the file name gave up what
+        // Size gained: Size's edge stayed where it was and the line left of Size moved instead.
         var columns = Columns();
 
         columns.Resize(Size, 150, 1000);
 
         var (x, w) = Slots(columns, 1000);
-        Assert.Equal([404, 150, 110, 280], w);
-        Assert.Equal(404 + 150, x[Progress]);
+        Assert.Equal([464, 150, 110, 280], w);
+        Assert.Equal([0, 464, 614, 724], x);
         Assert.True(columns.ByKey(File).Fills);
         Assert.True(columns.ByKey(Size).SetByUser);
+    }
+
+    [Theory]
+    [InlineData(File, 60, false)]
+    [InlineData(File, -100, false)]
+    [InlineData(Size, 60, false)]
+    [InlineData(Size, -30, false)]
+    [InlineData(Progress, 60, false)]
+    [InlineData(Progress, -30, false)]
+    [InlineData(Status, 40, false)]
+    [InlineData(Status, -100, false)]
+    [InlineData(Status, 40, true)]
+    [InlineData(Size, 60, true)]
+    public void The_dragged_edge_stays_under_the_pointer_whichever_column_it_belongs_to(int key, double dx, bool statusFirst)
+    {
+        var columns = Columns();
+        if (statusFirst) columns.Move(columns.DisplayIndex(Status), 0);
+        var (x0, w0) = Slots(columns, 1000);
+
+        // What ColumnHeaderRow does while the edge is dragged: the width at the press, plus how far the pointer moved.
+        columns.Resize(key, w0[key] + dx, 1000);
+
+        var (x, w) = Slots(columns, 1000);
+        Assert.Equal(x0[key] + w0[key] + dx, x[key] + w[key]);
+        foreach (var c in columns.InOrder.Where(c => c.Key != key))
+        {
+            // Every other column keeps its width; those right of the edge move with it, as in 1.5.1 (and can
+            // be pushed out of view at the right, as there), those left of it stay.
+            Assert.Equal(w0[c.Key], w[c.Key]);
+            bool right = columns.DisplayIndex(c.Key) > columns.DisplayIndex(key);
+            Assert.Equal(right ? x0[c.Key] + dx : x0[c.Key], x[c.Key]);
+        }
     }
 
     [Fact]
@@ -111,6 +147,8 @@ public sealed class TableColumnsTests
         Assert.Equal(140, columns.WidthOf(Progress, 1000));
         Assert.Equal(64, columns.WidthOf(Size, 1000));
         Assert.Equal(50, columns.ByKey(Size).Width);
+        // The file name gives up the room the larger text needs at the usual widths.
+        Assert.Equal(1000 - 155 - 140 - 280 - 56, columns.WidthOf(File, 1000));
 
         columns.Fit(Progress, 110, 70);
         columns.Fit(Size, 90, 41);
@@ -167,7 +205,8 @@ public sealed class TableColumnsTests
         Assert.Equal(72, columns.WidthOf(Size, 1000));
         Assert.True(columns.ByKey(Size).SetByUser);
         Assert.True(columns.ByKey(File).Fills);
-        Assert.Equal(1000 - 72 - 110 - 280 - 56, columns.WidthOf(File, 1000));
+        // The room the other columns leave at their usual widths, as 1.5.1 gave the file name.
+        Assert.Equal(1000 - 90 - 110 - 280 - 56, columns.WidthOf(File, 1000));
     }
 
     [Fact]
@@ -190,6 +229,21 @@ public sealed class TableColumnsTests
         Assert.True(columns.ByKey(File).Fills);
         Assert.False(columns.ByKey(File).SetByUser);
         Assert.True(columns.ByKey(Size).SetByUser);
+    }
+
+    [Fact]
+    public void Restore_keeps_a_text_size_change_made_during_the_drag()
+    {
+        var columns = Columns();
+        var before = columns.Snapshot();
+
+        columns.Resize(Size, 200, 1000);
+        columns.Fit(Progress, 140, 95);   // Windows' text size raised while the edge is held
+        columns.Restore(before);
+
+        Assert.Equal(90, columns.WidthOf(Size, 1000));
+        Assert.Equal(140, columns.WidthOf(Progress, 1000));
+        Assert.Equal(1000 - 90 - 140 - 280 - 56, columns.WidthOf(File, 1000));
     }
 
     [Fact]

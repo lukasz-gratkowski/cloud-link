@@ -12,6 +12,13 @@ public sealed class TableColumn(int key, string header, double width, double min
     /// <summary>The width in DIPs while the column does not fill.</summary>
     public double Width { get; internal set; } = width;
 
+    /// <summary>
+    /// The width the column has while nobody has chosen one: what it started with, or what
+    /// <see cref="TableColumns.Fit"/> gave it for Windows' text size. A column that fills takes the room the
+    /// others leave at these widths.
+    /// </summary>
+    public double UsualWidth { get; internal set; } = width;
+
     /// <summary>The least width the column is ever laid out at, so that its heading is never cut.</summary>
     public double MinWidth { get; internal set; } = minWidth;
 
@@ -83,7 +90,10 @@ public sealed class TableColumns
 
     /// <summary>
     /// Where each column starts and how wide it is, by key, in a list <paramref name="listWidth"/> wide. A
-    /// column that fills takes what the others and <see cref="Spare"/> leave, but never less than its minimum.
+    /// column that fills takes what the others leave at their usual widths (<see cref="TableColumn.UsualWidth"/>)
+    /// and <see cref="Spare"/>, but never less than its minimum. So dragging another column's edge leaves it
+    /// alone: the edge stays under the pointer and the columns right of it move, as in 1.5.1, which gave the
+    /// file name the room its fixed columns left.
     /// </summary>
     public void Slots(double listWidth, Span<double> x, Span<double> width)
     {
@@ -93,7 +103,7 @@ public sealed class TableColumns
         foreach (var c in _order)
         {
             if (c.Fills) filling++;
-            else taken += Px(Math.Max(c.Width, c.MinWidth));
+            else taken += Px(Math.Max(c.UsualWidth, c.MinWidth));
         }
         double left = filling > 0 ? (listWidth - taken - Spare) / filling : 0;
         double at = 0;
@@ -169,15 +179,18 @@ public sealed class TableColumns
     /// Widths that suit Windows' text size: <paramref name="width"/> for a column nobody has resized, and
     /// <paramref name="minWidth"/> as the least any column may be. A width someone chose is kept as chosen;
     /// while it is below the minimum the column is laid out at the minimum, and back at the chosen width once
-    /// the minimum falls again.
+    /// the minimum falls again. Either way the new width becomes the column's usual one, which a column that
+    /// fills leaves room for.
     /// </summary>
     public void Fit(int key, double width, double minWidth)
     {
         var c = ByKey(key);
-        double next = c.SetByUser ? c.Width : Math.Max(width, minWidth);
-        if (c.MinWidth == minWidth && c.Width == next) return;
+        double usual = Math.Max(width, minWidth);
+        double next = c.SetByUser ? c.Width : usual;
+        if (c.MinWidth == minWidth && c.Width == next && c.UsualWidth == usual) return;
         c.MinWidth = minWidth;
         c.Width = next;
+        c.UsualWidth = usual;
         Bump(false);
     }
 
@@ -192,7 +205,12 @@ public sealed class TableColumns
         var byKey = _order.ToDictionary(c => c.Key);
         _order.Clear();
         foreach (int key in saved.Order) _order.Add(byKey[key]);
-        foreach (var c in _order) (c.Width, c.Fills, c.SetByUser) = saved.States[c.Key];
+        foreach (var c in _order)
+        {
+            (c.Width, c.Fills, c.SetByUser) = saved.States[c.Key];
+            // A column nobody resized has its usual width, even if the text size changed since the snapshot.
+            if (!c.SetByUser && !c.Fills) c.Width = c.UsualWidth;
+        }
         Bump(reordered);
     }
 

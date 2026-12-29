@@ -184,9 +184,10 @@ carry on.
 
 The file list is a `FileTable`, a `ListView` with a header row in its template (`FileRows.xaml`). The header
 and every row lay themselves out from one `TableColumns` object in `CloudLink.Core`, which holds the order of
-the columns, their widths and the rules for them: the file name takes the room the others leave until someone
-drags its edge, no column gets narrower than its heading, and a width someone chose is kept when the window or
-the text size changes. Dragging a heading or an edge changes that object, and the header and the rows on screen
+the columns, their widths and the rules for them: the file name takes the room the others leave at their usual
+widths until someone drags its own edge (so a dragged edge stays under the pointer and the columns right of it
+move, as in 1.5.1), no column gets narrower than its heading, and a width someone chose is kept when the window
+or the text size changes. Dragging a heading or an edge changes that object, and the header and the rows on screen
 follow at once. Nothing of it is saved. Its automation peers (`FileTablePeers.cs`) show screen readers a table,
 as WPF's GridView did: a data grid with the Grid and Table patterns, a header of header items that a screen
 reader can resize, and cells with their row, column and heading, so Narrator can move cell by cell. WinUI 2.7.2
