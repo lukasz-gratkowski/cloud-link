@@ -287,11 +287,17 @@ public sealed partial class ColumnHeaderRow : Panel
     TableColumns.Saved? _before;
     UIElement? _keys;
 
+    // One delegate for AddHandler and RemoveHandler: C#/WinRT wraps each delegate object in a COM object of its
+    // own, and WinUI removes a handler only when it gets the same one it was given. A new delegate made from
+    // the same method would be left in place, and would go on taking every Escape after the drag.
+    readonly KeyEventHandler _onKey;
+
     /// <summary>How far the pointer moves on a pressed heading before it becomes a move (WPF's 4).</summary>
     const double Threshold = 4;
 
     public ColumnHeaderRow()
     {
+        _onKey = OnKey;
         _ghostText = new TextBlock { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
         _ghost = new Border
         {
@@ -527,11 +533,11 @@ public sealed partial class ColumnHeaderRow : Panel
         if (on && _keys is null && XamlRoot?.Content is UIElement root)
         {
             _keys = root;
-            _keys.AddHandler(PreviewKeyDownEvent, new KeyEventHandler(OnKey), true);
+            _keys.AddHandler(PreviewKeyDownEvent, _onKey, true);
         }
         else if (!on && _keys is not null)
         {
-            _keys.RemoveHandler(PreviewKeyDownEvent, new KeyEventHandler(OnKey));
+            _keys.RemoveHandler(PreviewKeyDownEvent, _onKey);
             _keys = null;
         }
     }
