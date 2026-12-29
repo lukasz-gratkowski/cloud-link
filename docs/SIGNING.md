@@ -31,10 +31,10 @@ download, and Smart App Control, if it is switched on in Windows 11, may block t
 
 **What the signature covers.** The checksum and the signature are those of `CloudLink.exe` as you downloaded
 it. On its first start the exe unpacks the program to `%TEMP%\.net\CloudLink` (see
-[Where things are kept](USER-GUIDE.md#the-unpacked-program-cloudlinkexe-from-github)). Of the files there,
-those from Microsoft (.NET and the Windows App SDK) carry Microsoft's own signatures. CloudLink's own three,
-`CloudLink.dll`, `CloudLink.Core.dll` and `pl\CloudLink.Core.resources.dll`, carry none: `build.ps1` signs the
-exe only.
+[The unpacked program](USER-GUIDE.md#the-unpacked-program-cloudlinkexe-from-github)). The DLLs and programs
+there that come from Microsoft (.NET and the Windows App SDK) carry Microsoft's own signatures. CloudLink's own
+three, `CloudLink.dll`, `CloudLink.Core.dll` and `pl\CloudLink.Core.resources.dll`, carry none: `build.ps1`
+signs the exe only. Other files there, such as the resource index `resources.pri`, carry no signature.
 
 A self-signed build is tamper-evident but its publisher is not vouched for by anyone. If you trust the person
 you got it from, you can make Windows trust their certificate on your own PC by importing the
@@ -44,7 +44,8 @@ Authorities** for your user. Only do this for a certificate you received from a 
 ## Signing a build
 
 `build.ps1` signs `publish\CloudLink.exe` with SHA-256 and a DigiCert timestamp, so the signature stays
-valid after the certificate expires. CloudLink's own files inside the exe are not signed one by one. It looks for a certificate in this order:
+valid after the certificate expires. It signs the exe as a whole, not CloudLink's own files inside it. It
+looks for a certificate in this order:
 
 1. `-CertThumbprint <thumbprint>` or the `CLOUDLINK_SIGN_THUMBPRINT` environment variable.
 2. A valid code-signing certificate in your certificate store whose subject starts with

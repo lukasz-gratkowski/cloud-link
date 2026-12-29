@@ -3,10 +3,11 @@
 CloudLink is a .NET 10 desktop application whose windows are built with WinUI 3, from the Windows App SDK
 2.7.2. The app takes it from one NuGet package, `Microsoft.WindowsAppSDK.WinUI`, which brings the SDK's Base,
 Foundation and InteractiveExperiences packages and `Microsoft.Web.WebView2` with it (CloudLink shows no web
-content; WebView2's two DLLs simply come along). .NET and the Windows App SDK runtime are bundled into
+content; WebView2's three DLLs simply come along). .NET and the Windows App SDK runtime are bundled into
 `CloudLink.exe` and into the Store package, so nothing has to be installed first. The only other package the
 program runs with is Microsoft's `System.Security.Cryptography.ProtectedData`, which `CloudLink.Core` uses for
-DPAPI. `Microsoft.Windows.SDK.BuildTools.MSIX` is used when building only.
+DPAPI. `Microsoft.Windows.SDK.BuildTools`, which WinUI also brings, and `Microsoft.Windows.SDK.BuildTools.MSIX`
+are used when building only.
 
 ```
 src/CloudLink.Core         everything but the windows, with no UI framework (CloudLink.Core.dll)
@@ -168,7 +169,7 @@ The windows are WinUI 3 windows. `Program.Main` settles the language before any 
 own texts follow .NET's culture, and WinUI's own texts, such as the menu of a text box, follow the process's
 preferred language, which is set to match. It then takes the mutex `Local\CloudLink.SingleInstance`. A second
 copy sets the event `Local\CloudLink.Wake` instead and exits, and the running copy comes forward. Every
-CloudLink since 1.0 uses these two names, so the exe and the Store version also find each other. Only then
+CloudLink since 1.2 uses these two names, so the exe and the Store version also find each other. Only then
 does WinUI start.
 
 Help and Settings are top-level windows of their own, owned by the main window and modal over it
@@ -211,8 +212,9 @@ use. When `DOTNET_BUNDLE_EXTRACT_BASE_DIR` makes .NET unpack somewhere else, it 
 package depends on no framework package and nothing is unpacked to `%TEMP%`. Its `resources.pri` holds the
 pictures and, merged in, the compiled windows and WinUI's texts; see [STORE.md](STORE.md#3-build-the-package).
 
-WinUI brings its own texts in 86 languages. The project keeps English and Polish only, and a publish stops if
-any other language is left in or one of en-us, en-GB and pl-PL is missing.
+WinUI brings its own texts in 86 languages. All of them stay in CloudLink's resource index. Of the `.mui`
+files beside WinUI's DLLs the project keeps English and Polish only, and a publish stops if any other
+language is left in or one of en-us, en-GB and pl-PL is missing.
 
 A folder build (`dotnet build src\CloudLink -c Release`) writes `CloudLink.exe` to
 `src\CloudLink\bin\Release\net10.0-windows10.0.19041.0\win-x64\`. Start it there, beside its files and under
