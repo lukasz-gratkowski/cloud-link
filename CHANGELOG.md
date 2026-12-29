@@ -23,10 +23,10 @@ CloudLink now needs Windows 11. Nothing here is released yet.
 - The buttons that are turned off while a download runs (Paste, Browse, Settings and the account buttons) now
   show their tooltips when the pointer rests on them; 1.5.1 showed none.
 - The columns of the file list can still be dragged wider, narrower and to another place, but no column gets
-  narrower than its heading or reaches past the edge of the list (1.5.1 let a column shrink to nothing or grow
-  without limit). A double click on the edge of a column fits it to its heading and the rows on screen, as
-  before; on the file name's edge it now gives the file name back the room that is left, instead of fitting it
-  to the longest name.
+  narrower than its heading, and the edge you drag stops at the edge of the list (1.5.1 let a column shrink to
+  nothing or grow without limit). The columns right of it can still be pushed out of view, as in 1.5.1. A
+  double click on the edge of a column fits it to its heading and the rows on screen, as before; on the file
+  name's edge it now gives the file name back the room that is left, instead of fitting it to the longest name.
 - Screen readers still read the file list as a table, cell by cell with each column's heading, and each row as
   its path and its status. Every cell now has a name of its own (1.5.1 named only the size), and the progress
   cell is read as its percentage.
