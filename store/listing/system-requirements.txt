@@ -1,3 +1,4 @@
+Windows 11, 64-bit
 Internet connection
 A web browser, for sign-in
 A Microsoft account, for most OneDrive links

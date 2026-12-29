@@ -133,7 +133,7 @@ identity. See [docs/STORE.md](docs/STORE.md).
 
 ## Limits
 
-- Windows 10 or 11, 64-bit.
+- Windows 11, 64-bit.
 - Google Forms, Sites and My Maps have no file content and are listed as skipped.
 - A Google document larger than 10 MB can only be exported when signed in (an API key is not enough).
 - Google Drive requires credentials that you create yourself; Google does not allow access without them.

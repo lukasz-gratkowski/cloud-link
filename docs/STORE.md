@@ -81,6 +81,8 @@ one of the windows or WinUI's Polish texts, none of which `makeappx` itself woul
 - `-DryRun` builds with a made-up identity into a folder of its own. That package cannot be uploaded either.
 - The version is the one in `Directory.Build.props` with `.0` added. The Store keeps the fourth part for
   itself, and every update needs a higher version.
+- The manifest asks for Windows 11 (`MinVersion` 10.0.22000.0, the first Windows 11), so the Store offers the
+  package only on Windows 11, as the listing says.
 - The logo for the listing is written to `publish-store\listing\store-logo-300.png`.
 
 ## 4. Try the package
@@ -189,7 +191,7 @@ counts below were taken from those files.
 | Product features | `features.txt` | 15 lines, the longest 107 characters | 20 features of 200 characters |
 | Keywords (formerly search terms) | `keywords.txt` | 7 terms, 17 words | 7 terms of 40 characters, 21 words; no other products' names (policy 10.1.3) |
 | Copyright and trademark info | `copyright.txt` | 171 characters | 200 |
-| Additional system requirements, minimum | `system-requirements.txt` | 5 lines | 11 of 200 characters |
+| Additional system requirements, minimum | `system-requirements.txt` | 6 lines | 11 of 200 characters |
 
 Other fields:
 
@@ -213,7 +215,7 @@ same as the English ones:
 | Product features | `pl/features.txt` | 15 lines, the longest 150 characters |
 | Keywords | `pl/keywords.txt` | 7 terms, 19 words, the longest 34 characters |
 | Copyright and trademark info | `pl/copyright.txt` | 166 characters |
-| Additional system requirements, minimum | `pl/system-requirements.txt` | 5 lines |
+| Additional system requirements, minimum | `pl/system-requirements.txt` | 6 lines |
 | What's new in this version | `pl/whats-new.txt` | 258 characters |
 | Screenshot captions | `pl/screenshot-captions.txt` | one line per picture |
 
@@ -313,6 +315,11 @@ What the placeholders need:
    language's `whats-new.txt` and any listing text that changed → **Submit for certification**.
    Windows installs Store updates by itself. CloudLink's manifest asks Windows to wait with an update until the
    app is closed, so a running download is not cut off (Windows 11 24H2 and later).
+
+From 1.6.0 on the package asks for Windows 11; 1.5.1 and earlier asked for Windows 10 version 2004. The Store
+gives each PC the highest version on the Packages page that the PC can run, so while a 1.5.1 package is still
+listed there, Windows 10 PCs are offered 1.5.1. Remove it there (**Remove**, under the package's details) so
+that the Store agrees with the listing. A Windows 10 PC that already has CloudLink keeps the version it has.
 
 Uploads can be scripted later with the Microsoft Store Developer CLI
 (`msstore publish <path to the .msix> -id 9NWN67GFKTF3`). It needs an Entra tenant linked to the Partner Center

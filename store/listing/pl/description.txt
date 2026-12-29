@@ -23,7 +23,7 @@ Konta służbowe i szkolne. Link organizacji, który nie jest udostępniony każ
 Google Drive. CloudLink nie ma własnej rejestracji w Google, dlatego dostęp konfigurujesz jednorazowo we własnej konsoli Google Cloud: tworzysz klucz API dla linków, które każdy może otworzyć, albo klienta OAuth dla linków prywatnych. Konfiguracja zajmuje od dziesięciu do piętnastu minut i obecnie jest bezpłatna. Obie możliwości opisuje krok po kroku instrukcja obsługi, którą otwiera przycisk „Instrukcja krok po kroku” w Ustawieniach.
 
 WYMAGANIA I OGRANICZENIA
-• Windows 10 lub 11, wersja 64-bitowa.
+• Windows 11, wersja 64-bitowa.
 • Formularze Google, Witryny Google i Moje mapy nie zawierają plików do pobrania i są pomijane.
 • Dokument Google większy niż 10 MB można wyeksportować tylko po zalogowaniu, a nie za pomocą klucza API.
 • CloudLink pobiera tylko to, do czego link daje Ci dostęp. Za to, czy masz prawo pobrać i zachować te treści, odpowiadasz Ty.

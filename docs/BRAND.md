@@ -55,5 +55,5 @@ screen, and progress. Status colours always come with a word; colour is never th
    follows the Windows animation setting.
 5. **Nothing is lost.** Stop, close and failure all leave the user able to continue.
 
-Type: Segoe UI Variable (the Windows system font). Icons: Segoe Fluent Icons, falling back to
-Segoe MDL2 Assets on Windows 10.
+Type: Segoe UI Variable (the Windows system font). Icons: Segoe Fluent Icons, which comes with
+Windows 11 (`App.xaml` still names Segoe MDL2 Assets after it, in case the font is missing).

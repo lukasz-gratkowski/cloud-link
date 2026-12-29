@@ -23,7 +23,7 @@ Work and school accounts. An organisation's link that is not shared with anyone 
 Google Drive. CloudLink has no Google registration of its own, so access is set up once in your own Google Cloud console: an API key for links that anyone can open, or an OAuth client for private links. The setup takes ten to fifteen minutes and is currently free of charge. The user guide on the product website describes both options step by step.
 
 REQUIREMENTS AND LIMITATIONS
-• Windows 10 or 11, 64-bit.
+• Windows 11, 64-bit.
 • Google Forms, Sites and My Maps have no downloadable file content and are skipped.
 • Google documents larger than 10 MB can be exported only when signed in, not with an API key.
 • CloudLink downloads only what a share link makes available to you. You are responsible for having the right to download and keep the content.

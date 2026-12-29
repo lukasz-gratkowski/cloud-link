@@ -147,7 +147,7 @@ zatwierdzone (commit). Parametr `-DryRun` pozwala wypróbować kompilację z wym
 
 ## Ograniczenia
 
-- Windows 10 lub 11, wersja 64-bitowa.
+- Windows 11, wersja 64-bitowa.
 - Formularze Google, Witryny Google i Moje mapy nie zawierają pliku do pobrania, więc na liście mają stan
   „Pominięto”.
 - Dokument Google większy niż 10 MB można wyeksportować tylko po zalogowaniu (klucz API nie wystarczy).
