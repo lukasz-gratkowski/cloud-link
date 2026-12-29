@@ -18,14 +18,19 @@ CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing he
   pointer; tooltips do not show on buttons that are turned off; `--software` (drawing without the graphics
   card, which only WPF had) is accepted but has no effect; `--light` and `--dark` no longer override a
   high-contrast theme.
-- For now, the columns of the file list can no longer be dragged wider or moved.
-- For screen readers the file list is now a list of rows, not a table. Each row is still read as its path and
-  its status, but Narrator can no longer move through the list column by column or read a column heading with
-  each cell.
+- The columns of the file list can still be dragged wider, narrower and to another place, but no column gets
+  narrower than its heading or reaches past the edge of the list (1.5.1 let a column shrink to nothing or grow
+  without limit). A double click on the edge of a column fits it to its heading and the rows on screen, as
+  before; on the file name's edge it now gives the file name back the room that is left, instead of fitting it
+  to the longest name.
+- Screen readers still read the file list as a table, cell by cell with each column's heading, and each row as
+  its path and its status. Every cell now has a name of its own (1.5.1 named only the size), and the progress
+  cell is read as its percentage.
 - WinUI's own texts, such as the menu of a text box, follow the language CloudLink speaks.
 - Text follows the Windows text size (Settings, Accessibility, Text size), which 1.5.1 ignored. With larger
-  text, the Size and Progress columns of the file list widen to fit, and the link box grows to keep room for
-  two lines, so its hint can wrap instead of being cut off; at the usual size nothing moves.
+  text, the Size and Progress columns of the file list widen to fit (a width you dragged a column to is kept,
+  as long as its heading fits), and the link box grows to keep room for two lines, so its hint can wrap
+  instead of being cut off; at the usual size nothing moves.
 - `CloudLink.exe` from `build.ps1` is still one file that needs nothing installed, now 65 MB instead of 59 MB.
   The first time a version starts, it unpacks itself to `%TEMP%\.net\CloudLink` (about 150 MB, once for each
   version), which makes that start take about 5 seconds; later starts take about 1 second. A few seconds after
@@ -55,6 +60,8 @@ CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing he
 ### Fixed
 - Asking CloudLink to close again while its question *CloudLink is still working. Stop and close?* is open no
   longer opens a second question on top of the first.
+- A width you give the file name's column by dragging its edge is kept when the window changes size; 1.5.1 set
+  the column's width again at every change.
 
 ## [1.5.1] - 2026-12-17
 

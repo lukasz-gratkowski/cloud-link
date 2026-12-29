@@ -22,6 +22,7 @@ src/CloudLink.Core         everything but the windows, with no UI framework (Clo
 │   ├── Loc.cs             the texts in English or Polish, and the amgcloud.io addresses
 │   ├── WindowsTheme.cs    the light or dark app mode chosen in Windows
 │   ├── ListUpdate.cs      the changes that bring a shown list up to date, row by row
+│   ├── TableColumns.cs    the file list's columns: their order, widths and the rules for dragging them
 │   ├── UnpackedCopies.cs  removes the folders older builds of the exe unpacked to %TEMP%
 │   └── Settings.cs        settings, the data folder, version info, log
 ├── Providers/
@@ -35,7 +36,9 @@ src/CloudLink              the program and its WinUI 3 windows (CloudLink.exe)
 ├── App.xaml(.cs)          brand colours for dark, light and high contrast, control styles, unexpected faults
 ├── Theme.cs               light or dark as Windows has it, motion preference
 ├── MainWindow.xaml(.cs)   the window
-├── FileRows.xaml(.cs)     one row of the file list
+├── FileTable.cs           the file list: columns that can be dragged, rows laid out from them
+├── FileTablePeers.cs      the file list as a table for screen readers
+├── FileRows.xaml(.cs)     the file list's template, its row and the styles of its header
 ├── HelpWindow.xaml(.cs)   in-app help
 ├── SettingsWindow.xaml(.cs)
 ├── Logo.xaml(.cs)         the mark, drawn from shapes
@@ -45,7 +48,7 @@ src/CloudLink              the program and its WinUI 3 windows (CloudLink.exe)
 ├── WindowPlacement.cs     sizes, centring, Help and Settings as owned windows
 ├── Native.cs, Taskbar.cs  message boxes, taskbar progress and the other Windows functions WinUI lacks
 └── app.manifest           per-monitor DPI, long paths
-tests/CloudLink.Tests      engine, provider, sign-in, text, list and clean-up tests (against CloudLink.Core, with a scripted local HTTP server)
+tests/CloudLink.Tests      engine, provider, sign-in, text, list, column and clean-up tests (against CloudLink.Core, with a scripted local HTTP server)
 tools/                     icon, Store asset and screenshot generators, app-registration check
 store/                     manifest, identity and listing texts of the Microsoft Store package (built by build-msix.ps1)
 branding/                  logo files for use outside the program
@@ -178,11 +181,19 @@ window, one at a time. WinUI ends the program when an exception leaves an `async
 callback, so each of those runs inside `Guard`, which logs the fault, shows its message and lets the program
 carry on.
 
-The file list is a `ListView` whose rows (`FileRows.xaml`) are grids with the same column widths as the header
-row above them. **In progress** and **Problems** show a second list, which `ListUpdate` keeps up to date in
-place: only the rows that leave are removed and only the rows that join are inserted, so the rows that stay
-keep their selection and keyboard focus. When the Windows text size is raised, the Size and Progress columns
-widen to fit their widest text, and the link box grows to keep two lines.
+The file list is a `FileTable`, a `ListView` with a header row in its template (`FileRows.xaml`). The header
+and every row lay themselves out from one `TableColumns` object in `CloudLink.Core`, which holds the order of
+the columns, their widths and the rules for them: the file name takes the room the others leave until someone
+drags its edge, no column gets narrower than its heading, and a width someone chose is kept when the window or
+the text size changes. Dragging a heading or an edge changes that object, and the header and the rows on screen
+follow at once. Nothing of it is saved. Its automation peers (`FileTablePeers.cs`) show screen readers a table,
+as WPF's GridView did: a data grid with the Grid and Table patterns, a header of header items that a screen
+reader can resize, and cells with their row, column and heading, so Narrator can move cell by cell. WinUI 2.7.2
+does not pass a table's own list of headings on to screen readers (fixed upstream after 2.7.2); the heading of
+each cell does come through. **In progress** and **Problems** show a second list, which `ListUpdate` keeps up
+to date in place: only the rows that leave are removed and only the rows that join are inserted, so the rows
+that stay keep their selection and keyboard focus. When the Windows text size is raised, the Size and Progress
+columns widen to fit their widest text, and the link box grows to keep two lines.
 
 `FileItem` is the only object shared between worker threads and the window. Workers update its fields and
 count each change, and never raise change notifications themselves. A 250 ms timer on the UI thread calls
