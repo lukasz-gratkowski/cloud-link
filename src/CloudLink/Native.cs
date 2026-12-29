@@ -81,6 +81,19 @@ static partial class Native
     public static bool SetProcessLanguage(string language) =>
         SetProcessPreferredUILanguages(0x8 /* MUI_LANGUAGE_NAME */, language + "\0\0", out _);
 
+    /// <summary>
+    /// The same for the Store version. A packaged process gets its preferred UI language again while WinUI
+    /// starts, from the package's language list (the Windows display languages the package has, else English),
+    /// which undoes <see cref="SetProcessLanguage"/>. This override puts the language first in that list.
+    /// Windows keeps it for the package from one start to the next, so it is set at every start, English as
+    /// well as Polish. Set before Application.Start.
+    /// </summary>
+    public static void SetPackageLanguage(string language)
+    {
+        try { Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = language; }
+        catch (Exception ex) { CloudLink.Core.Log.Write("The package's language could not be set: " + ex.Message); }
+    }
+
     [LibraryImport("kernel32.dll", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool SetProcessPreferredUILanguages(uint flags, string languages, out uint count);

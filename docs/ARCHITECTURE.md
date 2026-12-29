@@ -172,10 +172,11 @@ Access tokens live in memory and are refreshed shortly before they expire or whe
 
 The windows are WinUI 3 windows. `Program.Main` settles the language before any window exists: CloudLink's
 own texts follow .NET's culture, and WinUI's own texts, such as the menu of a text box, follow the process's
-preferred language, which is set to match. It then takes the mutex `Local\CloudLink.SingleInstance`. A second
-copy sets the event `Local\CloudLink.Wake` instead and exits, and the running copy comes forward. Every
-CloudLink since 1.2 uses these two names, so the exe and the Store version also find each other. Only then
-does WinUI start.
+preferred language, which is set to match. The Store version also sets the package's language override,
+because Windows sets a packaged process's language again from the package's language list while WinUI
+starts. It then takes the mutex `Local\CloudLink.SingleInstance`. A second copy sets the event
+`Local\CloudLink.Wake` instead and exits, and the running copy comes forward. Every CloudLink since 1.2 uses
+these two names, so the exe and the Store version also find each other. Only then does WinUI start.
 
 Help and Settings are top-level windows of their own, owned by the main window and modal over it
 (`WindowPlacement.ShowOwnedAsync`). Questions and error messages are Windows message boxes owned by the

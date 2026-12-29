@@ -26,6 +26,7 @@ static class Program
 
         // WinUI's own texts (the text box menu, for one) follow the process's language, not .NET's.
         Native.SetProcessLanguage(L.IsPolish ? "pl-PL" : "en-US");
+        if (AppPackage.IsPackaged) Native.SetPackageLanguage(L.IsPolish ? "pl-PL" : "en-US");
 
         // Two copies writing the same .part files would only get in each other's way. These are the objects
         // every CloudLink since 1.2 uses, so this copy also finds an older one, or the Store one, and wakes it.
