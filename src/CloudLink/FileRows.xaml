@@ -5,7 +5,9 @@
                     xmlns:core="using:CloudLink.Core">
     <!--
         One row of the file list, with the column widths of MainWindow's header row: the file name takes what is
-        left (at least 180), then 90, 110 and 280, and 56 at the right where WPF kept its scroll bar.
+        left (at least 180), then 90, 110 and 280, and 56 at the right where WPF kept its scroll bar. When Windows'
+        text size is raised, the main window widens the Size and Progress columns of the header and of every row
+        alike (MainWindow.FitColumns).
         It lives here rather than in MainWindow.xaml because the main window has an element named StatusText,
         and the WinUI 2.7.2 XAML compiler fails (WMC9999) when a compiled binding's row type has a member of the
         same name as an element in scope.
@@ -23,7 +25,8 @@
                        ToolTipService.ToolTip="{x:Bind DisplayPath}" AutomationProperties.HelpText="{x:Bind DisplayPath}">
                 <Run Text="{x:Bind FileName}" /><Run Text="{x:Bind FolderText}" Foreground="{ThemeResource IdleBrush}" />
             </TextBlock>
-            <TextBlock Grid.Column="1" Margin="13,0,0,0" VerticalAlignment="Center" Text="{x:Bind SizeText, Mode=OneWay}" />
+            <TextBlock Grid.Column="1" Margin="13,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Text="{x:Bind SizeText, Mode=OneWay}" />
             <ProgressBar Grid.Column="2" Style="{StaticResource RowProgress}" Width="88" Margin="19,0,0,0"
                          HorizontalAlignment="Left" VerticalAlignment="Center" Value="{x:Bind Percent, Mode=OneWay}" />
             <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="13,0,0,0" VerticalAlignment="Center"

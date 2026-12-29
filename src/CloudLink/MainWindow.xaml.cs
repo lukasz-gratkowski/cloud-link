@@ -30,6 +30,7 @@ public sealed partial class MainWindow : Window
     List<FileItem> _items = [];
     List<FileItem>? _listed;   // what the list shows before the All / In progress / Problems filter; null when empty
     ObservableCollection<FileItem>? _filtered;   // what In progress or Problems shows; null for All
+    GridLength _sizeColumn = new(90), _progressColumn = new(110);   // wider when Windows' text size is raised
     DownloadEngine? _engine;
     CancellationTokenSource? _cts;
     bool _busy, _downloading, _looking, _moving, _closed, _dialogOpen;
@@ -74,6 +75,11 @@ public sealed partial class MainWindow : Window
             _timer.Stop();
         };
         Root.Loaded += OnLoaded;
+        // Each row the list makes, or makes again for another file, gets the header's column widths.
+        FilesList.ContainerContentChanging += (_, e) =>
+        {
+            if (e.ItemContainer.ContentTemplateRoot is Grid row) FitRow(row);
+        };
         UpdateAccountButtons();
     }
 
@@ -828,6 +834,56 @@ public sealed partial class MainWindow : Window
         FilterProblems.IsChecked == true ? i => i.IsProblem
         : FilterActive.IsChecked == true ? i => i.IsActive
         : null;
+
+    /// <summary>
+    /// The Size heading is laid out first and again whenever its text grows or shrinks, which is when Windows'
+    /// text size changes (Settings, Accessibility, Text size): then the columns are fitted to the new size.
+    /// Its width changes only because of <see cref="FitColumns"/>, so that alone is not a reason.
+    /// </summary>
+    void SizeHeading_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.NewSize.Height != e.PreviousSize.Height) FitColumns();
+    }
+
+    /// <summary>
+    /// The Size and Progress columns are 90 and 110 DIPs wide, as in 1.5.1, which is enough at Windows' usual
+    /// text size. WinUI draws text larger when the text size is raised (WPF did not), so these two grow to fit
+    /// their headings and the widest size there can be, in the header and in every row alike; the file name
+    /// gives up the room. They never get narrower than in 1.5.1.
+    /// </summary>
+    void FitColumns()
+    {
+        if (_closed) return;
+        TextBlock size = Heading(1), progress = Heading(2);
+        // 1023.99 MB is as wide as a size gets: Format.Bytes moves on to the next unit at 1024.
+        double sizeWidth = Math.Max(TextWidth(size, size.Text) + 12, TextWidth(size, Format.Bytes(1_073_731_011)) + 13);
+        double progressWidth = TextWidth(progress, progress.Text) + 12;
+        const double gap = 4;   // between the text and the next column's line
+        _sizeColumn = new GridLength(Math.Max(90, Math.Ceiling(sizeWidth + gap)));
+        _progressColumn = new GridLength(Math.Max(110, Math.Ceiling(progressWidth + gap)));
+        FitRow(ColumnHeaders);
+        if (FilesList.ItemsPanelRoot is Panel rows)
+            foreach (var row in rows.Children)
+                if (row is SelectorItem { ContentTemplateRoot: Grid cells }) FitRow(cells);
+    }
+
+    /// <summary>Gives a row of the list, or the header row, the current widths of the Size and Progress columns.</summary>
+    void FitRow(Grid row)
+    {
+        row.ColumnDefinitions[1].Width = _sizeColumn;
+        row.ColumnDefinitions[2].Width = _progressColumn;
+    }
+
+    /// <summary>The header's text in a column (File 0, Size 1, Progress 2, Status 3).</summary>
+    TextBlock Heading(int column) => ColumnHeaders.Children.OfType<TextBlock>().First(t => Grid.GetColumn(t) == column);
+
+    /// <summary>How wide <paramref name="text"/> is in the font of <paramref name="like"/>, at Windows' text size.</summary>
+    static double TextWidth(TextBlock like, string text)
+    {
+        var probe = new TextBlock { Text = text, FontFamily = like.FontFamily, FontSize = like.FontSize, FontWeight = like.FontWeight };
+        probe.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+        return probe.DesiredSize.Width;
+    }
 
     // ---- status card ---------------------------------------------------------
 

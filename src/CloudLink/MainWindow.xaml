@@ -240,6 +240,7 @@
                                 with the same widths sits above a plain ListView whose rows use them too: the file name takes
                                 what is left (at least 180), then 90, 110 and 280, and 56 at the right where WPF kept its
                                 scroll bar (the rows: FileRows.xaml). Columns cannot be dragged wider or moved in this version.
+                                Size and Progress grow when Windows' text size is raised (FitColumns).
                             -->
                             <Grid Grid.Row="1">
                                 <Grid.RowDefinitions>
@@ -256,7 +257,8 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="{l:Loc Key=Main_Column_File}" Margin="12,0,0,0" VerticalAlignment="Center" />
                                     <Rectangle Grid.Column="1" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
-                                    <TextBlock Grid.Column="1" Text="{l:Loc Key=Main_Column_Size}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{l:Loc Key=Main_Column_Size}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                               SizeChanged="SizeHeading_SizeChanged" />
                                     <Rectangle Grid.Column="2" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />
                                     <TextBlock Grid.Column="2" Text="{l:Loc Key=Main_Column_Progress}" Margin="12,0,0,0" VerticalAlignment="Center" />
                                     <Rectangle Grid.Column="3" Width="2" Height="16" HorizontalAlignment="Left" Fill="{ThemeResource ColumnLineBrush}" />

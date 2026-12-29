@@ -24,6 +24,8 @@ Work towards moving the window from WPF to WinUI 3 (Windows App SDK 2.7.2). Noth
   be dragged wider or moved; tooltips do not show on buttons that are turned off; `--software` is accepted
   but has no effect; `--light` and `--dark` no longer override a high-contrast theme.
 - WinUI's own texts, such as the menu of a text box, follow the language CloudLink speaks.
+- Text follows the Windows text size (Settings, Accessibility, Text size), which 1.5.1 ignored. With larger
+  text, the Size and Progress columns of the file list widen to fit; at the usual size nothing moves.
 - `CloudLink.exe` from `build.ps1` is still one file, now 65 MB instead of 59 MB. On its first start it
   unpacks itself to `%TEMP%\.net\CloudLink` (about 150 MB, once for each version), which makes that start
   take 3 to 5 seconds; later starts take about 1 second. It also removes the folders that other versions
