@@ -5,14 +5,18 @@ and versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
-Version 1.6.0 in the making: CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2). Nothing
-here is released yet.
+Version 1.6.0 in the making: CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2), and
+CloudLink now needs Windows 11. Nothing here is released yet.
 
 ### Changed
 - The main window, Help and Settings are now WinUI 3 windows. Texts, sizes, switches, the single running copy
   (which still finds and wakes an older CloudLink or the Store one), the questions, the keyboard keys and the
   documentation pictures' demo states are as before. Help and Settings are still windows of their own, modal
-  over the main window.
+  over the main window. As before, the focus ring shows after a click as well as after a key, Download, Save
+  and Got it show the hand pointer, and the overall progress bar glides to each new value.
+- CloudLink now needs Windows 11, 64-bit; 1.5.1 and earlier said Windows 10 or 11. The Microsoft Store package
+  asks for Windows 11, so the Store offers this version only there. A Windows 10 PC that has CloudLink from
+  the Store keeps the version it has.
 - Small differences that come with WinUI: scroll bars show when the pointer is over them; the glow round the
   main button is drawn a little differently; `--software` (drawing without the graphics card, which only WPF
   had) is accepted but has no effect; `--light` and `--dark` no longer override a high-contrast theme.
