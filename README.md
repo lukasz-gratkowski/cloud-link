@@ -39,7 +39,8 @@ files themselves, one by one, resumes whatever was interrupted, and verifies eac
 1. Install **AMG CloudLink** from the [Microsoft Store](https://apps.microsoft.com/detail/9NWN67GFKTF3). The Store signs it and keeps it
    up to date. Or download `CloudLink.exe` from the [latest release](../../releases/latest), or
    [build it](#building): a single file, nothing to install; see [Verifying a download](docs/SIGNING.md) for its
-   signature and checksum.
+   signature and checksum. The first time a version starts, the exe unpacks itself to `%TEMP%\.net\CloudLink`
+   (about 150 MB), which takes about 5 seconds; later starts take about a second.
 2. Run it and paste a share link.
 3. Choose the folder to save to and press **Download**.
 
@@ -94,28 +95,37 @@ More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Building
 
-Requires Windows and the .NET 10 SDK.
+Requires Windows and the .NET 10 SDK. The `dotnet` command line is enough; Visual Studio is not needed.
+
+The first build downloads the Windows App SDK's NuGet packages, about 124 MB, which take about 500 MB once
+unpacked. NuGet keeps them in `%USERPROFILE%\.nuget\packages`, or in the folder named by the `NUGET_PACKAGES`
+environment variable if it is set, for example on another drive when C: is short of space.
 
 ```powershell
 .\build.ps1
 ```
 
-This runs the tests and writes a single self-contained `publish\CloudLink.exe` with a `SHA256SUMS.txt`, signed
-with your code-signing certificate (`-CertThumbprint` to name one). Without a certificate the build stops
-before building anything: use `.\build.ps1 -CreateSelfSignedCert` for a first self-signed build, or `-NoSign`
-for an unsigned one. See [docs/SIGNING.md](docs/SIGNING.md).
+This runs the tests and writes a single self-contained `publish\CloudLink.exe` (about 65 MB, with .NET and the
+Windows App SDK inside) with a `SHA256SUMS.txt`, signed with your code-signing certificate (`-CertThumbprint`
+to name one). Without a certificate the build stops before building anything: use
+`.\build.ps1 -CreateSelfSignedCert` for a first self-signed build, or `-NoSign` for an unsigned one. See
+[docs/SIGNING.md](docs/SIGNING.md).
 
 The tests drive the real download engine and both providers against a local server that cuts connections,
-stalls, throttles and corrupts data.
+stalls, throttles and corrupts data. `dotnet test -c Release` runs them on their own. To try a change without
+packing the single file, `dotnet build src\CloudLink -c Release` builds the program into
+`src\CloudLink\bin\Release\net10.0-windows10.0.19041.0\win-x64\`; start `CloudLink.exe` there, under its own
+name ([why](docs/ARCHITECTURE.md#the-exe-and-the-store-package)).
 
 ```powershell
 .\build-msix.ps1
 ```
 
 builds the package for the Microsoft Store instead (`publish-store\CloudLink_<version>.0_x64.msix`, unsigned:
-the Store signs it). It needs `makeappx.exe` and `makepri.exe` from the Windows SDK, the package identity
-from Partner Center in `store\identity.json`, and a committed working tree; `-DryRun` tries the build with a
-made-up identity. See [docs/STORE.md](docs/STORE.md).
+the Store signs it). It needs `makeappx.exe` and `makepri.exe` from the Windows SDK, or else the copies in the
+`Microsoft.Windows.SDK.BuildTools` NuGet package that the build downloads, the package identity from Partner
+Center in `store\identity.json`, and a committed working tree; `-DryRun` tries the build with a made-up
+identity. See [docs/STORE.md](docs/STORE.md).
 
 ## Licence
 

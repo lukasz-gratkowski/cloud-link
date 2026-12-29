@@ -117,6 +117,7 @@ app. Then check:
 | `Get-ChildItem "$env:LOCALAPPDATA\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink"` | `settings.json` and, after a sign-in, `microsoft.token` (the log appears with the first error or with **Open log**) |
 | **Help**, last card | Names that same folder; **Open that folder** opens it |
 | **Help → Open log** | Notepad shows the log, without offering to create a file |
+| **Language** set to **Polski** in Settings, CloudLink started again, then Help, Settings and a right-click in the link box | Both windows open, in Polish; the menu's commands are in Polish too, for example *Wklej* and *Zaznacz wszystko* (WinUI's own texts, read from the package's resource index) |
 | **Save to** set to a folder under `AppData` | Refused with an explanation |
 | Signed in, network unplugged, then **Download** | After about a minute: *The link could not be opened*, with a network message; no crash |
 | A second start | Brings the first window forward |
@@ -324,6 +325,7 @@ account and an Entra application with the Manager role, and it cannot make the f
 | Name in the Start menu | none (a single file) | AMG CloudLink |
 | Signed by | a self-signed certificate (Windows says *Unknown publisher*) | the Store |
 | Updates | download the new exe | the Store, by itself |
+| Program files | unpacked on the first start of each version to `%TEMP%\.net\CloudLink` (about 150 MB; that start takes about 5 seconds); each start removes the folders other versions left there | installed by Windows with the package, removed on uninstall |
 | Settings, sign-ins, log | `%LOCALAPPDATA%\CloudLink`, kept until deleted | `%LOCALAPPDATA%\Packages\AMGCloudEngineering.AMGCloudLink_zwcny3vzz9sd6\LocalCache\Local\CloudLink`, removed on uninstall |
 | Version line in the window | `Version 1.5.1 (commit)` | `Version 1.5.1, Microsoft Store`; Help and Settings add the commit |
 | Saving under `AppData` | allowed | refused: Windows would keep the files where File Explorer does not show them |

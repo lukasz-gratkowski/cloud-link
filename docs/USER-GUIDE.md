@@ -22,7 +22,9 @@ Polski: [Instrukcja obsługi CloudLink](pl/USER-GUIDE.md)
 - **Microsoft Store**: install [AMG CloudLink](https://apps.microsoft.com/detail/9NWN67GFKTF3). The Store signs it and keeps it up to date.
 - **GitHub**: download `CloudLink.exe` from the
   [latest release](https://github.com/lukasz-gratkowski/cloud-link/releases/latest). It is a single file that
-  needs no installing; see [Checking your download](#checking-your-download).
+  needs no installing; see [Checking your download](#checking-your-download). The first time a new version
+  starts, it unpacks itself to your temporary folder (about 150 MB), so that start takes about 5 seconds; later
+  starts take about a second. See [Where things are kept](#where-things-are-kept).
 
 ## The window
 
@@ -38,6 +40,9 @@ From top to bottom:
    to go, and with problems.
 4. **Files**. Every file with its own progress and status. **In progress** and **Problems** narrow
    the list.
+
+Text in the window follows the Windows text size (Settings → Accessibility → Text size). With larger text the
+Size and Progress columns widen and the link box grows to fit.
 
 ## Language
 
@@ -340,6 +345,7 @@ file has small letters. [Verifying and signing](SIGNING.md) explains the signatu
 | **Google hasn't verified this app** in the browser | Expected for your own project in *Testing*. Press **Continue**. |
 | The browser opens for a Google sign-in although you were signed in | In Google's *Testing* state a sign-in lasts seven days. Sign in again. |
 | A Google document fails, saying it is *too large to be exported* | Documents over 10 MB can only be exported when signed in, not with an API key. |
+| `CloudLink.exe` takes several seconds to show its window | Expected the first time a new version starts: it unpacks itself first (see [Where things are kept](#where-things-are-kept)). Later starts take about a second. |
 | Windows says *Unknown publisher* when starting CloudLink | See [Checking your download](#checking-your-download). |
 | Windows blocks CloudLink and does not offer **Run anyway** | Smart App Control is switched on in Windows 11. See [Checking your download](#checking-your-download). |
 | Something else | **Help → Open log** shows what happened, with the service's own error text. |
@@ -365,3 +371,17 @@ The folder holds:
 
 Deleting the folder resets CloudLink. Downloaded files are tagged as coming from the internet, the same way
 browsers tag them, so Windows and Office apply their usual caution when you open them.
+
+### The unpacked program (`CloudLink.exe` from GitHub)
+
+`CloudLink.exe` holds the whole program in one file. The first time a version starts, it unpacks itself to a
+folder with a 12-character name in `%TEMP%\.net\CloudLink`, one folder for each version (about 150 MB), and
+runs from there. A copy that your browser renamed, such as `CloudLink (1).exe`, uses `%TEMP%\.net\CloudLink (1)`
+instead. Nothing in these folders is a setting or a sign-in.
+
+A few seconds after it starts, CloudLink removes the folders that other versions left there. A folder that is
+in use, or was written in the last ten minutes, stays until a later start.
+
+To remove it yourself, close CloudLink and delete `%TEMP%\.net\CloudLink` (and any `CloudLink (1)` beside it).
+The next start unpacks it again. The Microsoft Store version unpacks nothing: Windows installs it, and removes
+it when you uninstall CloudLink.

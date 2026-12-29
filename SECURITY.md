@@ -52,6 +52,16 @@ Polski: [Bezpieczeństwo](docs/pl/SECURITY.md)
   Office Protected View still apply when a downloaded file is opened.
 - Content is verified against the checksum the service lists.
 
+## The unpacked program
+
+- `CloudLink.exe` from GitHub unpacks itself on its first start to `%TEMP%\.net\CloudLink\<build id>` and runs
+  from there. [docs/SIGNING.md](docs/SIGNING.md) says which of those files are signed. The Microsoft Store
+  version unpacks nothing.
+- A few seconds after it starts, it deletes the folders that other builds unpacked there. It deletes only
+  folders in `%TEMP%\.net\CloudLink` (or `CloudLink (1)` and the like, for a renamed copy) that are named like a
+  build and hold a CloudLink build's files, and none that is in use or was written in the last ten minutes. If
+  `DOTNET_BUNDLE_EXTRACT_BASE_DIR` tells .NET to unpack somewhere else, it deletes nothing.
+
 ## Permissions requested
 
 | Service | Scope | Why |
