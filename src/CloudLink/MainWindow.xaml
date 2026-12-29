@@ -61,23 +61,30 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
+                        <!-- The buttons a download turns off sit in a TipArea, which shows their tooltip meanwhile. -->
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button x:Name="MicrosoftButton" Style="{StaticResource GhostButton}" Click="Microsoft_Click" Margin="0,0,8,0" TabIndex="20">
-                                <StackPanel Orientation="Horizontal">
-                                    <l:StatusDot x:Name="MicrosoftDot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="MicrosoftText" Text="{l:Loc Key=Main_Account_MicrosoftSignIn}" MaxWidth="220" TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
-                            </Button>
-                            <Button x:Name="GoogleButton" Style="{StaticResource GhostButton}" Click="Google_Click" Margin="0,0,8,0" TabIndex="21">
-                                <StackPanel Orientation="Horizontal">
-                                    <l:StatusDot x:Name="GoogleDot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="GoogleText" Text="{l:Loc Key=Main_Account_GoogleSetUp}" MaxWidth="220" TextTrimming="CharacterEllipsis" />
-                                </StackPanel>
-                            </Button>
+                            <l:TipArea Margin="0,0,8,0">
+                                <Button x:Name="MicrosoftButton" Style="{StaticResource GhostButton}" Click="Microsoft_Click" TabIndex="20">
+                                    <StackPanel Orientation="Horizontal">
+                                        <l:StatusDot x:Name="MicrosoftDot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="MicrosoftText" Text="{l:Loc Key=Main_Account_MicrosoftSignIn}" MaxWidth="220" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Button>
+                            </l:TipArea>
+                            <l:TipArea Margin="0,0,8,0">
+                                <Button x:Name="GoogleButton" Style="{StaticResource GhostButton}" Click="Google_Click" TabIndex="21">
+                                    <StackPanel Orientation="Horizontal">
+                                        <l:StatusDot x:Name="GoogleDot" Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="GoogleText" Text="{l:Loc Key=Main_Account_GoogleSetUp}" MaxWidth="220" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Button>
+                            </l:TipArea>
                             <Button x:Name="HelpButton" Style="{StaticResource IconButton}" Click="Help_Click" Margin="0,0,8,0" Content="&#xE897;"
                                     ToolTipService.ToolTip="{l:Loc Key=Main_Help_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Help_ToolTip}" AutomationProperties.Name="{l:Loc Key=Main_Help}" TabIndex="22" />
-                            <Button x:Name="SettingsButton" Style="{StaticResource IconButton}" Click="Settings_Click" Content="&#xE713;"
-                                    ToolTipService.ToolTip="{l:Loc Key=Main_Settings}" AutomationProperties.HelpText="{l:Loc Key=Main_Settings}" AutomationProperties.Name="{l:Loc Key=Main_Settings}" TabIndex="23" />
+                            <l:TipArea>
+                                <Button x:Name="SettingsButton" Style="{StaticResource IconButton}" Click="Settings_Click" Content="&#xE713;"
+                                        ToolTipService.ToolTip="{l:Loc Key=Main_Settings}" AutomationProperties.HelpText="{l:Loc Key=Main_Settings}" AutomationProperties.Name="{l:Loc Key=Main_Settings}" TabIndex="23" />
+                            </l:TipArea>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <l:Logo Width="40" Height="40" Margin="0,0,12,0" />
@@ -113,14 +120,16 @@
                             <TextBlock x:Name="LinksHint" Grid.Row="1" IsHitTestVisible="False" Opacity="0.65" Margin="11,6,7,0"
                                        VerticalAlignment="Top" MaxHeight="55" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
                                        Text="{l:Loc Key=Main_Links_Hint}" />
-                            <Button x:Name="PasteButton" Grid.Row="1" Grid.Column="1" Style="{StaticResource GhostButton}" Click="Paste_Click"
-                                    Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Top" ToolTipService.ToolTip="{l:Loc Key=Main_Paste_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Paste_ToolTip}"
-                                    TabIndex="2" AutomationProperties.Name="{l:Loc Key=Main_Paste_Name}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE77F;" Margin="0,2,8,0" />
-                                    <TextBlock Text="{l:Loc Key=Main_Paste}" />
-                                </StackPanel>
-                            </Button>
+                            <l:TipArea Grid.Row="1" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Top">
+                                <Button x:Name="PasteButton" Style="{StaticResource GhostButton}" Click="Paste_Click"
+                                        MinWidth="104" ToolTipService.ToolTip="{l:Loc Key=Main_Paste_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Paste_ToolTip}"
+                                        TabIndex="2" AutomationProperties.Name="{l:Loc Key=Main_Paste_Name}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE77F;" Margin="0,2,8,0" />
+                                        <TextBlock Text="{l:Loc Key=Main_Paste}" />
+                                    </StackPanel>
+                                </Button>
+                            </l:TipArea>
 
                             <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,14,0,0">
                                 <Grid.RowDefinitions>
@@ -135,14 +144,16 @@
                                 <TextBlock Style="{StaticResource Caption}" Text="{l:Loc Key=Main_SaveTo_Caption}" Margin="2,0,0,6" />
                                 <TextBox x:Name="DestinationBox" Grid.Row="1" VerticalAlignment="Center"
                                          AutomationProperties.Name="{l:Loc Key=Main_Destination_Name}" TabIndex="3" />
-                                <Button x:Name="BrowseButton" Grid.Row="1" Grid.Column="1" Style="{StaticResource GhostButton}" Click="Browse_Click"
-                                        Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Center" ToolTipService.ToolTip="{l:Loc Key=Main_Browse_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Browse_ToolTip}"
-                                        TabIndex="4" AutomationProperties.Name="{l:Loc Key=Main_Browse_Name}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE8B7;" Margin="0,2,8,0" />
-                                        <TextBlock Text="{l:Loc Key=Main_Browse}" />
-                                    </StackPanel>
-                                </Button>
+                                <l:TipArea Grid.Row="1" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <Button x:Name="BrowseButton" Style="{StaticResource GhostButton}" Click="Browse_Click"
+                                            MinWidth="104" ToolTipService.ToolTip="{l:Loc Key=Main_Browse_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Browse_ToolTip}"
+                                            TabIndex="4" AutomationProperties.Name="{l:Loc Key=Main_Browse_Name}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE8B7;" Margin="0,2,8,0" />
+                                            <TextBlock Text="{l:Loc Key=Main_Browse}" />
+                                        </StackPanel>
+                                    </Button>
+                                </l:TipArea>
                                 <Grid Grid.Row="1" Grid.Column="2" Margin="18,0,0,0" MinWidth="168">
                                     <!-- Enter presses it from anywhere but the link box (WPF's IsDefault); see Enter_Invoked. -->
                                     <l:GlowButton x:Name="StartButton" Style="{StaticResource PrimaryButton}" Click="Start_Click" TabIndex="5"
