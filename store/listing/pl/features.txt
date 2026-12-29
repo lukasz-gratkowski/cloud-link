@@ -12,4 +12,4 @@ Tylko pobieranie: nigdy niczego nie przekazuje do chmury, nie zmienia ani nie us
 Pobrane pliki są oznaczane jako pochodzące z internetu, więc Windows i Office zachowują zwykłą ostrożność
 Jasny i ciemny motyw, zgodnie z ustawieniem systemu Windows
 Po polsku i po angielsku, zgodnie z językiem systemu Windows lub wyborem w Ustawieniach
-Bez telemetrii i reklam; bezpłatny, z otwartym kodem źródłowym na licencji MIT
+Bez reklam i bez własnej telemetrii; bezpłatny, z otwartym kodem źródłowym na licencji MIT

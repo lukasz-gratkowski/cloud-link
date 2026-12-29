@@ -29,9 +29,9 @@ WYMAGANIA I OGRANICZENIA
 • CloudLink pobiera tylko to, do czego link daje Ci dostęp. Za to, czy masz prawo pobrać i zachować te treści, odpowiadasz Ty.
 
 PRYWATNOŚĆ
-CloudLink działa na Twoim komputerze i łączy się wyłącznie z usługami firm Microsoft i Google, aby otworzyć podane przez Ciebie linki. Nie zawiera telemetrii ani reklam i niczego nie wysyła do AMG Cloud Engineering. Logowanie odbywa się na stronach Microsoft lub Google w Twojej przeglądarce, więc CloudLink nigdy nie widzi Twojego hasła. Sesje logowania są przechowywane na Twoim komputerze, zaszyfrowane dla Twojego konta Windows. Otwarcie linku po zalogowaniu jest odnotowywane na Twoim koncie, tak samo jak przy otwarciu linku w przeglądarce.
+CloudLink działa na Twoim komputerze i łączy się wyłącznie z usługami firm Microsoft i Google, aby otworzyć podane przez Ciebie linki. Jego własny kod nie zawiera telemetrii ani reklam, a sam program niczego nie wysyła do AMG Cloud Engineering. Składniki firmy Microsoft, przy użyciu których jest zbudowany (zestaw Windows App SDK), mogą wysyłać firmie Microsoft dane diagnostyczne; według firmy Microsoft stosują się przy tym do ustawienia danych diagnostycznych w systemie Windows. Logowanie odbywa się na stronach Microsoft lub Google w Twojej przeglądarce, więc CloudLink nigdy nie widzi Twojego hasła. Sesje logowania są przechowywane na Twoim komputerze, zaszyfrowane dla Twojego konta Windows. Otwarcie linku po zalogowaniu jest odnotowywane na Twoim koncie, tak samo jak przy otwarciu linku w przeglądarce.
 
 BEZPŁATNY, Z OTWARTYM KODEM ŹRÓDŁOWYM
-CloudLink jest bezpłatny i udostępniony na licencji MIT. Kod źródłowy jest publicznie dostępny w serwisie GitHub.
+CloudLink jest bezpłatny, a jego własny kod jest udostępniony na licencji MIT; składniki firmy Microsoft, które zawiera program, są objęte własnymi warunkami tej firmy. Kod źródłowy jest publicznie dostępny w serwisie GitHub.
 
 AMG CloudLink nie jest powiązany z firmami Microsoft ani Google i nie jest przez nie popierany ani sponsorowany. Microsoft, OneDrive i SharePoint są znakami towarowymi grupy firm Microsoft. Google Drive jest znakiem towarowym Google LLC.

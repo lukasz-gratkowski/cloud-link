@@ -136,10 +136,11 @@ cd "<Windows Kits>\10\App Certification Kit"
 
 ## 5. Before you submit
 
-- Publish the current [privacy statement](PRIVACY.md), [user guide](USER-GUIDE.md) and
-  [security notes](../SECURITY.md) on amgcloud.io, then open the live pages and look for the date of the
-  privacy statement and for "Route A" in the guide. The Store links to the privacy page and certification reads
-  it; the listing and the notes for certification send people to the guide.
+- Publish the current [privacy statement](PRIVACY.md), [terms of use](TERMS.md), [user guide](USER-GUIDE.md),
+  [security notes](../SECURITY.md) and licence page (the MIT licence with its section on the Microsoft
+  components) on amgcloud.io, then open the live pages and look for the dates of the privacy statement and the
+  terms and for "Route A" in the guide. The Store links to the privacy page and the licence page, and
+  certification reads them; the listing and the notes for certification send people to the guide.
 - Try the two paths that have not been run yet, or take them out of the listing (section 7 says where):
   Google sign-in for private links, and a work or school Microsoft account on a SharePoint link. Microsoft's
   certification guidance asks for finished products.
@@ -187,7 +188,7 @@ counts below were taken from those files.
 | Field in Partner Center | File | Length | Limit |
 |---|---|---|---|
 | Short description | `short-description.txt` | 239 characters | 1,000; the first 270 are shown in some places |
-| Description | `description.txt` | about 4,600 characters | 10,000; plain text, no web addresses |
+| Description | `description.txt` | about 4,900 characters | 10,000; plain text, no web addresses |
 | Product features | `features.txt` | 15 lines, the longest 107 characters | 20 features of 200 characters |
 | Keywords (formerly search terms) | `keywords.txt` | 7 terms, 17 words | 7 terms of 40 characters, 21 words; no other products' names (policy 10.1.3) |
 | Copyright and trademark info | `copyright.txt` | 171 characters | 200 |
@@ -197,8 +198,11 @@ Other fields:
 
 - **What's new in this version**: `whats-new.txt`, 437 characters of 1,500 (empty for a first submission).
 - **Developed by**: AMG Cloud Engineering
-- **Additional license terms**: the text of [LICENSE](../LICENSE), or the address
-  `https://amgcloud.io/apps/cloudlink/license/`. Left empty, Microsoft's standard terms apply instead of MIT.
+- **Additional license terms**: the address `https://amgcloud.io/apps/cloudlink/license/`. That page holds the
+  MIT licence and says which Microsoft components the package contains and under which terms, which the
+  Windows App SDK's licence asks users to be given ([THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)). The
+  text of [LICENSE](../LICENSE) alone would leave them out. Left empty, Microsoft's standard terms apply
+  instead.
 
 The description opens with what the app depends on (policy 10.2.4) and ends with the trademark and
 no-affiliation lines.
@@ -211,7 +215,7 @@ same as the English ones:
 | Field | File | Length |
 |---|---|---|
 | Short description | `pl/short-description.txt` | 268 characters |
-| Description | `pl/description.txt` | about 5,200 characters |
+| Description | `pl/description.txt` | about 5,600 characters |
 | Product features | `pl/features.txt` | 15 lines, the longest 150 characters |
 | Keywords | `pl/keywords.txt` | 7 terms, 19 words, the longest 34 characters |
 | Copyright and trademark info | `pl/copyright.txt` | 166 characters |

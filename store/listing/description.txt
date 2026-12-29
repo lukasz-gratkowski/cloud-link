@@ -29,9 +29,9 @@ REQUIREMENTS AND LIMITATIONS
 • CloudLink downloads only what a share link makes available to you. You are responsible for having the right to download and keep the content.
 
 PRIVACY
-CloudLink runs on your PC and communicates only with Microsoft and Google, for the links you provide. It contains no telemetry and no advertising, and sends nothing to AMG Cloud Engineering. Sign-in takes place on Microsoft's or Google's own pages in your browser, so CloudLink never sees your password. Sign-ins are stored on your PC, encrypted for your Windows account. Opening a link after signing in is recorded against your account, as it is when you open the link in a browser.
+CloudLink runs on your PC and communicates only with Microsoft and Google, for the links you provide. Its own code contains no telemetry and no advertising, and it sends nothing to AMG Cloud Engineering. The Microsoft components it is built with (the Windows App SDK) can send diagnostic data to Microsoft; according to Microsoft, they follow the diagnostic data setting in Windows. Sign-in takes place on Microsoft's or Google's own pages in your browser, so CloudLink never sees your password. Sign-ins are stored on your PC, encrypted for your Windows account. Opening a link after signing in is recorded against your account, as it is when you open the link in a browser.
 
 FREE AND OPEN SOURCE
-CloudLink is free of charge and released under the MIT licence. The source code is publicly available on GitHub.
+CloudLink is free of charge and its own code is released under the MIT licence; the Microsoft components it includes come under Microsoft's own terms. The source code is publicly available on GitHub.
 
 AMG CloudLink is not affiliated with, endorsed by or sponsored by Microsoft or Google. Microsoft, OneDrive and SharePoint are trademarks of the Microsoft group of companies. Google Drive is a trademark of Google LLC.

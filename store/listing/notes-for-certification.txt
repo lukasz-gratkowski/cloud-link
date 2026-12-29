@@ -1,6 +1,6 @@
 Date: [DATE]. AMG CloudLink [VERSION], first submission.
 
-The app downloads the files behind a OneDrive or Google Drive share link into a folder you choose. It only downloads (Microsoft Graph, Google Drive API). No purchases, advertising, telemetry or account with us.
+The app downloads the files behind a OneDrive or Google Drive share link into a folder you choose. It only downloads (Microsoft Graph, Google Drive API). No purchases, advertising or account with us; our own code has no telemetry.
 
 TEST 1, GOOGLE DRIVE, NO SIGN-IN (2 minutes)
 Google requires credentials that each user creates, so the button reads "Google: set up".
