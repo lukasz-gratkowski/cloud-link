@@ -520,7 +520,7 @@ public sealed partial class MainWindow : Window
         Show(null);
         StatsPanel.Visibility = Visibility.Collapsed;
         CountText.Text = L.T("Main_Files_Caption");
-        SetProgress(0);
+        SetProgress(0, animate: false);
         Native.PreventSleep(true);
 
         string step = L.T("Main_Status_SignInFailed");
@@ -959,10 +959,10 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// The overall bar. WPF eased it to each new value; in WinUI that would be a dependent animation, redrawn by
-    /// the window's thread every frame for as long as a download runs, so the bar steps four times a second instead.
+    /// The overall bar. As in WPF, a new value glides in over 350 ms, slowing down at the end, unless animations
+    /// are off (Windows' setting, a remote session, demo mode); the start of a run and the demo set it at once.
     /// </summary>
-    void SetProgress(double value) => OverallBar.Value = value;
+    void SetProgress(double value, bool animate = true) => OverallBar.Show(value, animate && Theme.Motion);
 
     /// <summary>The badge pops, and on success the tick draws itself.</summary>
     void Celebrate(bool success)
@@ -1135,7 +1135,7 @@ public sealed partial class MainWindow : Window
         Say(Stage.Running, L.F("Main_Status_Downloading", Amount(648, "MB"), Amount(1.69, "GB")),
             L.F("Main_Status_SpeedTimeLeft", Amount(11.4, "MB/s"), Format.Duration(TimeSpan.FromSeconds(92))));
         PercentText.Text = "36%";
-        SetProgress(36);
+        SetProgress(36, animate: false);
 
         string[] args = Environment.GetCommandLineArgs();
         bool google = args.Contains("--google");
@@ -1159,7 +1159,7 @@ public sealed partial class MainWindow : Window
             Show(_items);
             CountText.Text = L.P("Main_FileCount", 4);
             ShowCounts(4, 0, 0);
-            SetProgress(100);
+            SetProgress(100, animate: false);
             Say(Stage.Success, L.P("Main_Outcome_Done", 4), L.F("Main_Outcome_DoneDetail", Amount(212, "MB")));
         }
         bool privateLink = args.Contains("--google-private");
@@ -1184,14 +1184,14 @@ public sealed partial class MainWindow : Window
             Show(_items);
             CountText.Text = L.P("Main_FileCount", 4);
             ShowCounts(4, 0, 0);
-            SetProgress(100);
+            SetProgress(100, animate: false);
             Say(Stage.Success, L.P("Main_Outcome_Done", 4), L.F("Main_Outcome_DoneDetail", Amount(12.7, "MB")));
         }
         if (args.Contains("--done"))
         {
             foreach (var item in _items) { item.Received = item.Size ?? 0; item.Set(FileState.Done); item.Publish(); }
             ShowCounts(6, 0, 0);
-            SetProgress(100);
+            SetProgress(100, animate: false);
             Say(Stage.Success, L.P("Main_Outcome_Done", 6), L.F("Main_Demo_DoneDetail", Amount(1.69, "GB")));
         }
         if (args.Contains("--empty"))
@@ -1201,7 +1201,7 @@ public sealed partial class MainWindow : Window
             Show(null);
             StatsPanel.Visibility = Visibility.Collapsed;
             CountText.Text = L.T("Main_Files_Caption");
-            SetProgress(0);
+            SetProgress(0, animate: false);
             Say(Stage.Idle, L.T("Main_Status_Ready"), L.T("Main_Status_PasteHint"));
         }
         // Beside the window, not modal: the screenshot tool takes them as they open.

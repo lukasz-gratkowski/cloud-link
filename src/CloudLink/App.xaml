@@ -335,8 +335,9 @@
             <!-- ===== Progress ===== -->
             <!--
                 The main bar. WinUI's ProgressBar sets the width of the Rectangle named DeterminateProgressBarIndicator
-                inside the Grid named LayoutRoot; the states switch between that and the busy look. IsShimmering runs
-                the travelling highlight (BrandProgressBar.cs); nothing animates while idle.
+                inside the Grid named LayoutRoot; the states switch between that and the busy look. While the fill
+                glides to a new value, BrandProgressBar draws it in GlideHost instead. IsShimmering runs the
+                travelling highlight (BrandProgressBar.cs); nothing animates while idle.
             -->
             <Style x:Key="BrandProgress" TargetType="l:BrandProgressBar">
                 <Setter Property="Height" Value="10" />
@@ -359,18 +360,21 @@
                                         <VisualState x:Name="Indeterminate">
                                             <VisualState.Setters>
                                                 <Setter Target="DeterminateProgressBarIndicator.Visibility" Value="Collapsed" />
+                                                <Setter Target="GlideHost.Visibility" Value="Collapsed" />
                                                 <Setter Target="Busy.Visibility" Value="Visible" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="IndeterminateError">
                                             <VisualState.Setters>
                                                 <Setter Target="DeterminateProgressBarIndicator.Visibility" Value="Collapsed" />
+                                                <Setter Target="GlideHost.Visibility" Value="Collapsed" />
                                                 <Setter Target="Busy.Visibility" Value="Visible" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="IndeterminatePaused">
                                             <VisualState.Setters>
                                                 <Setter Target="DeterminateProgressBarIndicator.Visibility" Value="Collapsed" />
+                                                <Setter Target="GlideHost.Visibility" Value="Collapsed" />
                                                 <Setter Target="Busy.Visibility" Value="Visible" />
                                             </VisualState.Setters>
                                         </VisualState>
@@ -380,6 +384,7 @@
                                 <Border x:Name="Busy" CornerRadius="5" Background="{StaticResource BrandGradientH}" Opacity="0.45" Visibility="Collapsed" />
                                 <Rectangle x:Name="DeterminateProgressBarIndicator" RadiusX="5" RadiusY="5" HorizontalAlignment="Left"
                                            Fill="{StaticResource BrandGradientH}" />
+                                <Grid x:Name="GlideHost" />
                                 <Grid x:Name="FillShimmerHost" HorizontalAlignment="Left" Width="0">
                                     <Rectangle x:Name="FillShine" Fill="{StaticResource ShimmerBrush}" Visibility="Collapsed" />
                                 </Grid>
