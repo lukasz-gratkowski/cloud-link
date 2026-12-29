@@ -837,12 +837,28 @@ public sealed partial class MainWindow : Window
 
     /// <summary>
     /// The Size heading is laid out first and again whenever its text grows or shrinks, which is when Windows'
-    /// text size changes (Settings, Accessibility, Text size): then the columns are fitted to the new size.
-    /// Its width changes only because of <see cref="FitColumns"/>, so that alone is not a reason.
+    /// text size changes (Settings, Accessibility, Text size): then the columns and the link box are fitted to
+    /// the new size. Its width changes only because of <see cref="FitColumns"/>, so that alone is not a reason.
     /// </summary>
     void SizeHeading_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (e.NewSize.Height != e.PreviousSize.Height) FitColumns();
+        if (e.NewSize.Height == e.PreviousSize.Height) return;
+        FitColumns();
+        FitLinkBox();
+    }
+
+    /// <summary>
+    /// The link box is 62 DIPs high, as in 1.5.1: room for two lines of links, or of its hint, at Windows' usual
+    /// text size. With a larger text size it grows to keep two lines, and the hint may take both.
+    /// </summary>
+    void FitLinkBox()
+    {
+        if (_closed) return;
+        var twoLines = new TextBlock { Text = "A\nA", FontFamily = LinksBox.FontFamily, FontSize = LinksBox.FontSize };
+        twoLines.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+        // At the usual size two lines take about 37 of the 62 DIPs; the rest is the box's border and padding.
+        LinksBox.Height = Math.Max(62, Math.Ceiling(twoLines.DesiredSize.Height + 22));
+        LinksHint.MaxHeight = LinksBox.Height - 7;   // below its top margin of 6 and inside the bottom border
     }
 
     /// <summary>

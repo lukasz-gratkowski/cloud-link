@@ -105,7 +105,13 @@
                             <TextBox x:Name="LinksBox" Grid.Row="1" AcceptsReturn="True" TextWrapping="NoWrap" Height="62"
                                      ScrollViewer.VerticalScrollBarVisibility="Auto" TextChanged="LinksBox_TextChanged" TabIndex="1"
                                      AutomationProperties.Name="{l:Loc Key=Main_SharedLinks_Name}" />
-                            <TextBlock x:Name="LinksHint" Grid.Row="1" IsHitTestVisible="False" Opacity="0.65" Margin="11,6,0,0"
+                            <!--
+                                Where the box's text would start. When the hint does not fit on one line (a narrow window,
+                                or a larger Windows text size) it takes a second, and never more than the box holds; the box
+                                keeps room for two lines at any text size (FitLinkBox).
+                            -->
+                            <TextBlock x:Name="LinksHint" Grid.Row="1" IsHitTestVisible="False" Opacity="0.65" Margin="11,6,7,0"
+                                       VerticalAlignment="Top" MaxHeight="55" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
                                        Text="{l:Loc Key=Main_Links_Hint}" />
                             <Button x:Name="PasteButton" Grid.Row="1" Grid.Column="1" Style="{StaticResource GhostButton}" Click="Paste_Click"
                                     Margin="10,0,0,0" MinWidth="104" VerticalAlignment="Top" ToolTipService.ToolTip="{l:Loc Key=Main_Paste_ToolTip}" AutomationProperties.HelpText="{l:Loc Key=Main_Paste_ToolTip}"
