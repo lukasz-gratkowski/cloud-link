@@ -42,8 +42,8 @@ po drugim, wznawia wszystko, co zostało przerwane, i sprawdza każdy plik, zani
    z [najnowszego wydania](../../releases/latest) albo [skompilować go samodzielnie](#kompilowanie). To jeden
    plik, którego nie trzeba instalować; o jego podpisie i sumie kontrolnej przeczytasz w dokumencie
    [Weryfikacja i podpisywanie](docs/SIGNING.md) (po angielsku). Przy pierwszym uruchomieniu każdej wersji plik
-   exe rozpakowuje się do folderu `%TEMP%\.net\CloudLink` (około 150 MB), co zajmuje około 5 sekund; każde kolejne
-   uruchomienie trwa około sekundy.
+   exe rozpakowuje się do folderu `%TEMP%\.net\CloudLink` (około 150 MB), co trwa około pięciu sekund; każde
+   kolejne uruchomienie zajmuje około sekundy.
 2. Uruchom program i wklej link udostępniania.
 3. Wybierz folder, w którym chcesz zapisać pliki, i kliknij **Pobierz**.
 
@@ -104,12 +104,12 @@ dokument [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (po angielsku).
 ## Kompilowanie
 
 Potrzebujesz systemu Windows i zestawu .NET 10 SDK. Wystarczy narzędzie wiersza polecenia `dotnet`; program
-Visual Studio nie jest potrzebny.
+Visual Studio nie jest wymagany.
 
 Pierwsza kompilacja pobiera pakiety NuGet zestawu Windows App SDK. Mają one około 124 MB, a po rozpakowaniu
 zajmują około 500 MB. NuGet przechowuje je w folderze `%USERPROFILE%\.nuget\packages`, a jeśli ustawiono
-zmienną środowiskową `NUGET_PACKAGES`, w folderze, który ona wskazuje. Tak można na przykład umieścić je na
-innym dysku, gdy na dysku C: brakuje miejsca.
+zmienną środowiskową `NUGET_PACKAGES`, w folderze, który ona wskazuje. W ten sposób można je na przykład
+umieścić na innym dysku, gdy na dysku C: brakuje miejsca.
 
 ```powershell
 .\build.ps1

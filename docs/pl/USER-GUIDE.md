@@ -25,7 +25,7 @@ English: [CloudLink user guide](../USER-GUIDE.md)
   [najnowszego wydania](https://github.com/lukasz-gratkowski/cloud-link/releases/latest). To jeden plik, którego
   nie trzeba instalować; zobacz też [Sprawdzanie pobranego pliku](#sprawdzanie-pobranego-pliku). Przy pierwszym
   uruchomieniu nowej wersji program rozpakowuje się do folderu plików tymczasowych (około 150 MB), dlatego to
-  uruchomienie trwa około 5 sekund, a każde kolejne około sekundy. Zobacz
+  uruchomienie trwa około pięciu sekund, a każde kolejne około sekundy. Zobacz
   [Gdzie CloudLink przechowuje dane](#gdzie-cloudlink-przechowuje-dane).
 
 ## Okno programu
@@ -43,8 +43,7 @@ Od góry do dołu:
 4. **Pliki**: wszystkie pliki, każdy z własnym postępem i stanem. Filtry **W toku** i **Problemy** zawężają listę.
 
 Tekst w oknie ma rozmiar ustawiony w systemie Windows (Ustawienia → Ułatwienia dostępu → Rozmiar tekstu). Przy
-większym tekście kolumny Rozmiar i Postęp stają się szersze, a pole na link powiększa się tak, żeby tekst się
-w nim zmieścił.
+większym tekście kolumny Rozmiar i Postęp stają się szersze, a pole na link odpowiednio się powiększa.
 
 ## Język
 
@@ -396,7 +395,7 @@ wersja ma osobny podfolder (około 150 MB). Kopia, której nazwę zmieniła prze
 `CloudLink (1).exe`, rozpakowuje się zamiast tego do folderu `%TEMP%\.net\CloudLink (1)`. W tych folderach nie
 ma ustawień ani sesji logowania.
 
-Kilka sekund po uruchomieniu CloudLink usuwa foldery, które zostawiły tam inne wersje. Folder, który jest
+CloudLink kilka sekund po uruchomieniu usuwa foldery, które zostawiły tam inne wersje. Folder, który jest
 w użyciu albo w którym coś zapisano w ciągu ostatnich dziesięciu minut, zostaje do któregoś z kolejnych
 uruchomień.
 

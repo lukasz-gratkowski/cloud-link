@@ -62,11 +62,11 @@ English: [Security](../../SECURITY.md)
 ## Rozpakowany program
 
 - Plik `CloudLink.exe` z serwisu GitHub przy pierwszym uruchomieniu rozpakowuje się do folderu
-  `%TEMP%\.net\CloudLink\<identyfikator kompilacji>` i stamtąd działa. Które z tych plików są podpisane,
-  opisuje dokument [docs/SIGNING.md](../SIGNING.md) (po angielsku). Wersja ze sklepu Microsoft Store niczego
-  nie rozpakowuje.
-- Kilka sekund po uruchomieniu CloudLink usuwa foldery rozpakowane tam przez inne kompilacje. Usuwa tylko
-  te foldery w `%TEMP%\.net\CloudLink` (albo w `CloudLink (1)` i podobnych, gdy działa kopia o zmienionej
+  `%TEMP%\.net\CloudLink\<identyfikator kompilacji>` i stamtąd działa. Które z rozpakowanych plików są
+  podpisane, opisuje dokument [docs/SIGNING.md](../SIGNING.md) (po angielsku). Wersja ze sklepu Microsoft Store
+  niczego nie rozpakowuje.
+- CloudLink kilka sekund po uruchomieniu usuwa foldery, do których rozpakowały się inne kompilacje. Usuwa
+  tylko te foldery w `%TEMP%\.net\CloudLink` (albo w `CloudLink (1)` i podobnych folderach kopii o zmienionej
   nazwie), których nazwa wygląda jak identyfikator kompilacji i które zawierają pliki kompilacji CloudLink.
   Nie usuwa żadnego folderu, który jest w użyciu albo w którym coś zapisano w ciągu ostatnich dziesięciu
   minut. Jeśli zmienna `DOTNET_BUNDLE_EXTRACT_BASE_DIR` każe platformie .NET rozpakowywać program gdzie
