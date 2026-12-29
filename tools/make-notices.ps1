@@ -100,8 +100,10 @@ foreach ($package in $packages) {
 }
 
 # --- 3. A file that matches no package must be one of CloudLink's own: the app host with CloudLink's name and icon
-#        written in (so it matches nothing), the program, its resource index, its icon and its Polish texts.
-$ownFile = '^(CloudLink\.(exe|dll|Core\.dll|deps\.json|runtimeconfig\.json|pri)|resources\.pri|Assets\\CloudLink\.ico|' +
+#        written in (so it matches nothing), the program, its resource index, its icon and its Polish texts. The
+#        single-file exe also carries the project's manifest, its XAML sources and its picture (build.ps1).
+$ownFile = '^(CloudLink\.(exe|dll|Core\.dll|deps\.json|runtimeconfig\.json|pri)|resources\.pri|Assets\\CloudLink\.(ico|png)|' +
+    'app\.manifest|(App|FileRows|HelpWindow|Logo|MainWindow|SettingsWindow)\.xaml|' +
     '[a-z]{2,3}(-[a-z0-9]+)*\\CloudLink(\.[a-z0-9]+)*\.resources\.dll)$'
 $programFiles = @(Get-ChildItem -LiteralPath $Publish -Recurse -File -Force)
 if (-not $programFiles) { throw "$Publish holds no files." }

@@ -81,6 +81,34 @@ function Find-SigningCert {
         Select-Object -First 1
 }
 
+# The paths of the files a single-file exe carries, from the manifest that .NET's bundler writes into it. The
+# host holds the manifest's offset in the 8 bytes before a fixed 32-byte marker. .NET 6 to .NET 10 write bundle
+# format 6; another format stops the build rather than being misread.
+function Get-BundledFile([string]$path) {
+    $bytes = [IO.File]::ReadAllBytes($path)
+    $marker = [byte[]](0x8b, 0x12, 0x02, 0xb9, 0x6a, 0x61, 0x20, 0x38, 0x72, 0x7b, 0x93, 0x02, 0x14, 0xd7, 0xa0, 0x32,
+                       0x13, 0xf5, 0xb9, 0xe6, 0xef, 0xae, 0x33, 0x18, 0xee, 0x3b, 0x2d, 0xce, 0x24, 0xb3, 0x6a, 0xae)
+    $at = 7
+    do {
+        $at = [Array]::IndexOf($bytes, $marker[0], $at + 1)
+        if ($at -lt 0 -or $at -gt $bytes.Length - $marker.Length) { throw "$path is not a .NET single-file bundle." }
+        $k = 1
+        while ($k -lt $marker.Length -and $bytes[$at + $k] -eq $marker[$k]) { $k++ }
+    } while ($k -lt $marker.Length)
+    $reader = New-Object IO.BinaryReader((New-Object IO.MemoryStream(, $bytes)), ([Text.Encoding]::UTF8))
+    $reader.BaseStream.Position = [BitConverter]::ToInt64($bytes, $at - 8)
+    $format = $reader.ReadUInt32(); [void]$reader.ReadUInt32()
+    if ($format -ne 6) { throw "$path is a single-file bundle of format $format, which Get-BundledFile in build.ps1 cannot read." }
+    $count = $reader.ReadInt32()
+    [void]$reader.ReadString()                                  # the bundle's ID
+    foreach ($n in 1..5) { [void]$reader.ReadInt64() }          # where deps.json and runtimeconfig.json are, flags
+    for ($n = 0; $n -lt $count; $n++) {
+        foreach ($m in 1..3) { [void]$reader.ReadInt64() }      # offset, size, compressed size
+        [void]$reader.ReadByte()                                # type
+        $reader.ReadString().Replace('/', '\')
+    }
+}
+
 # The certificate is settled before anything is built, so a missing one stops the build with nothing half-made.
 $cert = $null
 if (-not $NoSign) {
@@ -99,12 +127,15 @@ if (-not $NoSign) {
 dotnet test -c Release -nologo -v q @idArgs
 if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 
-# The licences of what the exe carries. A folder publish of the same program holds the files the single file
-# bundles, and tools\make-notices.ps1 matches each of them to the NuGet package it came from. A file whose
-# licence is unknown stops the build here, before anything is in publish\.
+# The licences of what the exe carries. tools\make-notices.ps1 matches each file of a folder publish of the same
+# program to the NuGet package it came from; a file whose licence is unknown stops the build here, before
+# anything is in publish\. A single file also carries every Content and None item of the project, even one not
+# copied to the output: the MSIX build tools set AutoIncludeCopyToPublishDirectoryItems for a single-file
+# publish only, so this publish asks for it. The check after the single-file publish below stops the build if
+# the exe carries any file this folder lacks.
 if (Test-Path obj\notices) { Remove-Item obj\notices -Recurse -Force }
 dotnet publish src\CloudLink\CloudLink.csproj -c Release -r win-x64 --self-contained -p:DebugType=none `
-    -o obj\notices\publish -nologo -v q @idArgs
+    -p:AutoIncludeCopyToPublishDirectoryItems=true -o obj\notices\publish -nologo -v q @idArgs
 if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
 try {
     $version = ([xml](Get-Content Directory.Build.props -Raw)).SelectSingleNode('/Project/PropertyGroup/Version').InnerText.Trim()
@@ -114,6 +145,10 @@ try {
     $notices = & (Join-Path $PSScriptRoot 'tools\make-notices.ps1') -Publish obj\notices\publish `
         -Assets src\CloudLink\obj\project.assets.json -Rid win-x64 -Out obj\notices\THIRD-PARTY-NOTICES.txt `
         -Heading "CloudLink $version$commit"
+    # The files the notices were made from, by path (a hashtable ignores case, as Windows does).
+    $root = (Resolve-Path obj\notices\publish).Path
+    $checked = @{}
+    foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File -Force) { $checked[$file.FullName.Substring($root.Length + 1)] = $true }
 }
 finally {
     # About 150 MB, made for this check only.
@@ -133,6 +168,16 @@ $exe = Join-Path $PSScriptRoot 'publish\CloudLink.exe'
 $made = @(Get-ChildItem publish -Recurse -File)
 if ($made.Count -ne 1 -or $made[0].FullName -ne $exe) {
     throw "The publish should be CloudLink.exe alone, but holds: $(($made | ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1) }) -join ', ')"
+}
+# Every file inside the exe must be one the notices were made from. The exe carries the program's PRI as
+# resources.pri (see CloudLink.csproj), which the folder publish calls CloudLink.pri.
+$unchecked = @(Get-BundledFile $exe | Where-Object {
+    -not ($checked.ContainsKey($_) -or ($_ -eq 'resources.pri' -and $checked.ContainsKey('CloudLink.pri')))
+})
+if ($unchecked) {
+    # Never leave something that looks like a finished release.
+    Move-Item $exe (Join-Path $PSScriptRoot 'publish\CloudLink.UNCHECKED.exe') -Force
+    throw "CloudLink.exe carries files that the folder publish for the notices lacks, so their licence was not checked: $($unchecked -join ', '). Find out why that publish leaves them out."
 }
 
 if ($cert) {
