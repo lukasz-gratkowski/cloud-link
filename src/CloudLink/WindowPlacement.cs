@@ -119,20 +119,20 @@ static partial class WindowPlacement
         dialog.AppWindow.IsShownInSwitchers = false;
 
         var closed = new TaskCompletionSource();
-        bool gone = false;
+        // WPF closed owned windows with their owner (a modeless one, in demo mode, can still be open).
+        TypedEventHandler<object, WindowEventArgs> ownerClosed = (_, _) =>
+        {
+            try { dialog.Close(); }
+            catch (Exception ex) { Log.Write("Closing an owned window: " + ex.Message); }
+        };
+        owner.Closed += ownerClosed;
         dialog.Closed += (_, _) =>
         {
-            gone = true;
+            // The owner lives on; it must not keep this closed window, and all it holds, until it closes too.
+            owner.Closed -= ownerClosed;
             closed.TrySetResult();
             // The owner is enabled again once the dialog has gone; then it gets the focus back.
             if (modal) Guard.Enqueue(owner.DispatcherQueue, () => owner.Activate());
-        };
-        // WPF closed owned windows with their owner (a modeless one, in demo mode, can still be open).
-        owner.Closed += (_, _) =>
-        {
-            if (gone) return;
-            try { dialog.Close(); }
-            catch (Exception ex) { Log.Write("Closing an owned window: " + ex.Message); }
         };
         dialog.AppWindow.Show();
         dialog.Activate();
