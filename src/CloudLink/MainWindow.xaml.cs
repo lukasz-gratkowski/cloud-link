@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using CloudLink.Core;
@@ -28,6 +29,7 @@ public sealed partial class MainWindow : Window
     readonly Taskbar _taskbar;
     List<FileItem> _items = [];
     List<FileItem>? _listed;   // what the list shows before the All / In progress / Problems filter; null when empty
+    ObservableCollection<FileItem>? _filtered;   // what In progress or Problems shows; null for All
     DownloadEngine? _engine;
     CancellationTokenSource? _cts;
     bool _busy, _downloading, _looking, _moving, _closed, _dialogOpen;
@@ -704,7 +706,7 @@ public sealed partial class MainWindow : Window
             failed > 0 ? L.F("Main_Outcome_ProblemsDetail", summary) : L.F("Main_Outcome_SkippedDetail", summary));
         if (failed > 0) StartText.Text = L.T("Main_TryAgain");
         FilterProblems.IsChecked = true;
-        ApplyFilter();
+        RefreshFilter();
     }
 
     void Cancel_Click(object sender, RoutedEventArgs e)
@@ -766,7 +768,7 @@ public sealed partial class MainWindow : Window
         if (signature != _filterSignature && _ticks % 4 == 0)
         {
             _filterSignature = signature;
-            if (signature != -1) ApplyFilter();
+            if (signature != -1) RefreshFilter();
         }
 
         if (!_busy || stopping) return;
@@ -790,23 +792,42 @@ public sealed partial class MainWindow : Window
     {
         _listed = items;
         EmptyState.Visibility = items is { Count: > 0 } ? Visibility.Collapsed : Visibility.Visible;
-        if (items is null) FilesList.ItemsSource = null;
+        if (items is null) { _filtered = null; FilesList.ItemsSource = null; }
         else ApplyFilter();
     }
 
     void Filter_Click(object sender, RoutedEventArgs e) => ApplyFilter();
 
     /// <summary>
-    /// WinUI's collection view has no filter, so the list is given the files that pass it. Problems and In
-    /// progress follow the rows' current states; All is the list itself.
+    /// WinUI's collection view has no filter, so the list is given the files that pass it, as a new list when
+    /// the files or the filter change. Problems and In progress follow the rows' current states; All is the
+    /// list itself.
     /// </summary>
     void ApplyFilter()
     {
         if (_listed is null) return;
-        FilesList.ItemsSource = FilterProblems.IsChecked == true ? _listed.Where(i => i.IsProblem).ToList()
-            : FilterActive.IsChecked == true ? _listed.Where(i => i.IsActive).ToList()
-            : _listed;
+        _filtered = Filter() is { } passes ? new ObservableCollection<FileItem>(_listed.Where(passes)) : null;
+        FilesList.ItemsSource = (object?)_filtered ?? _listed;
     }
+
+    /// <summary>
+    /// While files move on, the In progress or Problems view is brought up to date in place: only the rows
+    /// that leave it or join it are taken out or put in, so the others keep their selection and keyboard
+    /// focus, as with WPF's Refresh. A new list would make the ListView start again from nothing.
+    /// </summary>
+    void RefreshFilter()
+    {
+        if (_listed is not null && _filtered is not null && Filter() is { } passes)
+            ListUpdate.Match(_filtered, _listed.Where(passes).ToList());
+        else
+            ApplyFilter();
+    }
+
+    /// <summary>Which files the chosen view shows; null for All.</summary>
+    Func<FileItem, bool>? Filter() =>
+        FilterProblems.IsChecked == true ? i => i.IsProblem
+        : FilterActive.IsChecked == true ? i => i.IsActive
+        : null;
 
     // ---- status card ---------------------------------------------------------
 
