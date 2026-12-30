@@ -10,8 +10,8 @@ namespace CloudLink;
 /// The button with the soft glow (the PrimaryButton style) and the hand pointer. The glow's layers reach past the
 /// button, and WinUI would count them in the rectangle it gives screen readers and other UI Automation clients, so
 /// Narrator's focus box and the screenshot tool's marks were taller and wider than the button. This one reports
-/// the button's own box, as WPF did. It can also keep its focus ring hidden for the focus a window gives it when
-/// it opens (<see cref="QuietAtOpen"/>).
+/// the button's own box, as WPF did. It can also keep its focus ring hidden for the focus WinUI itself gives it
+/// as a window opens (<see cref="QuietAtOpen"/>).
 /// </summary>
 public sealed partial class GlowButton : Button
 {
@@ -23,7 +23,7 @@ public sealed partial class GlowButton : Button
         // The hand pointer, as 1.5.1's PrimaryButton style gave Download, Save and Got it (Cursor="Hand"). WinUI
         // lets only the control itself set it.
         ProtectedCursor = InputSystemCursor.Create(InputSystemCursorShape.Hand);
-        GettingFocus += (_, e) => _quiet = QuietAtOpen && !_focusedBefore && e.OldFocusedElement is null;
+        GettingFocus += (_, e) => _quiet = QuietAtOpen && !_focusedBefore && e.OldFocusedElement is null && !ByUser(e.FocusState);
         GotFocus += (_, _) =>
         {
             _focusedBefore = true;
@@ -37,11 +37,22 @@ public sealed partial class GlowButton : Button
     }
 
     /// <summary>
-    /// For the first button of a window (Settings' Save). WinUI gives the first control the focus when a window
-    /// opens; WPF gave it to the window itself, so 1.5.1 showed no ring there until Tab, a click or CloudLink
-    /// moved the focus. With this set, that first focus shows no ring; any later focus does.
+    /// For the first button of a window (Settings' Save). When a window opens with nothing focused, WinUI may
+    /// give the first control the focus itself; WPF gave it to the window, so 1.5.1 showed no ring there until
+    /// Tab, a click or CloudLink moved the focus. With this set, that focus from WinUI shows no ring. A focus the
+    /// user gives it always shows the ring, the first one included: the first Tab of a window that opened with
+    /// only itself focused also comes from nothing, but it comes from a key.
     /// </summary>
     public bool QuietAtOpen { get; set; }
+
+    /// <summary>
+    /// Whether the user moved the focus here: Tab, Shift+Tab or an access key (Keyboard), or a click (Pointer).
+    /// GettingFocus is told the focus state the move asked for; only the control's own FocusState is turned from
+    /// Programmatic into Keyboard or Pointer afterwards, by the last input. The focus WinUI gives the first control
+    /// as a window opens asks for Programmatic (Keyboard after a game controller, which then shows the ring as
+    /// Tab does).
+    /// </summary>
+    static bool ByUser(FocusState state) => state is FocusState.Keyboard or FocusState.Pointer;
 
     protected override void OnApplyTemplate()
     {
