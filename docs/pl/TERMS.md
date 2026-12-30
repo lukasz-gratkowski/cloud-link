@@ -4,7 +4,7 @@ English: [CloudLink terms of use](../TERMS.md)
 
 # Warunki użytkowania CloudLink
 
-*Ostatnia aktualizacja: <data publikacji> r.*
+*Ostatnia aktualizacja: 30 grudnia 2026 r.*
 
 CloudLink to bezpłatne oprogramowanie o otwartym kodzie źródłowym, które udostępnia AMG Cloud Engineering.
 Jego własny kod jest objęty [licencją MIT](../../LICENSE) (po angielsku). Korzystając z CloudLink, akceptujesz

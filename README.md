@@ -151,8 +151,8 @@ software from Microsoft, such as .NET and the Windows App SDK, each under its ow
   with a redirect instead of the files, and CloudLink explains what that means.
 - What has been tested: OneDrive sign-in and download with a personal Microsoft account; a work or school
   folder link shared with anyone, from a person's OneDrive, downloaded without an account (a single-file
-  link of the same kind worked with an earlier build of this version and is covered by automated tests
-  since); and Google Drive links that anyone can open, with an API key. Not tested: work and school
+  link of the same kind worked with a test build of 1.4.0 and is covered by automated tests since); and
+  Google Drive links that anyone can open, with an API key. Not tested: work and school
   Microsoft accounts; a link to a SharePoint team site; a personal account on a personal link
   shared only with certain people; and Google sign-in for private links, which so far is covered only by
   automated tests against a local stand-in server.

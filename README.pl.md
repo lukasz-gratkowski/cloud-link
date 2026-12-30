@@ -167,7 +167,7 @@ składników jest objęty własną licencją; zobacz [THIRD-PARTY-NOTICES.md](TH
   odpowiada wtedy przekierowaniem zamiast plików, a CloudLink wyjaśnia, co to oznacza.
 - Przetestowano: logowanie do OneDrive i pobieranie przy użyciu osobistego konta Microsoft; link służbowy lub
   szkolny do folderu w OneDrive konkretnej osoby, udostępniony każdemu i pobrany bez konta (link tego samego
-  rodzaju do pojedynczego pliku działał we wcześniejszej kompilacji tej wersji i od tamtej pory obejmują go
+  rodzaju do pojedynczego pliku działał w testowej kompilacji wersji 1.4.0 i od tamtej pory obejmują go
   testy automatyczne); linki Google Drive, które może otworzyć każdy, z kluczem API. Nie
   przetestowano: służbowych i szkolnych kont Microsoft; linku do witryny zespołu SharePoint; osobistego konta
   przy osobistym linku udostępnionym tylko określonym osobom; logowania Google dla linków prywatnych, które na

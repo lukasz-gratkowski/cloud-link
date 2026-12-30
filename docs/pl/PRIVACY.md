@@ -4,7 +4,7 @@ English: [CloudLink privacy statement](../PRIVACY.md)
 
 # Oświadczenie o ochronie prywatności CloudLink
 
-*Ostatnia aktualizacja: <data publikacji> r.*
+*Ostatnia aktualizacja: 30 grudnia 2026 r.*
 
 CloudLink to program, który działa na Twoim własnym komputerze. Jego wydawca, AMG Cloud Engineering, nie
 utrzymuje dla niego żadnej usługi, a **CloudLink niczego wydawcy nie wysyła**: ani danych konta, ani nazw

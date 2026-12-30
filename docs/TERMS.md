@@ -2,7 +2,7 @@ Polski: [Warunki użytkowania CloudLink](pl/TERMS.md)
 
 # CloudLink terms of use
 
-*Last updated: <publication date>*
+*Last updated: 30 December 2026*
 
 CloudLink is free, open-source software published by AMG Cloud Engineering. Its own code is under the
 [MIT License](../LICENSE). By using it you accept the following.

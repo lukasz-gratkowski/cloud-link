@@ -3,10 +3,9 @@
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com),
 and versions follow [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-30
 
-Version 1.6.0 in the making: CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2), and
-CloudLink now needs Windows 11. Nothing here is released yet.
+CloudLink's windows move from WPF to WinUI 3 (Windows App SDK 2.7.2), and CloudLink now needs Windows 11.
 
 ### Changed
 - The main window, Help and Settings are now WinUI 3 windows. Texts, sizes, switches, the single running copy
