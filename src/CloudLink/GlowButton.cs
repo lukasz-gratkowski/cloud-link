@@ -40,17 +40,21 @@ public sealed partial class GlowButton : Button
     /// For the first button of a window (Settings' Save). When a window opens with nothing focused, WinUI may
     /// give the first control the focus itself; WPF gave it to the window, so 1.5.1 showed no ring there until
     /// Tab, a click or CloudLink moved the focus. With this set, that focus from WinUI shows no ring. A focus the
-    /// user gives it always shows the ring, the first one included: the first Tab of a window that opened with
-    /// only itself focused also comes from nothing, but it comes from a key.
+    /// user moves here by Tab, Shift+Tab or a click shows the ring, the first one included: the first Tab of a
+    /// window that opened with only itself focused also comes from nothing, but it comes from a key. Only the
+    /// button's first focus, from nothing and asked for as Programmatic, is quiet: WinUI's own, but also UI
+    /// Automation's SetFocus, as a screen reader may call it. A press on the button while it holds that quiet
+    /// focus does not bring the ring back either (WinUI raises no GettingFocus when the focus stays where it is);
+    /// once the focus has left the button, every later focus shows it.
     /// </summary>
     public bool QuietAtOpen { get; set; }
 
     /// <summary>
-    /// Whether the user moved the focus here: Tab, Shift+Tab or an access key (Keyboard), or a click (Pointer).
-    /// GettingFocus is told the focus state the move asked for; only the control's own FocusState is turned from
-    /// Programmatic into Keyboard or Pointer afterwards, by the last input. The focus WinUI gives the first control
-    /// as a window opens asks for Programmatic (Keyboard after a game controller, which then shows the ring as
-    /// Tab does).
+    /// Whether the user's keys or pointer moved the focus here: Tab, Shift+Tab or an access key (Keyboard), or a
+    /// click (Pointer). GettingFocus is told the focus state the move asked for; only the control's own FocusState
+    /// is turned from Programmatic into Keyboard or Pointer afterwards, by the last input. The focus WinUI gives
+    /// the first control as a window opens asks for Programmatic (Keyboard after a game controller, which then
+    /// shows the ring as Tab does).
     /// </summary>
     static bool ByUser(FocusState state) => state is FocusState.Keyboard or FocusState.Pointer;
 
