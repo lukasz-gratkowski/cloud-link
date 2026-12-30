@@ -28,6 +28,8 @@
                     <SolidColorBrush x:Key="IdleBrush" Color="#7F8794" />
                     <!-- The lines between the file list's column headers (WPF's GridView drew them). -->
                     <SolidColorBrush x:Key="ColumnLineBrush" Color="#18FFFFFF" />
+                    <!-- The copy of a heading that follows the pointer while it is dragged (FileRows.xaml). -->
+                    <SolidColorBrush x:Key="ColumnGhostBrush" Color="#14FFFFFF" />
                     <x:Double x:Key="AuroraOpacity">0.38</x:Double>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Light">
@@ -42,6 +44,7 @@
                     <SolidColorBrush x:Key="ActiveBrush" Color="#2E6BE6" />
                     <SolidColorBrush x:Key="IdleBrush" Color="#8A8F98" />
                     <SolidColorBrush x:Key="ColumnLineBrush" Color="#29000000" />
+                    <SolidColorBrush x:Key="ColumnGhostBrush" Color="#0F000000" />
                     <x:Double x:Key="AuroraOpacity">0.24</x:Double>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="HighContrast">
@@ -56,6 +59,11 @@
                     <SolidColorBrush x:Key="ActiveBrush" Color="{ThemeResource SystemColorHighlightColor}" />
                     <SolidColorBrush x:Key="IdleBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
                     <SolidColorBrush x:Key="ColumnLineBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <!--
+                        Not Highlight, as HoverBrush is here: the drop line is Highlight. On the window's colour the line
+                        shows, and so does the copy's text (WindowText) and its edge (CardStrokeBrush, WindowText).
+                    -->
+                    <SolidColorBrush x:Key="ColumnGhostBrush" Color="{ThemeResource SystemColorWindowColor}" />
                     <x:Double x:Key="AuroraOpacity">0</x:Double>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>

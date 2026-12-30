@@ -55,9 +55,12 @@
     <Style x:Key="ColumnLineStyle" TargetType="Rectangle">
         <Setter Property="Fill" Value="{ThemeResource ColumnLineBrush}" />
     </Style>
-    <!-- While a heading is dragged: a copy of it under the pointer, and a line where it will go. -->
+    <!--
+        While a heading is dragged: a copy of it under the pointer, and a line where it will go, drawn over the copy.
+        The copy has a brush of its own so that in high contrast it is not the line's colour.
+    -->
     <Style x:Key="ColumnGhostStyle" TargetType="Border">
-        <Setter Property="Background" Value="{ThemeResource HoverBrush}" />
+        <Setter Property="Background" Value="{ThemeResource ColumnGhostBrush}" />
         <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeBrush}" />
         <Setter Property="BorderThickness" Value="1" />
     </Style>
