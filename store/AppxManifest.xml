@@ -35,8 +35,9 @@
 
   <Dependencies>
     <!-- 22000 is the first Windows 11 (21H2): CloudLink supports Windows 11 only, so the Store offers it only there.
-         (What the app writes under AppData is kept the way AppPackage.cs expects from Windows 10 1903 on.) -->
-    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+         (What the app writes under AppData is kept the way AppPackage.cs expects from Windows 10 1903 on.)
+         26200 is Windows 11 25H2, where this package passed Microsoft's certification kit. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26200.0" />
     <!-- No PackageDependency: the package carries .NET and the Windows App SDK itself (self-contained). -->
 
   </Dependencies>
